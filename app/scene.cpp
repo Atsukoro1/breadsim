@@ -1,5 +1,6 @@
 #include "scene.hpp"
 
+#include <cctype>
 #include <unordered_map>
 
 #include "scope.hpp"
@@ -14,6 +15,7 @@
 #include <rlgl.h>
 
 #include "picking.hpp"
+#include "pin_names.hpp"
 #include "shapes.hpp"
 #include "style.hpp"
 
@@ -285,16 +287,111 @@ static void printText(const gfx::Renderer& g, const char* s, Vector3 at, Vector3
   const Font& font = mono ? g.mono : heavy ? g.bold : g.font;
   const float spacing = g.ownFont ? 0.0f : kPx / 10.0f;
   const float width = MeasureTextEx(font, s, kPx, spacing).x, k = height / kPx;
-  const Vector3 normal = Vector3CrossProduct(right, down);
   Matrix m = MatrixIdentity();
   m.m0 = right.x * k, m.m1 = right.y * k, m.m2 = right.z * k;
   m.m4 = down.x * k, m.m5 = down.y * k, m.m6 = down.z * k;
-  m.m8 = normal.x, m.m9 = normal.y, m.m10 = normal.z;
+  // raylib gives 2D drawing a depth of its own (about -1, see rlgl's currentDepth) as the local z.
+  // It must count for nothing here, or the text floats a whole unit off its surface.
+  m.m8 = 0, m.m9 = 0, m.m10 = 0;
   m.m12 = at.x, m.m13 = at.y, m.m14 = at.z;
   rlPushMatrix();
   rlMultMatrixf(MatrixToFloat(m));
   DrawTextEx(font, s, {-width / 2, -kPx / 2}, kPx, spacing, c);
   rlPopMatrix();
+}
+
+// A pin label: a small tag lying on the board just outside a leg, its text reading away from the
+// leg (or toward it, whichever reads up the screen from the usual side), so that a row of them,
+// one pitch apart, never collide. Supply pins are red, ground pins dark, the rest slate.
+static void printPinTag(const gfx::Renderer& g, const std::string& name, Vector3 hole, Vector3 out, float kGap = 0.36f,
+                        float kHeight = 0.36f) {
+  constexpr float kPx = 32.0f, kPad = 0.09f;
+  const float k = kHeight / kPx, spacing = g.ownFont ? 0.0f : kPx / 10.0f;
+  const float textWidth = MeasureTextEx(g.bold, name.c_str(), kPx, spacing).x;
+  const float length = textWidth * k + 2 * kPad;  // along `out`, in pitches
+  const Vector3 centre = Vector3Add(hole, Vector3Scale(out, kGap + length / 2));
+  const Vector3 right = out.z > 0.01f || (std::fabs(out.z) <= 0.01f && out.x < 0) ? Vector3Negate(out) : out;
+  const Vector3 down = {-right.z, 0.0f, right.x};
+  std::string upper = name;
+  for (char& c : upper) c = char(std::toupper(static_cast<unsigned char>(c)));
+  const bool supply = upper == "VCC" || upper == "VDD" || upper == "V+" || upper == "5V" || upper == "+5V" || upper == "3V3" || upper == "VIN" ||
+                      upper == "VS" || upper == "+";
+  const bool ground = upper == "GND" || upper == "VSS" || upper == "VEE" || upper == "-";
+  const Color back = supply ? Color{176, 38, 34, 235} : ground ? Color{30, 32, 38, 235} : Color{54, 62, 82, 230};
+  Matrix m = MatrixIdentity();
+  m.m0 = right.x * k, m.m1 = right.y * k, m.m2 = right.z * k;
+  m.m4 = down.x * k, m.m5 = down.y * k, m.m6 = down.z * k;
+  m.m8 = 0, m.m9 = 0, m.m10 = 0;  // no depth from raylib's 2D layering (see printText)
+  m.m12 = centre.x, m.m13 = hole.y, m.m14 = centre.z;
+  rlPushMatrix();
+  rlMultMatrixf(MatrixToFloat(m));
+  const float w = length / k, h = (kHeight + 2 * kPad * 0.6f) / k;
+  DrawRectangleRounded({-w / 2, -h / 2, w, h}, 0.45f, 4, back);
+  DrawTextEx(g.bold, name.c_str(), {-textWidth / 2, -kPx / 2}, kPx, spacing, {244, 245, 248, 255});
+  rlPopMatrix();
+}
+
+// The top face of a two-row package: how high it is and how far it reaches either side of the
+// middle, as shapes.hpp draws each kind. Pin labels lie along its edges.
+struct PackageTop {
+  float height, halfWidth;
+};
+static PackageTop packageTop(const CatalogEntry& e, float rowGap) {
+  if (e.shape == "nano") return {0.89f, rowGap / 2 + 0.45f};
+  switch (e.chip) {
+    case ChipType::SevenSegment: return {2.5f, rowGap / 2 + 0.75f};
+    case ChipType::BarGraph: return {1.55f, rowGap / 2 - 0.25f};
+    case ChipType::Relay: return {1.65f, rowGap / 2 + 0.2f};
+    default: return {1.25f, rowGap / 2 - 0.35f};
+  }
+}
+
+static bool twoRows(const Part& p, const CatalogEntry& e) {
+  return p.kind == PartKind::Chip && e.legs == 0 && p.pins.size() >= 4 && p.pins.size() % 2 == 0;
+}
+
+// Labels for two-row packages: on the package's top, along the edge above each pin, reading in
+// from the edge. Up there both rows can be seen from any side, which a label on the board behind
+// a chip could not. Call after the parts are drawn.
+static void printChipPinLabels(const gfx::Renderer& g, const BoardModel& model) {
+  for (const Part& p : model.parts()) {
+    const CatalogEntry* e = model.entryOf(p);
+    if (!e || !twoRows(p, *e)) continue;
+    const size_t n = p.pins.size();
+    const Vector3 first = pos(p.pins[0]), endOfRow = pos(p.pins[n / 2 - 1]), last = pos(p.pins[n - 1]);
+    const Vector3 rows = Vector3Normalize(Vector3Subtract(endOfRow, first));
+    const Vector3 centre = Vector3Lerp(first, last, 0.5f);
+    const PackageTop top = packageTop(*e, Vector3Distance(first, last));
+    for (size_t i = 0; i < n; ++i) {
+      const std::string name = pins::legName(model, p, int(i));
+      if (name.empty()) continue;
+      const Vector3 side = Vector3Subtract(pos(p.pins[i]), centre);
+      const Vector3 out = Vector3Normalize(Vector3Subtract(side, Vector3Scale(rows, Vector3DotProduct(side, rows))));
+      // The point on the package's edge straight above the pin's row position, then in from there.
+      const Vector3 along = Vector3Add(centre, Vector3Scale(rows, Vector3DotProduct(side, rows)));
+      const Vector3 edge = lifted(Vector3Add(along, Vector3Scale(out, top.halfWidth)), top.height + 0.02f);
+      printPinTag(g, name, edge, Vector3Negate(out), 0.06f, 0.3f);
+    }
+  }
+}
+
+// Labels for everything else with named legs (modules, transistors, LEDs): on the board, in front
+// of the legs. Drawn with the board's markings, so the parts drawn afterwards cover them.
+static void printBoardPinLabels(const gfx::Renderer& g, const BoardModel& model) {
+  for (const Part& p : model.parts()) {
+    if (p.kind == PartKind::Wire || p.pins.empty()) continue;
+    const CatalogEntry* e = model.entryOf(p);
+    if (!e || twoRows(p, *e)) continue;
+    const Vector3 a = pos(p.pins.front()), b = pos(p.pins.back());
+    const Vector3 along = Vector3Distance(a, b) > 1e-3f ? Vector3Normalize(Vector3Subtract(b, a)) : Vector3{1, 0, 0};
+    Vector3 out = {-along.z, 0.0f, along.x};
+    if (out.z < -0.01f || (std::fabs(out.z) <= 0.01f && out.x < 0)) out = Vector3Negate(out);  // toward the usual viewer
+    if (e->legs > 0) out = shapes::Painter::rowFrame(a, b).front;  // the side the module faces
+    for (size_t i = 0; i < p.pins.size(); ++i) {
+      const std::string name = pins::legName(model, p, int(i));
+      if (!name.empty()) printPinTag(g, name, pos(p.pins[i]), out);
+    }
+  }
 }
 
 // Column letters and row numbers, printed on the board like the real thing. Drawn with the board's
@@ -314,7 +411,8 @@ static void printBoardLabels(const gfx::Renderer& g, const BoardModel& model) {
 }
 
 // The part number on top of each chip, and the text on a character display's screen.
-static void printChipMarkings(const gfx::Renderer& g, const BoardModel& model, const Camera3D& camera) {
+// `partNumbers`: also the part number on each chip (left off while pin labels fill its top).
+static void printChipMarkings(const gfx::Renderer& g, const BoardModel& model, const Camera3D& camera, bool partNumbers) {
   for (const Part& p : model.parts()) {
     const CatalogEntry* e = model.entryOf(p);
     if (p.kind != PartKind::Chip || e->chip == ChipType::SevenSegment || e->chip == ChipType::BarGraph) continue;
@@ -334,6 +432,7 @@ static void printChipMarkings(const gfx::Renderer& g, const BoardModel& model, c
         }
       continue;
     }
+    if (!partNumbers) continue;
     const size_t n = p.pins.size();
     const Vector3 first = pos(p.pins[0]), endOfRow = pos(p.pins[n / 2 - 1]), last = pos(p.pins[n - 1]);
     const Vector3 along = Vector3Normalize(Vector3Subtract(endOfRow, first)), across = Vector3Normalize(Vector3Subtract(first, last));
@@ -356,6 +455,7 @@ void draw(gfx::Renderer& g, const BoardModel& model, const Editor& editor, const
   rlDisableDepthTest();  // the board's printing and the voltage colours lie on it like its other markings
   if (options.showVoltage) drawStripVoltages(g, model);
   printBoardLabels(g, model);
+  if (options.pinLabels) printBoardPinLabels(g, model);
   rlDrawRenderBatchActive();
   rlEnableDepthTest();
   drawStill(g, s, model, options.showVoltage);
@@ -364,7 +464,8 @@ void draw(gfx::Renderer& g, const BoardModel& model, const Editor& editor, const
   // see-through corners of its letters never cut holes in what is drawn later.
   rlDisableBackfaceCulling();
   rlDisableDepthMask();
-  printChipMarkings(g, model, camera);
+  printChipMarkings(g, model, camera, !options.pinLabels);
+  if (options.pinLabels) printChipPinLabels(g, model);
   rlDrawRenderBatchActive();
   rlEnableDepthMask();
   rlEnableBackfaceCulling();

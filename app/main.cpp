@@ -10,7 +10,7 @@
 //   --screenshot  render off-screen, save one frame and exit. Scenarios:
 //                 any example's id (counter is the default; also chaser, binary,
 //                 alarm, dimmer, blinker, switch), build (a scripted play-through),
-//                 tone, code (the program editor), scope, tools (undo, typed values, the clock,
+//                 tone, code (the program editor), scope, wiring (pin labels and the hole tooltip), tools (undo, typed values, the clock,
 //                 the voltage view), inventory, menu, examples
 
 #include <cstdio>
@@ -85,6 +85,7 @@ void runScreenshot(App& a, const Arguments& args) {
   if (TextIsEqual(args.scenario, "code")) scripted::editCode(a);
   if (TextIsEqual(args.scenario, "scope")) scripted::useScope(a);
   if (TextIsEqual(args.scenario, "tools")) scripted::useTools(a);
+  if (TextIsEqual(args.scenario, "wiring")) scripted::wiring(a);
   if (TextIsEqual(TextSubtext(args.scenario, 0, 5), "parts")) scripted::showcase(a, args.scenario[5] - '0', TextFindIndex(args.scenario, "top") > 0 ? 1 : TextFindIndex(args.scenario, "low") > 0 ? 2 : 0);
   double total = 0.0, sim = 0.0, present = 0.0;
   for (int i = 0; i < args.frames; ++i) {

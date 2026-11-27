@@ -38,6 +38,10 @@ void useTools(App& app);
 // camera in close: for looking at how parts are drawn. Prints any that would not go in.
 void showcase(App& app, int group, int view = 0);  // view: 0 the usual, 1 from above, 2 low from the far side
 
+// Loads the counter, takes the wire tool and puts the mouse over a free hole in the strip of the
+// 555's output, so the tooltip says what that hole is joined to. Pin labels are on.
+void wiring(App& app);
+
 // The settled circuit's figures, printed after some frames have run.
 void report(const App& app, const Outcome& outcome);
 

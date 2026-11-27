@@ -466,10 +466,11 @@ struct Painter {
     // The notch: a half-round dip in the middle of the pin-1 end, drawn as a darker half-disc on the top face.
     const Vector3 notch = dipPoint(f, -length / 2, 0, top - 0.01f);
     // The mesh's flat side is 0.55 of the radius from its centre: put the centre that far in. dPrism turns the flat side away from `facing`, so it lies along the end.
-    g.dPrism(Vector3Add(notch, Vector3Scale(f.along, 0.55f * 0.4f)), 0.4f, 0.05f, f.along, {8, 8, 10, 255}, 0.1f);
+    g.dPrism(Vector3Add(notch, Vector3Scale(f.along, 0.55f * 0.4f)), 0.4f, 0.022f, f.along, {8, 8, 10, 255}, 0.1f);
     // The pin-1 dot: a small round dimple in the corner above pin 1.
     const Vector3 dot = dipPoint(f, -length / 2 + 0.55f, -width / 2 + 0.35f, top - 0.01f);
-    g.rod(dot, lifted(dot, top + 0.04f), 0.15f, {72, 72, 78, 255}, 0.0f, 0.7f);
+    // Both stand only just proud of the top, under the pin labels printed there (scene.cpp).
+    g.rod(dot, lifted(dot, top + 0.012f), 0.15f, {72, 72, 78, 255}, 0.0f, 0.7f);
   }
 
   // Seven-segment display. `lit` is the brightness of segments a b c d e f g and the decimal point.

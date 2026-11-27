@@ -455,6 +455,24 @@ void showcase(App& app, int group, int view) {
   }
 }
 
+void wiring(App& app) {
+  app.loadExample("counter");
+  app.pinLabels = true;
+  app.act({Toolbar::Action::Tool, 1});
+  app.camera.target = {9.0f, 0.0f, 0.5f};  // close in on the 555 and the 4026
+  app.camera.distance = 26.0f;
+  for (const Part& p : app.model.parts()) {
+    if (p.model != "NE555") continue;
+    const HoleRef out = p.pins[2];  // pin 3
+    for (const HoleRef& h : app.model.geometry().connected(out))
+      if (app.model.isFree(h)) {
+        SetMousePosition(int(onScreen(app, h).x), int(onScreen(app, h).y));
+        std::printf("wiring: over %s the tooltip says \"%s\"\n", holeToText(h).c_str(), app.hud.holeText(h).c_str());
+        break;
+      }
+  }
+}
+
 void report(const App& app, const Outcome& o) {
   if (o.led < 0 || o.transistor < 0 || o.zener < 0) return;
   std::printf("scripted circuit after reload: LED %s, transistor Ic %s, Zener holds %.2f V\n",

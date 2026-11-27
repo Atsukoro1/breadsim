@@ -19,6 +19,7 @@ struct Options {
   float seconds = 0.0f;       // time since the last frame, for the current beads
   float soundLevel = 0.0f;    // how loud the bench is right now, 0..1
   bool showVoltage = false;   // colour every strip and wire by its voltage
+  bool pinLabels = true;      // print what each chip and module leg is beside it
   std::optional<bsim::HoleRef> probes[2];  // the scope's probes, if it is showing
 };
 

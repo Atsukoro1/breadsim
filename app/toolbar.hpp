@@ -13,7 +13,7 @@ class Toolbar {
  public:
   enum class Action {
     None, New, Open, Save, Quit, Undo, Redo, Duplicate, Flip, Remove, FindPart,
-    Flow, Electrons, Voltage, Scope, Sound, Pause, Step, Speed, Example, Tool,
+    Flow, Electrons, Voltage, PinLabels, Scope, Sound, Pause, Step, Speed, Example, Tool,
   };
   // What a click asks for. `arg` is the speed, the example or the tool (0 select, 1 wire, 2 erase).
   struct Choice {
@@ -27,7 +27,7 @@ class Toolbar {
     int speed = 0;
     double seconds = 0.0;  // simulated time
     bool canUndo = false, canRedo = false, hasSelection = false;
-    bool flow = true, electrons = false, voltage = false, scope = false, sound = false;
+    bool flow = true, electrons = false, voltage = false, pinLabels = true, scope = false, sound = false;
     bool hasSound = false;  // something on the bench can make a noise
     int tool = 0;           // 0 select, 1 wire, 2 erase, 3 a part in hand
     double batteryAmps = 0.0;

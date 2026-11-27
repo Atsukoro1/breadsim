@@ -6,6 +6,7 @@
 #include "bsim/board/storage.hpp"
 #include "format.hpp"
 #include "picking.hpp"
+#include "pin_names.hpp"
 
 using namespace bsim;
 using namespace ui;
@@ -193,24 +194,38 @@ void Hud::drawNameTags(const Camera3D& camera, bool mouseOverHud) const {
   if (mouseOverHud || editor_.dragId >= 0) return;
 
   if (editor_.placingSomething()) {
-    // While placing, name the hole instead.
-    const auto hole = pick::holeAt(model_, camera, mouse);
-    if (!hole) return;
-    std::string s = format::upper(holeToText(*hole));
-    if (!model_.isFree(*hole)) s += "  taken";
-    const float w = g_.width(s.c_str(), 13, true) + 16;
-    fillRound({mouse.x + 18, mouse.y + 14, w, 22}, 6, {16, 18, 24, 215});
-    g_.text(s.c_str(), mouse.x + 26, mouse.y + 18, 13, kText, true);
+    // While placing, name the hole, and what a leg put there would be joined to.
+    if (const auto hole = pick::holeAt(model_, camera, mouse)) holeTag(*hole, mouse);
   } else if (const Part* p = model_.find(pick::hitAt(model_, camera, mouse).id)) {
     const bool onPin = drawPinTag(*p, camera, mouse);
-    if (!onPin && p->id != editor_.selected) drawNameTag(*p, camera, false);
-  } else if (showVoltage) {
-    // Nothing but board under the cursor: what the voltage view's colour there stands for.
-    if (const auto hole = pick::holeAt(model_, camera, mouse)) {
-      const auto volts = model_.holeVoltage(*hole);
-      cursorTag(format::upper(holeToText(*hole)) + (volts ? TextFormat("   %.2f V", *volts) : "   not connected"), mouse);
+    if (!onPin && p->id != editor_.selected) {  // a tooltip at the cursor, like any other program's
+      std::string s = g_.fit(titleOf(*p), 13, 260, true);
+      if (p->kind != PartKind::Capacitor && p->kind != PartKind::Chip) s += "   " + format::amps(model_.current(p->id));
+      cursorTag(s, mouse);
     }
+  } else if (const auto hole = pick::holeAt(model_, camera, mouse)) {
+    holeTag(*hole, mouse);
   }
+}
+
+// What a hole is joined to through its strip: "F12   555 timer pin 3 OUT, Red LED +   4.51 V".
+void Hud::holeTag(const HoleRef& hole, Vector2 mouse) const { cursorTag(holeText(hole), mouse); }
+
+std::string Hud::holeText(const HoleRef& hole) const {
+  std::string s = format::upper(holeToText(hole));
+  if (!model_.isFree(hole)) s += "  taken";
+  std::vector<std::string> joined;
+  const std::vector<HoleRef> strip = model_.geometry().connected(hole);
+  for (const Part& p : model_.parts()) {
+    if (p.kind == PartKind::Wire) continue;
+    for (int leg = 0; leg < int(p.pins.size()); ++leg)
+      if (std::find(strip.begin(), strip.end(), p.pins[size_t(leg)]) != strip.end()) joined.push_back(pins::legDescription(model_, p, leg));
+  }
+  if (hole.onRail) joined.clear();  // a whole rail: too many to list, and the colour says what it is
+  for (size_t i = 0; i < joined.size() && i < 3; ++i) s += (i == 0 ? "   " : ",  ") + joined[i];
+  if (joined.size() > 3) s += TextFormat(",  and %d more", int(joined.size() - 3));
+  if (const auto volts = model_.holeVoltage(hole); volts && (showVoltage || !joined.empty())) s += TextFormat("   %.2f V", *volts);
+  return s;
 }
 
 void Hud::cursorTag(const std::string& s, Vector2 mouse) const {

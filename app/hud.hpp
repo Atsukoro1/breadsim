@@ -35,6 +35,8 @@ class Hud {
   // A part's name with its value, and its live figures as (name, value) lines.
   using Readings = std::vector<std::pair<std::string, std::string>>;
   std::string titleOf(const bsim::Part& p) const;
+  // What the tooltip over a hole says: its name, the legs its strip joins, its voltage.
+  std::string holeText(const bsim::HoleRef& hole) const;
   Readings readingsOf(const bsim::Part& p) const;
 
  private:
@@ -44,6 +46,7 @@ class Hud {
   // The leg of a chip or transistor under the mouse: its number, name and voltage. False if there is none.
   bool drawPinTag(const bsim::Part& p, const Camera3D& camera, Vector2 mouse) const;
   void cursorTag(const std::string& s, Vector2 mouse) const;
+  void holeTag(const bsim::HoleRef& hole, Vector2 mouse) const;
 
   const gfx::Renderer& g_;
   const bsim::BoardModel& model_;

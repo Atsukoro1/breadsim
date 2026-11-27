@@ -40,6 +40,7 @@ std::vector<Toolbar::Menu> Toolbar::menus() const {
        {{"Current flow", "C", A::Flow, -1, s.flow},
         {"  as electrons", "", A::Electrons, -1, s.electrons, s.flow},
         {"Voltage colours", "V", A::Voltage, -1, s.voltage},
+        {"Pin labels", "L", A::PinLabels, -1, s.pinLabels},
         {"Oscilloscope", "O", A::Scope, -1, s.scope},
         {"Sound", "M", A::Sound, -1, s.sound, s.hasSound, true}}},
       {"Simulate",

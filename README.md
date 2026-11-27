@@ -80,6 +80,8 @@ and the like all have:
 
 ![The voltage view on the two-transistor blinker](docs/screenshots/volts.png)
 
+![Pin labels on a 555 and a 4026, with the wire tool in hand](docs/screenshots/pins.png)
+
 Editing follows the same conventions:
 
 - Select a resistor, capacitor or potentiometer, press **Enter** and type the
@@ -90,7 +92,13 @@ Editing follows the same conventions:
   minus rail black; **[** and **]** change it.
 - While you place a part, the holes the board joins to the one under the
   cursor light up.
-- Point at a chip's or transistor's leg for its number, name and voltage.
+- **Pin labels.** Every chip has its pin names printed along the edges of its
+  top, and modules, transistors and LEDs have theirs printed on the board
+  beside their legs: supply pins red, ground dark. **View → Pin labels** (or
+  **L**) turns them off, and then chips show their part number instead.
+- Point at a hole and a tooltip says what its strip is joined to ("H4  555
+  timer pin 3 OUT"), so you know where a wire will land before you place it.
+  Point at a leg for its number, name and voltage.
 - A part that burns out gets a warning badge that stays on it.
 
 ### Pick from 10,469 parts
@@ -249,6 +257,7 @@ The **Examples** menu loads any of these.
 | **P**, **N** | pause or run; step one millisecond while paused |
 | **-** and **=** | slower, faster: full speed, a tenth, a hundredth |
 | **V** | voltage view on or off |
+| **L** | pin labels on or off |
 | **Del** | remove the selected part |
 | **Alt** | show every part's reading |
 | **C**, **M** | current dots on or off; sound on or off |

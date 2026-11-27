@@ -38,6 +38,7 @@ struct App {
   FlowBeads flow;
   bool showCurrent = true;
   bool showVoltage = false;  // V: strips and wires coloured by voltage
+  bool pinLabels = true;     // L: each chip's and module's leg names, printed beside the legs
 
   // ---- the simulation's clock ----
   bool paused = false;       // P

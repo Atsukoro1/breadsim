@@ -94,6 +94,7 @@ void App::act(Toolbar::Choice choice) {
     case A::Flow: showCurrent = !showCurrent; break;
     case A::Electrons: flow.electrons = !flow.electrons; break;
     case A::Voltage: showVoltage = !showVoltage; break;
+    case A::PinLabels: pinLabels = !pinLabels; break;
     case A::Scope: scope.open = !scope.open; break;
     case A::Sound: audio.muted = !audio.muted; break;
     case A::Pause: paused = !paused; break;
@@ -192,6 +193,7 @@ void App::handleKeys() {
     if (IsKeyPressed(KEY_ONE + i)) editor.selectSlot(i);  // select, wire, erase
   if (IsKeyPressed(KEY_C)) showCurrent = !showCurrent;
   if (IsKeyPressed(KEY_V)) showVoltage = !showVoltage;
+  if (IsKeyPressed(KEY_L)) pinLabels = !pinLabels;
   if (IsKeyPressed(KEY_P)) paused = !paused;
   if (IsKeyPressed(KEY_N)) stepOnce();
   if (IsKeyPressed(KEY_MINUS)) setSpeed(speed + 1);
@@ -307,6 +309,7 @@ void App::draw(const char* capture) {
   scene::Options options;
   options.showCurrent = showCurrent;
   options.showVoltage = showVoltage;
+  options.pinLabels = pinLabels;
   options.mouseOverHud = overHud;
   options.dragging = editor.dragId >= 0 && dragged_ >= kDragThreshold;
   options.seconds = frameSeconds_;
@@ -340,6 +343,7 @@ void App::draw(const char* capture) {
   bar.flow = showCurrent;
   bar.electrons = flow.electrons;
   bar.voltage = showVoltage;
+  bar.pinLabels = pinLabels;
   bar.scope = scope.open;
   bar.sound = !audio.muted && audio.playing();
   bar.hasSound = model.hasSounders();
