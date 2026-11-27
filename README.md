@@ -6,6 +6,11 @@
 </p>
 
 <p align="center">
+  <a href="https://atsukoro1.github.io/breadsim/"><b>▶ Try it in your browser</b></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Atsukoro1/breadsim/actions/workflows/pages.yml"><img alt="Deploy" src="https://github.com/Atsukoro1/breadsim/actions/workflows/pages.yml/badge.svg"></a>
   <img alt="C++20" src="https://img.shields.io/badge/C%2B%2B-20-00599C">
   <img alt="Targets" src="https://img.shields.io/badge/builds-desktop%20%7C%20WebAssembly-654FF0">
   <img alt="Rendering" src="https://img.shields.io/badge/rendering-raylib%205.5-black">
@@ -166,6 +171,10 @@ source ~/emsdk/emsdk_env.sh && cmake --preset web && cmake --build --preset web 
 ```
 
 The web app ends up in `build/web/`; serve that folder over HTTP.
+
+Every push to `main` is built, tested and published to
+<https://atsukoro1.github.io/breadsim/> by
+[.github/workflows/pages.yml](.github/workflows/pages.yml).
 
 To save a picture of any example without opening a window:
 
