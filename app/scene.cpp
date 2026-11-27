@@ -118,15 +118,86 @@ void drawStripVoltages(gfx::Renderer& g, const BoardModel& model) {
   }
 }
 
-void drawParts(shapes::Painter& s, const BoardModel& model, float seconds, bool showVoltage) {
+// The bench, the board and the jumper wires never change while nothing is edited, so they are
+// merged into a few meshes (see gfx::Renderer::beginBake) and only rebuilt when they do.
+struct StaticCache {
+  gfx::Baked board, still;
+  int boardRows = -1;
+  unsigned stillKey = ~0u;
+};
+StaticCache& cache() {
+  static StaticCache c;
+  return c;
+}
+
+void drawBoard(gfx::Renderer& g, shapes::Painter& s, const BoardModel& model) {
+  StaticCache& c = cache();
+  if (c.boardRows != model.rows()) {
+    c.board.unload();
+    g.beginBake();
+    s.board(model);
+    s.battery(pos(model.batteryPlus()), pos(model.batteryMinus()));  // never moves either
+    c.board = g.endBake();
+    c.boardRows = model.rows();
+  }
+  g.draw(c.board);
+}
+
+// Parts whose picture never changes while they sit there: no light, no moving piece, no state.
+bool looksStill(const Part& p, const CatalogEntry* e) {
+  switch (p.kind) {
+    case PartKind::Resistor:
+    case PartKind::Capacitor:
+    case PartKind::Transistor: return true;
+    case PartKind::Chip:
+      return e && e->shape.empty() && e->legs == 0 && e->chip != ChipType::SevenSegment && e->chip != ChipType::BarGraph &&
+             e->chip != ChipType::Relay;
+    default: return false;
+  }
+}
+
+void drawStillPart(shapes::Painter& s, const BoardModel& model, const Part& p, const CatalogEntry* e) {
+  const Vector3 a = pos(p.a), b = pos(p.b);
+  switch (p.kind) {
+    case PartKind::Resistor: s.resistor(a, b, p.value); break;
+    case PartKind::Capacitor: s.capacitor(a, b, p.value); break;
+    case PartKind::Transistor:
+      if (e->device == CatalogEntry::Device::Mosfet) s.powerTransistor(a, pos(p.mid), b);
+      else s.transistor(a, pos(p.mid), b);
+      break;
+    case PartKind::Chip: drawChip(s, model, p, *e); break;
+    default: break;
+  }
+}
+
+// The jumper wires and every part that looks still, merged; rebuilt whenever the board is edited.
+void drawStill(gfx::Renderer& g, shapes::Painter& s, const BoardModel& model, bool showVoltage) {
+  StaticCache& c = cache();
+  const unsigned key = model.revision() * 2u + (showVoltage ? 1u : 0u);
+  if (c.stillKey != key) {
+    c.still.unload();
+    g.beginBake();
+    for (const Part& p : model.parts()) {
+      if (p.kind == PartKind::Wire && !showVoltage) s.wire(pos(p.a), pos(p.b), shapes::wireColor(p.color));
+      else if (looksStill(p, model.entryOf(p))) drawStillPart(s, model, p, model.entryOf(p));
+    }
+    c.still = g.endBake();
+    c.stillKey = key;
+  }
+  g.draw(c.still);
+  if (showVoltage)  // coloured by voltage, which changes all the time: drawn as they are
+    for (const Part& p : model.parts())
+      if (p.kind == PartKind::Wire) s.wire(pos(p.a), pos(p.b), ui::voltColor(model.legVoltages(p.id)[0]));
+}
+
+void drawParts(shapes::Painter& s, const BoardModel& model, float seconds) {
   for (const Part& p : model.parts()) {
     const Vector3 a = pos(p.a), b = pos(p.b);
     const CatalogEntry* e = model.entryOf(p);
+    if (looksStill(p, e)) continue;  // see drawStill
     if (e && !e->shape.empty() && drawShaped(s, model, p, *e)) continue;
     switch (p.kind) {
-      case PartKind::Wire:
-        s.wire(a, b, showVoltage ? ui::voltColor(model.legVoltages(p.id)[0]) : shapes::wireColor(p.color));
-        break;
+      case PartKind::Wire: break;  // see drawWires
       case PartKind::Resistor: s.resistor(a, b, p.value); break;
       case PartKind::Capacitor: s.capacitor(a, b, p.value); break;
       case PartKind::Switch:
@@ -281,14 +352,14 @@ static void printChipMarkings(const gfx::Renderer& g, const BoardModel& model, c
 void draw(gfx::Renderer& g, const BoardModel& model, const Editor& editor, const Camera3D& camera, FlowBeads& flow,
           const Options& options) {
   shapes::Painter s{g};
-  s.board(model);
+  drawBoard(g, s, model);
   rlDisableDepthTest();  // the board's printing and the voltage colours lie on it like its other markings
   if (options.showVoltage) drawStripVoltages(g, model);
   printBoardLabels(g, model);
   rlDrawRenderBatchActive();
   rlEnableDepthTest();
-  s.battery(pos(model.batteryPlus()), pos(model.batteryMinus()));
-  drawParts(s, model, options.seconds, options.showVoltage);
+  drawStill(g, s, model, options.showVoltage);
+  drawParts(s, model, options.seconds);
   // Printing on parts: hidden by what is in front of it, but writing no depth of its own, so the
   // see-through corners of its letters never cut holes in what is drawn later.
   rlDisableBackfaceCulling();
@@ -298,7 +369,7 @@ void draw(gfx::Renderer& g, const BoardModel& model, const Editor& editor, const
   rlEnableDepthMask();
   rlEnableBackfaceCulling();
   drawEditorMarkers(g, s, model, editor, camera, options);
-  if (options.showCurrent) flow.draw(g, model, options.seconds);
+  if (options.showCurrent) flow.draw(model, camera, options.seconds);
 
   // See-through LED lenses go after everything solid.
   for (const Part& p : model.parts()) {

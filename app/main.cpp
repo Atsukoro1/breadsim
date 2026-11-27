@@ -13,6 +13,7 @@
 //                 tone, code (the program editor), scope, tools (undo, typed values, the clock,
 //                 the voltage view), inventory, menu, examples
 
+#include <cstdio>
 #include <string>
 #include <vector>
 
@@ -85,7 +86,11 @@ void runScreenshot(App& a, const Arguments& args) {
   if (TextIsEqual(args.scenario, "scope")) scripted::useScope(a);
   if (TextIsEqual(args.scenario, "tools")) scripted::useTools(a);
   if (TextIsEqual(TextSubtext(args.scenario, 0, 5), "parts")) scripted::showcase(a, args.scenario[5] - '0', TextFindIndex(args.scenario, "top") > 0 ? 1 : TextFindIndex(args.scenario, "low") > 0 ? 2 : 0);
-  for (int i = 0; i < args.frames; ++i) a.frame();
+  double total = 0.0, sim = 0.0, present = 0.0;
+  for (int i = 0; i < args.frames; ++i) {
+    a.frame();
+    total += a.lastFrameMs, sim += a.lastSimMs, present += a.lastPresentMs;
+  }
   if (TextIsEqual(args.scenario, "inventory")) {
     a.inventory.focus(true);
     a.inventory.query = "sensor";
@@ -93,6 +98,9 @@ void runScreenshot(App& a, const Arguments& args) {
   if (TextIsEqual(args.scenario, "menu")) a.toolbar.openMenu("View");
   if (TextIsEqual(args.scenario, "examples")) a.toolbar.openMenu("Examples");
   a.frame(args.capture);
+  const double n = args.frames > 0 ? args.frames : 1;
+  std::printf("frame: %d mesh draws; %.2f ms a frame on average: simulation %.2f, presenting %.2f, the rest %.2f\n", a.lastDrawCalls,
+              total / n, sim / n, present / n, (total - sim - present) / n);
   scripted::report(a, outcome);
 }
 #endif

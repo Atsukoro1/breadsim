@@ -92,6 +92,7 @@ void App::act(Toolbar::Choice choice) {
     case A::Remove: editor.removeSelected(); break;
     case A::FindPart: inventory.focus(true); break;
     case A::Flow: showCurrent = !showCurrent; break;
+    case A::Electrons: flow.electrons = !flow.electrons; break;
     case A::Voltage: showVoltage = !showVoltage; break;
     case A::Scope: scope.open = !scope.open; break;
     case A::Sound: audio.muted = !audio.muted; break;
@@ -262,6 +263,7 @@ void App::handleMouse() {
 // ---- a frame ----------------------------------------------------------------
 
 void App::frame(const char* capture) {
+  const double started = GetTime();
   pictures.ensure(model.catalog());  // must happen outside BeginDrawing
   camera.raise = scope.open ? 0.2f : 0.0f;  // keep the bench clear of the scope docked below it
   handleKeys();
@@ -278,12 +280,17 @@ void App::frame(const char* capture) {
   }
   if (paused) steps = stepOnce_ ? kStepsPerSingleStep : 0;
   stepOnce_ = false;
+  const double simStart = GetTime();
   if (steps > 0) model.advance(kTimeStep, steps);
+  lastSimMs = (GetTime() - simStart) * 1e3;
   if (speed > 0 || paused) model.sound().clear();  // slowed sound would only be a rumble
   audio.feed(model.sound());
   inspector.sample();
 
+  g.drawCalls = 0;
   draw(capture);
+  lastDrawCalls = g.drawCalls;
+  lastFrameMs = (GetTime() - started) * 1e3;
 }
 
 void App::draw(const char* capture) {
@@ -315,6 +322,7 @@ void App::draw(const char* capture) {
     hud.drawNameTags(view, overHud);
   }
   if (showVoltage) hud.drawVoltageScale();
+  if (showCurrent) hud.drawFlowLegend(flow.electrons, showVoltage);
   hud.drawNotices(toast);
   if (!code.open) scope.draw();
 
@@ -330,6 +338,7 @@ void App::draw(const char* capture) {
   bar.canRedo = history.canRedo();
   bar.hasSelection = editor.selectedPart() != nullptr;
   bar.flow = showCurrent;
+  bar.electrons = flow.electrons;
   bar.voltage = showVoltage;
   bar.scope = scope.open;
   bar.sound = !audio.muted && audio.playing();
@@ -345,5 +354,7 @@ void App::draw(const char* capture) {
     ExportImage(shot, capture);
     UnloadImage(shot);
   }
+  const double presentStart = GetTime();
   EndDrawing();
+  lastPresentMs = (GetTime() - presentStart) * 1e3;
 }

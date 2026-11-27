@@ -25,6 +25,8 @@ class Hud {
   void drawWarnings(const Camera3D& camera) const;
   // The colour scale of the voltage view, in a corner of the bench view.
   void drawVoltageScale() const;
+  // What the moving dots mean, in a corner of the bench view (above the voltage scale if that is showing).
+  void drawFlowLegend(bool electrons, bool aboveScale) const;
   bool showVoltage = false;  // hovering a hole then names its voltage
 
   // Name tags: the part under the cursor, the hole while placing, or every part while Alt is held.

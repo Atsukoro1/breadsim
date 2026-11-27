@@ -38,6 +38,7 @@ std::vector<Toolbar::Menu> Toolbar::menus() const {
         {"Find a part", "Ctrl+F", A::FindPart, -1, false, true, true}}},
       {"View",
        {{"Current flow", "C", A::Flow, -1, s.flow},
+        {"  as electrons", "", A::Electrons, -1, s.electrons, s.flow},
         {"Voltage colours", "V", A::Voltage, -1, s.voltage},
         {"Oscilloscope", "O", A::Scope, -1, s.scope},
         {"Sound", "M", A::Sound, -1, s.sound, s.hasSound, true}}},

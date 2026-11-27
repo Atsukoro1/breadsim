@@ -62,6 +62,10 @@ struct App {
   CodeEditor code{g, model};  // E on a selected microcontroller
   BenchFiles files{model, toast};
 
+  int lastDrawCalls = 0;     // in the last frame drawn, for measuring
+  double lastFrameMs = 0.0;    // the last frame, all of it
+  double lastSimMs = 0.0;      // of which the simulation
+  double lastPresentMs = 0.0;  // and handing the picture to the screen (waiting for the GPU)
   bool fixedStep = false;  // advance exactly 1/60 s per frame, whatever the real frame time
   bool wantsQuit = false;
 

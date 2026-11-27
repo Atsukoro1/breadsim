@@ -263,6 +263,17 @@ void Hud::drawWarnings(const Camera3D& camera) const {
   }
 }
 
+void Hud::drawFlowLegend(bool electrons, bool aboveScale) const {
+  const Rectangle view = viewport();
+  const char* text = electrons ? "electron flow   (speed: log of current)" : "conventional current   (speed: log of current)";
+  const float w = g_.width(text, 12) + 34, h = 24, x = view.x + 10, y = view.y + view.height - h - 10 - (aboveScale ? 30 : 0);
+  fillRound({x, y, w, h}, 5, {22, 24, 30, 236});
+  strokeRound({x, y, w, h}, 5, 1.0f, kPanelEdge);
+  DrawCircleV({x + 13, y + h / 2}, 5.5f, {20, 20, 20, 255});
+  DrawCircleV({x + 13, y + h / 2}, 4.0f, electrons ? Color{64, 224, 255, 255} : Color{255, 214, 0, 255});
+  g_.text(text, x + 25, y + 6, 12, kDim);
+}
+
 void Hud::drawVoltageScale() const {
   const Rectangle view = viewport();
   const float w = 190, h = 24, x = view.x + 10, y = view.y + view.height - h - 10;

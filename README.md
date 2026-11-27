@@ -44,8 +44,13 @@ Every picture on this page was saved by the app itself, with
 
 Parts go into holes, and holes in the same strip are connected, as on a real
 board. The simulator solves the circuit live, about 10,000 steps per second of
-circuit time. Yellow beads move along every wire and part, faster where more
-current flows. The gauge at the top left shows what the 9 V battery supplies.
+circuit time. Current is shown the way Falstad, EveryCircuit and PhET show it:
+small dots, all the same size and evenly spaced, ride along every wire and
+through every part. Their speed follows the logarithm of the current, so a
+microamp still creeps and an amp does not blur, and it is capped so they never
+seem to run backwards; below a microamp they fade out. **View → as electrons**
+turns them cyan and runs them the other way. The gauge at the top right shows
+what the 9 V battery supplies.
 
 ![A 555 and a 4017 running a light along an LED bar graph](docs/screenshots/chaser.png)
 
@@ -246,7 +251,7 @@ The **Examples** menu loads any of these.
 | **V** | voltage view on or off |
 | **Del** | remove the selected part |
 | **Alt** | show every part's reading |
-| **C**, **M** | current beads on or off; sound on or off |
+| **C**, **M** | current dots on or off; sound on or off |
 | **F5** or **Ctrl+S**, **F9** | save, load |
 | **Esc** | back out one step: the menu, the search, the part in hand, the selection |
 
@@ -286,7 +291,13 @@ To save a picture of any example without opening a window:
 
 - **Solver.** Modified Nodal Analysis with Newton-Raphson for nonlinear parts,
   backward Euler in time, and a step that halves itself when a circuit
-  switches too fast to follow.
+  switches too fast to follow. The matrix is solved sparsely: the elimination
+  order and fill-in are worked out once and reused while the circuit keeps the
+  same shape, which made the busiest example about four times faster.
+- **Drawing.** Everything that does not change between frames (the bench, the
+  board, the wires, resistors, chips) is merged into a few meshes and drawn
+  with a dozen calls instead of about two thousand; the current dots are drawn
+  in a single batch.
 - **Devices.** Diodes follow the Shockley equation, bipolar transistors the
   Ebers-Moll model, MOSFETs and JFETs their level-1 models, all with the
   parameters from each part's SPICE model.

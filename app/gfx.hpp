@@ -95,6 +95,23 @@ inline Mesh prismMesh(const std::vector<Vector2>& outline, const std::vector<boo
   return mesh;
 }
 
+// Geometry merged ahead of time: one mesh per material, drawn in the order the materials first
+// appeared, each with the depth test as it was then. See Renderer::beginBake.
+struct Baked {
+  struct Batch {
+    Mesh mesh{};
+    Color color{};
+    float emissive = 0.0f, gloss = 0.25f;
+    bool depthTest = true;
+  };
+  std::vector<Batch> batches;
+  bool empty() const { return batches.empty(); }
+  void unload() {
+    for (Batch& b : batches) UnloadMesh(b.mesh);
+    batches.clear();
+  }
+};
+
 struct Renderer {
   Shader shader{};
   Mesh cube{}, cylinder{}, sphere{}, dome{}, dShape{};
@@ -153,7 +170,57 @@ struct Renderer {
   void begin(const Camera3D& camera) const { SetShaderValue(shader, locView, &camera.position, SHADER_UNIFORM_VEC3); }
 
   // gloss: 0 matte plastic, about 0.25 ordinary, towards 1 polished metal.
+  int drawCalls = 0;  // since the last frame began; for measuring
+
+  // ---- baking ----
+  // Between beginBake() and endBake(), draw() does not draw: it adds the shape, already moved into
+  // place, to a mesh for its material. A scene of a thousand boxes then costs a dozen draw calls.
+  void beginBake() {
+    baking_ = true;
+    pending_.clear();
+  }
+  Baked endBake() {
+    baking_ = false;
+    Baked out;
+    for (Pending& p : pending_) {
+      Baked::Batch b;
+      b.color = p.color, b.emissive = p.emissive, b.gloss = p.gloss, b.depthTest = p.depthTest;
+      b.mesh.vertexCount = int(p.positions.size() / 3);
+      b.mesh.triangleCount = b.mesh.vertexCount / 3;
+      b.mesh.vertices = (float*)MemAlloc(unsigned(sizeof(float) * p.positions.size()));
+      b.mesh.normals = (float*)MemAlloc(unsigned(sizeof(float) * p.normals.size()));
+      std::memcpy(b.mesh.vertices, p.positions.data(), sizeof(float) * p.positions.size());
+      std::memcpy(b.mesh.normals, p.normals.data(), sizeof(float) * p.normals.size());
+      UploadMesh(&b.mesh, false);
+      out.batches.push_back(b);
+    }
+    pending_.clear();
+    return out;
+  }
+  void draw(const Baked& baked) {
+    for (const Baked::Batch& b : baked.batches) {
+      depthTest(b.depthTest);
+      draw(b.mesh, MatrixIdentity(), b.color, b.emissive, b.gloss);
+    }
+    depthTest(true);
+  }
+  // Turns the depth test on or off: at once when drawing, for what follows when baking.
+  void depthTest(bool on) {
+    if (baking_) {
+      bakingDepth_ = on;
+      return;
+    }
+    rlDrawRenderBatchActive();
+    if (on) rlEnableDepthTest();
+    else rlDisableDepthTest();
+  }
+
   void draw(const Mesh& mesh, Matrix transform, Color color, float emissive = 0.0f, float gloss = 0.25f) {
+    if (baking_) {
+      bake(mesh, transform, color, emissive, gloss);
+      return;
+    }
+    ++drawCalls;
     material.maps[MATERIAL_MAP_DIFFUSE].color = color;
     SetShaderValue(shader, locEmissive, &emissive, SHADER_UNIFORM_FLOAT);
     SetShaderValue(shader, locGloss, &gloss, SHADER_UNIFORM_FLOAT);
@@ -209,6 +276,44 @@ struct Renderer {
     rlEnableBackfaceCulling();
   }
 
+ private:
+  struct Pending {
+    Color color;
+    float emissive, gloss;
+    bool depthTest;
+    std::vector<float> positions, normals;
+  };
+  bool baking_ = false, bakingDepth_ = true;
+  std::vector<Pending> pending_;
+
+  void bake(const Mesh& mesh, Matrix transform, Color color, float emissive, float gloss) {
+    Pending* into = nullptr;
+    for (Pending& p : pending_)
+      if (p.color.r == color.r && p.color.g == color.g && p.color.b == color.b && p.color.a == color.a && p.emissive == emissive &&
+          p.gloss == gloss && p.depthTest == bakingDepth_)
+        into = &p;
+    if (!into) {
+      pending_.push_back({color, emissive, gloss, bakingDepth_, {}, {}});
+      into = &pending_.back();
+    }
+    // Normals go through the inverse transpose, so non-uniform scaling keeps them square to the faces.
+    const Matrix normalMatrix = MatrixTranspose(MatrixInvert(transform));
+    auto add = [&](int v) {
+      const Vector3 p = Vector3Transform({mesh.vertices[3 * v], mesh.vertices[3 * v + 1], mesh.vertices[3 * v + 2]}, transform);
+      Vector3 n = {mesh.normals[3 * v], mesh.normals[3 * v + 1], mesh.normals[3 * v + 2]};
+      n = Vector3Normalize({normalMatrix.m0 * n.x + normalMatrix.m4 * n.y + normalMatrix.m8 * n.z,
+                            normalMatrix.m1 * n.x + normalMatrix.m5 * n.y + normalMatrix.m9 * n.z,
+                            normalMatrix.m2 * n.x + normalMatrix.m6 * n.y + normalMatrix.m10 * n.z});
+      into->positions.insert(into->positions.end(), {p.x, p.y, p.z});
+      into->normals.insert(into->normals.end(), {n.x, n.y, n.z});
+    };
+    if (mesh.indices)
+      for (int i = 0; i < mesh.triangleCount * 3; ++i) add(mesh.indices[i]);
+    else
+      for (int v = 0; v < mesh.vertexCount; ++v) add(v);
+  }
+
+ public:
   void text(const char* s, float x, float y, float size, Color color, bool heavy = false) const {
     DrawTextEx(heavy ? bold : font, s, {std::round(x), std::round(y)}, size, ownFont ? 0.0f : size / 10.0f, color);
   }

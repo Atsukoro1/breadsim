@@ -77,7 +77,7 @@ camera          OrbitCamera
 scene           the 3D picture: board, parts, the editor's markers
 shapes          Painter: how each part is drawn
 gfx             Renderer: meshes, the lit shader, text
-flow            FlowBeads: the beads that show current
+flow            FlowBeads: the dots that show current, one batch of billboards
 audio           AudioOut: the bench's recorded sound, out through the speakers
 part_pictures   PartPictures: small 3D pictures for the parts panel and the inspector
 
