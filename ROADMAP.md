@@ -101,7 +101,77 @@ builds natively as a desktop app.
 - [x] Every imported FET is solved in a test circuit; a 2N7000 switching an LED is tested on the board
 - [x] TO-220 shape for MOSFETs, FET symbols in the catalog, drain / Vgs / Vds readings, a live voltage and current trace for the selected part
 - [ ] SPICE subcircuits (.SUBCKT) with controlled sources: needed for op-amps, regulators, the 555 and manufacturer macro-models
-- [ ] Interface look: two attempts so far (flat panels, then a neon console) both read as a web page; to be redone as a game-style HUD or in-world workbench
+
+### M4e — Game HUD (done)
+- [x] The bench fills the screen: no sidebars or top bar
+- [x] Hotbar of ten slots along the bottom (keys 1-9 and 0): hand, wire, eraser and seven parts, each with a 3D picture of the part
+- [x] Inventory on Tab: a grid of part tiles with 3D pictures, category tabs, type-to-search, hover descriptions; picking a part puts it in the hotbar and in hand
+- [x] Readings float over the parts: a pinned tag with a live trace for the selected part, name tags on hover, all parts while Alt is held
+- [x] Pause menu on Esc (it pauses the simulation): save, load, examples, clear; F5 and F9 for quick save and load
+- [x] Battery gauge with a load meter; notices as banners
+- [x] Workbench and cutting mat under the board
+- [ ] Drag a part from the inventory straight onto the board; rearrange hotbar slots by dragging
+- [ ] Sound; a small first-run walkthrough
+
+### M7a — Displays and chips (done)
+- [x] Parts with any number of pins: legs in a row, and chip packages straddling the centre gap
+- [x] Chips go down with one click; every hole they would take is shown first; they drag as one piece
+- [x] Displays: 7-segment (common cathode), ten-LED bar graph, RGB LED
+- [x] Behavioural chips: 555 timer, 4017 and 4026 counters, 74HC00/02/04/08/32/86 gates
+- [x] Chips read their inputs once per accepted step and drive outputs through a small resistance, so they never trouble the solver; outputs lag inputs by one 0.1 ms step
+- [x] Pin-by-pin voltage readout and a state line ("count 7") on a selected chip; part number printed on the package
+- [x] Example: a 555 clocking a 4026 that drives a 7-segment display
+- [ ] Common-anode displays; multi-digit displays; a character LCD
+- [ ] Holes under a wide part's body are still treated as free
+- [ ] The 555 is modelled as the rail-to-rail CMOS kind; a bipolar NE555's output drop is not modelled
+
+### M7b — More chips (done)
+- [x] Chip code organised by family under `devices/chips/`, made through one factory
+- [x] Gate chips described by one line of data each ("nand 1,2>3 4,5>6 ..."): 74HC00/02/04/08/10/11/14/20/27/30/32/86 and CD4001/4011/4069/4070/4071/4081/4093
+- [x] Counters: 4040, 74HC160/161/163. Flip-flops: 74HC74, 4013. Shift registers: 74HC595 (with tri-state outputs), 74HC164
+- [x] Decoders and selectors: 74HC138, 74HC139, 74HC151, 74HC157. Adder: 74HC283. Display driver: 4511
+- [x] LM358 op-amp, solved together with the circuit so feedback works; LM393 comparator with open-collector outputs
+- [x] 40 chips and displays in all; every one is placed on a board and stepped in a test
+- [x] Pin layouts and pin behaviour of all 38 chips and both displays checked against manufacturer datasheets (TI, onsemi, Kingbright): all matched; two pin labels corrected
+- [ ] Not yet checked against a datasheet: which counts the 4026's carry output is high for, whether the 4026 draws 6 and 9 with tails, and the RGB LED's leg order
+- [ ] Schmitt-trigger chips (74HC14, 4093) switch at half supply like the others: no hysteresis yet
+- [ ] Voltage regulators (7805, LM317), JK flip-flops, up/down counters, 4060, analogue switches (4066)
+- [x] Examples: light chaser (555, 4017, bar graph), binary counter (555, 74HC161, four LEDs), op-amp dimmer (potentiometer, LM358, LED)
+- [x] Examples live in one list in the core; the Esc menu has an Examples page with a line on what each shows
+- [ ] More examples: shift-register display (74HC595), 4511 with a counter, a comparator, an op-amp oscillator
+
+### M7c — Sound and sensors (done)
+- [x] Buzzer (beeps on DC) and piezo speaker (plays the waveform across it), heard through the computer's speakers
+- [x] The bench records one sound sample per 0.1 ms step; the app plays them at 10 kHz through a ring buffer, with the steady part of the signal removed
+- [x] Push button: closed only while held with the mouse or Space
+- [x] Light sensor and thermistor: resistors whose value follows a level set with [ and ]
+- [x] Rings rise off a part that is sounding; M mutes; `--mute` starts silent
+- [x] Example: a 555 tone whose pitch follows the light sensor, gated by the push button
+- [ ] Tones above about 1 kHz come out flat (909 Hz where the formula says 1176 Hz): chips react one step late, and at 0.1 ms steps that is a large part of a short cycle. Needs a shorter step for audio circuits
+- [ ] Sound in the browser build is untested, and browsers only start audio after a click
+- [ ] Motor, relay, microphone; a room-wide light level in place of setting each sensor by hand
+
+### M7d — Water sensor and microcontrollers (done)
+- [x] Water sensor: two bare tracks, 10 M dry to 10 k under water, wetness set with [ and ]
+- [x] Lua 5.4 built into the core (`third_party/lua`), for native and WebAssembly alike
+- [x] Microcontroller chip: runs a Lua program with Arduino's functions (`setup`/`loop`, `pinMode`, `digitalWrite`, `digitalRead`, `analogRead`, `analogWrite`, `tone`, `delay`, `millis`, `print`), about 1,000 Lua instructions per 0.1 ms step
+- [x] Programs cannot hang the bench (they are paused every step), cannot use more than 8 MB, and have no file or system access; mistakes are shown with their line
+- [x] Two parts: Micro 8 (5 pins, laid out like an ATtiny85) and Micro 28 (20 pins, like an ATmega328). They run on 3 V and up, unlike the real 5 V chips
+- [x] The program is part of the part: saved with the board, restarted when uploaded or when power returns
+- [x] Program editor on E: syntax colours, auto-indent, the chip's status and error line, its pins, what it printed
+- [x] Example: a water alarm (probe, LED, buzzer)
+- [x] Fixed on the way: saved boards lost parts whose name has a space (Push button)
+- [ ] The editor has no text selection, undo or find; Ctrl+C copies the whole program
+- [ ] The editor and the clipboard are untested in the browser
+- [ ] Real C/C++ Arduino sketches and AVR firmware are not supported: programs are Lua
+- [ ] Serial, I2C and SPI between chips; interrupts; EEPROM; a servo and a character LCD to drive
+
+### Code structure
+- [x] Core split into `solver/`, `devices/`, `catalog/` and `board/`, one concern per file (see ARCHITECTURE.md)
+- [x] `BoardModel` (what is plugged in) separated from `BoardCircuit` (the solver circuit built from it)
+- [x] Qucs importer broken into one reader per device type
+- [x] `app/main.cpp` (one 1,570-line struct) broken into `App`, `Editor`, `Hud`, `Inventory`, `PauseMenu`, `PartPictures`, `FlowBeads`, `BenchFiles`, scene, picking and the scripted play-through
+- [ ] A test framework (doctest) in place of the hand-written test macros; tests split per module
 
 ### M5 — Free-wire and schematic views
 - [ ] Parts placed freely in space, wires pin to pin

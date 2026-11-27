@@ -1,0 +1,263 @@
+#include "bsim/board/board_model.hpp"
+
+#include <algorithm>
+#include <cmath>
+
+namespace bsim {
+
+BoardModel::BoardModel(int rows)
+    : geometry_(rows),
+      battery_{HoleRef::power(Breadboard::Rail::TopPlus, 1), HoleRef::power(Breadboard::Rail::BottomMinus, 1)} {}
+
+BoardModel::~BoardModel() = default;
+
+// ---- placement rules --------------------------------------------------------
+
+bool BoardModel::isFree(const HoleRef& h, int ignoreId) const {
+  if (h == battery_.plus || h == battery_.minus) return false;
+  return std::none_of(parts_.begin(), parts_.end(), [&](const Part& p) {
+    return p.id != ignoreId && std::find(p.pins.begin(), p.pins.end(), h) != p.pins.end();
+  });
+}
+
+std::vector<HoleRef> BoardModel::pinsFor(const CatalogEntry* entry, const HoleRef& a, const HoleRef& b) const {
+  if (!exists(a) || !exists(b) || a == b) return {};
+  const Package package = entry ? entry->package() : Package::TwoLeg;
+  if (package == Package::Inline) return geometry_.inlinePins(a, b, entry->pins());
+  if (package == Package::Dip) {
+    // a is pin 1 in the bottom row; b must be the last pin, straight across.
+    if (a.onRail || a.column != entry->dipBottom) return {};
+    std::vector<HoleRef> pins = geometry_.dipPins(a, entry->pins(), entry->dipTop);
+    if (pins.empty() || !(pins.back() == b)) return {};
+    return pins;
+  }
+  return {a, b};
+}
+
+bool BoardModel::fits(const CatalogEntry* entry, PartKind kind, const HoleRef& a, const HoleRef& b, int ignoreId) const {
+  const std::vector<HoleRef> pins = pinsFor(entry, a, b);
+  if (pins.empty()) return false;
+  for (const HoleRef& pin : pins)
+    if (!isFree(pin, ignoreId)) return false;
+  if (pins.size() == 2) {  // legs that bend: they must reach, and not be cramped
+    const Reach reach = reachOf(kind);
+    const double distance = span(a, b);
+    if (distance < reach.min - 1e-9 || distance > reach.max + 1e-9) return false;
+  }
+  return true;
+}
+
+bool BoardModel::canPlace(PartKind kind, const HoleRef& a, const HoleRef& b) const {
+  return fits(kind == PartKind::Wire ? nullptr : &catalog_.defaultFor(kind), kind, a, b, -1);
+}
+
+bool BoardModel::canPlace(const std::string& model, const HoleRef& a, const HoleRef& b) const {
+  const CatalogEntry* e = catalog_.find(model);
+  return e && fits(e, e->kind, a, b, -1);
+}
+
+std::vector<HoleRef> BoardModel::pinsOf(const std::string& model, const HoleRef& a, const HoleRef& b) const {
+  const CatalogEntry* e = catalog_.find(model);
+  return e ? pinsFor(e, a, b) : std::vector<HoleRef>{};
+}
+
+std::optional<std::pair<HoleRef, HoleRef>> BoardModel::chipEnds(const std::string& model, const HoleRef& clicked) const {
+  const CatalogEntry* e = catalog_.find(model);
+  if (!e || e->package() != Package::Dip || clicked.onRail) return std::nullopt;
+  return std::pair{HoleRef::strip(e->dipBottom, clicked.row), HoleRef::strip(e->dipTop, clicked.row)};
+}
+
+bool BoardModel::canMove(int id, const HoleRef& a, const HoleRef& b) const {
+  const Part* p = find(id);
+  return p && fits(entryOf(*p), p->kind, a, b, id);
+}
+
+// ---- editing ----------------------------------------------------------------
+
+int BoardModel::add(PartKind kind, const std::string& model, const HoleRef& a, const HoleRef& b, double value) {
+  const CatalogEntry* entry = kind == PartKind::Wire ? nullptr : catalog_.find(model);
+  if (!fits(entry, kind, a, b, -1)) return -1;
+  Part p;
+  p.id = nextId_++;
+  p.kind = kind;
+  p.model = model;
+  p.a = a;
+  p.b = b;
+  p.pins = pinsFor(entry, a, b);
+  if (p.pins.size() > 2) p.mid = p.pins[1];
+  p.value = value;
+  if (entry) p.code = entry->defaultCode;
+  parts_.push_back(p);
+  circuitStale_ = true;
+  return p.id;
+}
+
+int BoardModel::place(PartKind kind, const HoleRef& a, const HoleRef& b) {
+  if (kind == PartKind::Wire) return add(kind, "", a, b, 0.0);
+  const CatalogEntry& e = catalog_.defaultFor(kind);
+  return add(kind, e.name, a, b, e.value);
+}
+
+int BoardModel::place(PartKind kind, const HoleRef& a, const HoleRef& b, double value) {
+  return add(kind, kind == PartKind::Wire ? "" : catalog_.defaultFor(kind).name, a, b, value);
+}
+
+int BoardModel::place(const std::string& model, const HoleRef& a, const HoleRef& b) {
+  const CatalogEntry* e = catalog_.find(model);
+  return e ? add(e->kind, e->name, a, b, e->value) : -1;
+}
+
+bool BoardModel::move(int id, const HoleRef& a, const HoleRef& b) {
+  if (!canMove(id, a, b)) return false;
+  Part* p = findMutable(id);
+  p->a = a;
+  p->b = b;
+  p->pins = pinsFor(entryOf(*p), a, b);
+  if (p->pins.size() > 2) p->mid = p->pins[1];
+  circuitStale_ = true;
+  return true;
+}
+
+bool BoardModel::remove(int id) {
+  const auto it = std::find_if(parts_.begin(), parts_.end(), [&](const Part& p) { return p.id == id; });
+  if (it == parts_.end()) return false;
+  parts_.erase(it);
+  circuitStale_ = true;
+  return true;
+}
+
+void BoardModel::clear() {
+  parts_.clear();
+  circuitStale_ = true;
+}
+
+const Part* BoardModel::find(int id) const {
+  for (const Part& p : parts_)
+    if (p.id == id) return &p;
+  return nullptr;
+}
+
+Part* BoardModel::findMutable(int id) { return const_cast<Part*>(find(id)); }
+
+// These three keep the wiring, so the running circuit is updated in place.
+
+void BoardModel::setClosed(int id, bool closed) {
+  Part* p = findMutable(id);
+  if (!p || p->kind != PartKind::Switch) return;
+  p->closed = closed;
+  if (circuit_) circuit_->setSwitch(id, closed);
+}
+
+void BoardModel::setValue(int id, double value) {
+  Part* p = findMutable(id);
+  if (!p || value <= 0.0) return;
+  const bool hasValue = p->kind == PartKind::Resistor || p->kind == PartKind::Capacitor || p->kind == PartKind::Potentiometer;
+  if (!hasValue) return;
+  p->value = value;
+  if (circuit_) circuit_->setValue(*p);
+}
+
+void BoardModel::setPosition(int id, double position) {
+  Part* p = findMutable(id);
+  if (!p || (p->kind != PartKind::Potentiometer && p->kind != PartKind::Sensor)) return;
+  p->position = std::clamp(position, 0.0, 1.0);
+  if (circuit_) circuit_->setValue(*p);
+}
+
+void BoardModel::setCode(int id, const std::string& code) {
+  Part* p = findMutable(id);
+  if (!p || p->kind != PartKind::Chip || entryOf(*p)->chip != ChipType::Microcontroller) return;
+  p->code = code;
+  circuitStale_ = true;  // a fresh chip is built, which is a reset
+}
+
+// ---- simulation -------------------------------------------------------------
+
+void BoardModel::rebuildCircuit() {
+  auto fresh = std::make_unique<BoardCircuit>(parts_, catalog_, geometry_, battery_, circuit_.get());
+  circuit_ = std::move(fresh);
+  circuitStale_ = false;
+}
+
+void BoardModel::advance(double dt, int steps) {
+  if (circuitStale_ || !circuit_) rebuildCircuit();
+  const bool listening = hasSounders();
+  for (int i = 0; i < steps; ++i) {
+    if (!circuit_->step(dt)) ++failedSteps_;
+    time_ += dt;
+    if (listening) recordSound(dt);
+  }
+  burnOutOverloadedParts();
+}
+
+bool BoardModel::hasSounders() const {
+  return std::any_of(parts_.begin(), parts_.end(), [](const Part& p) { return p.kind == PartKind::Sounder; });
+}
+
+// One audio sample: every sounder's contribution, each scaled so the battery's full voltage is 1.
+void BoardModel::recordSound(double dt) {
+  constexpr double kBuzzerHertz = 2000.0, kBuzzerStartsAt = 3.0;  // a buzzer's own pitch, and the voltage it needs
+  double sample = 0.0;
+  for (const Part& p : parts_) {
+    if (p.kind != PartKind::Sounder) continue;
+    const double v = voltage(p.id);
+    if (entryOf(p)->sounder == CatalogEntry::Sounder::Speaker) {
+      sample += v / kBatteryVolts;
+    } else if (std::fabs(v) >= kBuzzerStartsAt) {
+      // Its oscillator: a square wave, louder with more voltage.
+      const bool high = std::fmod(time_ * kBuzzerHertz, 1.0) < 0.5;
+      sample += (high ? 1.0 : -1.0) * std::fabs(v) / kBatteryVolts;
+    }
+  }
+  (void)dt;
+  sound_.push_back(float(std::clamp(sample, -1.0, 1.0)));
+  if (sound_.size() > 40000) sound_.erase(sound_.begin(), sound_.begin() + 20000);  // nobody is listening: keep it bounded
+}
+
+void BoardModel::burnOutOverloadedParts() {
+  for (Part& p : parts_) {
+    if ((p.kind != PartKind::Led && p.kind != PartKind::Diode) || p.burnt) continue;
+    const double limit = entryOf(p)->maxCurrent;
+    if (limit > 0.0 && std::fabs(current(p.id)) > limit) {
+      p.burnt = true;
+      circuitStale_ = true;  // it conducts nothing from now on
+    }
+  }
+}
+
+double BoardModel::current(int id) const {
+  const Part* p = find(id);
+  return p && circuit_ ? circuit_->current(*p) : 0.0;
+}
+
+double BoardModel::voltage(int id) const {
+  const auto v = legVoltages(id);
+  return v[0] - v[2];
+}
+
+std::array<double, 3> BoardModel::legCurrents(int id) const {
+  const Part* p = find(id);
+  return p && circuit_ ? circuit_->legCurrents(*p) : std::array<double, 3>{0.0, 0.0, 0.0};
+}
+
+std::array<double, 3> BoardModel::legVoltages(int id) const {
+  return circuit_ ? circuit_->legVoltages(id) : std::array<double, 3>{0.0, 0.0, 0.0};
+}
+
+std::vector<double> BoardModel::pinVoltages(int id) const {
+  return circuit_ ? circuit_->pinVoltages(id) : std::vector<double>{};
+}
+
+std::vector<double> BoardModel::lights(int id) const {
+  return circuit_ ? circuit_->lightCurrents(id) : std::vector<double>{};
+}
+
+std::string BoardModel::chipState(int id) const { return circuit_ ? circuit_->chipState(id) : ""; }
+
+std::vector<std::string> BoardModel::chipConsole(int id) const {
+  return circuit_ ? circuit_->chipConsole(id) : std::vector<std::string>{};
+}
+
+double BoardModel::batteryCurrent() const { return circuit_ ? circuit_->batteryCurrent() : 0.0; }
+
+}  // namespace bsim

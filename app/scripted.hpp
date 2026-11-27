@@ -1,0 +1,31 @@
+// A play-through driven by code instead of a person, used by --screenshot to
+// check the app end to end: it opens the inventory, types, clicks tiles and
+// holes, drags parts, saves and reloads, all through the same functions real
+// input goes through.
+#pragma once
+
+#include "app.hpp"
+
+namespace scripted {
+
+// Part ids of interest on the board the play-through leaves behind (-1 if missing).
+struct Outcome {
+  int led = -1, transistor = -1, zener = -1;
+};
+
+// Builds a transistor stage and a Zener regulator on top of the switch example,
+// printing what worked. Returns the parts to report on once the circuit has settled.
+Outcome build(App& app);
+
+// Loads the tone example, holds its button down with the mouse for some frames
+// and reports whether sound came through. Leaves the button held for the screenshot.
+void playTone(App& app);
+
+// Loads the water alarm, opens the chip's program, rewrites it through the
+// editor, uploads it and reports what the chip did. Leaves the editor open.
+void editCode(App& app);
+
+// The settled circuit's figures, printed after some frames have run.
+void report(const App& app, const Outcome& outcome);
+
+}  // namespace scripted

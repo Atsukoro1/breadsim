@@ -6,7 +6,7 @@
 #include <cmath>
 #include <vector>
 
-#include "bsim/board_model.hpp"
+#include "bsim/board/board_model.hpp"
 #include "gfx.hpp"
 
 namespace shapes {
@@ -96,15 +96,19 @@ struct Painter {
   void board(const BoardModel& model) {
     const int rows = model.rows();
     const float mid = (rows + 1) / 2.0f, length = rows + 2.0f;
-    g.box({mid, -1.06f, 0}, {900.0f, 0.1f, 900.0f}, {9, 14, 22, 255}, 0.0f, 0.3f);         // bench
-    // Glowing grid on the bench, brighter every fifth line.
-    for (int i = -30; i <= 30; ++i) {
-      const float at = 5.0f * i;
-      const Color line = {0, 200, 240, (unsigned char)(i % 5 == 0 ? 70 : 26)};
-      g.box({mid + at, -1.0f, 0}, {0.05f, 0.02f, 300.0f}, line, 1.0f, 0.0f);
-      g.box({mid, -1.0f, at}, {300.0f, 0.02f, 0.05f}, line, 1.0f, 0.0f);
+    g.box({mid, -1.08f, 0}, {900.0f, 0.1f, 900.0f}, {46, 40, 36, 255}, 0.0f, 0.15f);       // workbench top
+    // A cutting mat under the board, with its printed grid.
+    const float matW = length + 34.0f, matD = 54.0f;
+    g.box({mid, -1.02f, 0}, {matW, 0.06f, matD}, {30, 62, 60, 255}, 0.0f, 0.12f);
+    for (int i = 0; i <= int(matW / 2.0f); ++i) {
+      const float x = mid - matW / 2 + 2.0f * i;
+      g.box({x, -0.985f, 0}, {i % 5 == 0 ? 0.07f : 0.035f, 0.012f, matD - 1.0f}, {168, 206, 196, (unsigned char)(i % 5 == 0 ? 120 : 60)}, 0.6f, 0.0f);
     }
-    g.box({mid + 0.5f, -0.985f, 0.6f}, {length + 1.6f, 0.02f, 22.8f}, {0, 0, 0, 150});     // soft shadow
+    for (int i = 0; i <= int(matD / 2.0f); ++i) {
+      const float z = -matD / 2 + 2.0f * i;
+      g.box({mid, -0.985f, z}, {matW - 1.0f, 0.012f, i % 5 == 0 ? 0.07f : 0.035f}, {168, 206, 196, (unsigned char)(i % 5 == 0 ? 120 : 60)}, 0.6f, 0.0f);
+    }
+    g.box({mid + 0.5f, -0.97f, 0.6f}, {length + 1.6f, 0.02f, 22.8f}, {0, 0, 0, 120});      // soft shadow
     g.box({mid, -0.55f, 0}, {length, 0.9f, 21.0f}, {214, 208, 190, 255}, 0.0f, 0.1f);      // sides
     g.box({mid, -0.06f, 0}, {length - 0.12f, 0.12f, 20.88f}, {240, 235, 219, 255}, 0.0f, 0.3f);  // top plate
     g.box({mid, -0.02f, 0}, {length - 0.12f, 0.06f, 1.1f}, {196, 189, 170, 255}, 0.0f, 0.1f);    // centre groove
@@ -236,6 +240,80 @@ struct Painter {
           rgb(color, 1.0f, (unsigned char)(34 * brightness)), 1.0f, 0.0f);
   }
 
+  // Buzzer: a black can with a hole in the top.
+  void buzzer(Vector3 a, Vector3 b) {
+    const Vector3 mid = Vector3Lerp(a, b, 0.5f);
+    const float r = std::max(1.3f, Vector3Distance(a, b) * 0.5f + 0.3f);
+    leg(a, 0.4f);
+    leg(b, 0.4f);
+    g.rod(lifted(mid, 0.3f), lifted(mid, 1.9f), r, {24, 24, 27, 255}, 0.0f, 0.5f);
+    g.rod(lifted(mid, 1.9f), lifted(mid, 1.92f), 0.28f, {70, 70, 76, 255});  // sound hole
+    g.ball(lifted(Vector3Lerp(mid, a, 0.6f), 1.92f), 0.1f, {236, 236, 236, 255});  // the + mark, by leg a
+  }
+
+  // Piezo speaker: a brass disc with a ceramic disc on it.
+  void speaker(Vector3 a, Vector3 b) {
+    const Vector3 mid = Vector3Lerp(a, b, 0.5f);
+    leg(a, 0.6f);
+    leg(b, 0.6f);
+    g.rod(lifted(mid, 0.55f), lifted(mid, 0.68f), std::max(1.5f, Vector3Distance(a, b) * 0.5f + 0.3f), {204, 166, 74, 255}, 0.0f, 0.8f);
+    g.rod(lifted(mid, 0.68f), lifted(mid, 0.73f), 0.95f, {226, 226, 220, 255}, 0.0f, 0.3f);
+  }
+
+  // Sound coming off a part: flat rings that spread and fade. `phase` runs 0..1.
+  void soundRings(Vector3 a, Vector3 b, float loudness, float phase) {
+    const Vector3 mid = Vector3Lerp(a, b, 0.5f);
+    for (int i = 0; i < 3; ++i) {
+      const float t = std::fmod(phase + i / 3.0f, 1.0f);
+      const Vector3 at = lifted(mid, 2.2f + 2.0f * t);
+      g.rod(at, lifted(at, at.y + 0.03f), 1.0f + 2.2f * t, {255, 255, 255, (unsigned char)(110.0f * (1.0f - t) * std::min(1.0f, 0.4f + loudness))}, 1.0f, 0.0f);
+    }
+  }
+
+  // Photoresistor: a small disc facing up, with its wiggly track. Paler when more light falls on it.
+  void lightSensor(Vector3 a, Vector3 b, float light) {
+    const Vector3 mid = Vector3Lerp(a, b, 0.5f);
+    for (const Vector3& hole : {a, b}) {
+      leg(hole, 0.4f);
+      g.rod(lifted(hole, 0.4f), lifted(Vector3Lerp(hole, mid, 0.6f), 0.95f), kLeg, kMetal, 0.0f, kMetalGloss);
+    }
+    g.rod(lifted(mid, 0.9f), lifted(mid, 1.1f), 0.8f, rgb(0xD8C690, 0.55f + 0.45f * light), 0.25f * light, 0.3f);
+    for (float offset : {-0.36f, 0.0f, 0.36f})
+      g.boxAlong(Vector3Add(a, {0, 0, offset}), Vector3Add(b, {0, 0, offset}), 1.11f, {1.0f, 0.03f, 0.1f}, {176, 54, 40, 255});
+  }
+
+  // Water probe: a small board standing on its two legs, with bare interleaved tracks. Drops gather on it as it gets wet.
+  void waterSensor(Vector3 a, Vector3 b, float wet) {
+    const Vector3 mid = Vector3Lerp(a, b, 0.5f);
+    leg(a, 0.5f);
+    leg(b, 0.5f);
+    const float len = Vector3Distance(a, b) + 0.9f;
+    g.boxAlong(a, b, 0.55f, {len, 0.12f, 2.2f}, {150, 44, 40, 255}, 0.3f);
+    for (int i = 0; i < 6; ++i) {
+      const float z = -0.8f + 0.32f * float(i);
+      const Vector3 shift = {0, 0, z};
+      const Vector3 from = Vector3Lerp(a, b, i % 2 ? 0.12f : -0.05f), to = Vector3Lerp(a, b, i % 2 ? 1.05f : 0.88f);
+      g.boxAlong(Vector3Add(from, shift), Vector3Add(to, shift), 0.63f, {Vector3Distance(from, to), 0.03f, 0.13f}, {214, 190, 120, 255}, kMetalGloss);
+    }
+    const int drops = int(std::lround(wet * 7.0f));
+    for (int i = 0; i < drops; ++i) {
+      const float along = 0.12f + 0.76f * std::fmod(0.37f * float(i) + 0.1f, 1.0f);
+      const float z = -0.75f + 1.5f * std::fmod(0.61f * float(i) + 0.3f, 1.0f);
+      g.ball(Vector3Add(lifted(Vector3Lerp(a, b, along), 0.68f), {0, 0, z}), 0.17f + 0.1f * wet, {86, 160, 236, 255}, 0.15f, 0.9f);
+    }
+    (void)mid;
+  }
+
+  // Thermistor: a bead on two legs, bluer when cold and redder when hot.
+  void thermistor(Vector3 a, Vector3 b, float heat) {
+    const Vector3 mid = Vector3Lerp(a, b, 0.5f);
+    for (const Vector3& hole : {a, b}) {
+      leg(hole, 0.4f);
+      g.rod(lifted(hole, 0.4f), lifted(Vector3Lerp(hole, mid, 0.7f), 1.0f), kLeg, kMetal, 0.0f, kMetalGloss);
+    }
+    g.ball(lifted(mid, 1.15f), 0.5f, ColorLerp({52, 92, 170, 255}, {214, 70, 48, 255}, heat), 0.0f, 0.5f);
+  }
+
   // Tactile push button.
   void toggle(Vector3 a, Vector3 b, bool closed) {
     const Vector3 mid = Vector3Lerp(a, b, 0.5f);
@@ -246,6 +324,17 @@ struct Painter {
     g.boxAlong(a, b, 0.9f, {len - 0.15f, 0.06f, 2.15f}, {176, 178, 186, 255}, kMetalGloss);  // top plate
     const float top = closed ? 1.05f : 1.4f;
     g.rod(lifted(mid, 0.9f), lifted(mid, top), 0.62f, closed ? Color{52, 196, 92, 255} : Color{214, 60, 60, 255}, 0.0f, 0.5f);
+  }
+
+  // The same body with a blue cap: a button that springs back when let go.
+  void pushButton(Vector3 a, Vector3 b, bool held) {
+    const Vector3 mid = Vector3Lerp(a, b, 0.5f);
+    leg(a, 0.3f);
+    leg(b, 0.3f);
+    const float len = Vector3Distance(a, b) + 0.7f;
+    g.boxAlong(a, b, 0.48f, {len, 0.8f, 2.3f}, {32, 33, 38, 255}, 0.35f);
+    g.boxAlong(a, b, 0.9f, {len - 0.15f, 0.06f, 2.15f}, {176, 178, 186, 255}, kMetalGloss);
+    g.rod(lifted(mid, 0.9f), lifted(mid, held ? 1.05f : 1.5f), 0.7f, held ? Color{120, 190, 255, 255} : Color{52, 112, 214, 255}, 0.0f, 0.5f);
   }
 
   void transistor(Vector3 a, Vector3 m, Vector3 b) {
@@ -287,6 +376,108 @@ struct Painter {
     const Vector3 hub = lifted(m, 1.93f);
     g.boxAlong(Vector3Subtract(hub, dir), Vector3Add(hub, dir), 1.93f, {1.7f, 0.08f, 0.22f}, {46, 46, 52, 255}, 0.1f);
     g.ball(Vector3Add(hub, Vector3Scale(dir, 0.72f)), 0.12f, {232, 80, 60, 255});  // pointer end
+  }
+
+  // ---- chips and displays: two rows of pins either side of the gap ----
+
+  // Where a DIP package sits, worked out from its pin holes (pin 1 first).
+  struct DipFrame {
+    Vector3 centre;  // on the board, midway between the two rows
+    Vector3 along;   // unit vector from pin 1 down its row
+    Vector3 up;      // unit vector from the pin-1 row to the opposite row
+    float rowLength; // first to last pin of a row
+    float rowGap;    // between the two rows
+  };
+  static DipFrame dipFrame(const std::vector<Vector3>& pins) {
+    const size_t n = pins.size();
+    const Vector3 first = pins[0], endOfRow = pins[n / 2 - 1], last = pins[n - 1];
+    DipFrame f;
+    f.rowLength = Vector3Distance(first, endOfRow);
+    f.rowGap = Vector3Distance(first, last);
+    f.along = f.rowLength > 1e-4f ? Vector3Normalize(Vector3Subtract(endOfRow, first)) : Vector3{1, 0, 0};
+    f.up = Vector3Normalize(Vector3Subtract(last, first));
+    f.centre = Vector3Lerp(Vector3Lerp(first, endOfRow, 0.5f), Vector3Lerp(last, pins[n / 2], 0.5f), 0.5f);
+    return f;
+  }
+  // A point on the package: u along the rows, v toward the far row, at height y.
+  static Vector3 dipPoint(const DipFrame& f, float u, float v, float y) {
+    return lifted(Vector3Add(f.centre, Vector3Add(Vector3Scale(f.along, u), Vector3Scale(f.up, v))), y);
+  }
+  // A box on the package, `length` along the rows and `width` across them.
+  void dipBox(const DipFrame& f, float u, float v, float y, float length, float height, float width, Color c,
+              float emissive = 0.0f, float gloss = 0.25f) {
+    const Vector3 at = dipPoint(f, u, v, y);
+    g.draw(g.cube, gfx::Renderer::place({length, height, width}, gfx::Renderer::heading({0, 0, 0}, f.along), at), c, emissive, gloss);
+  }
+
+  // Legs: down into each hole, and in under the body.
+  void dipLegs(const std::vector<Vector3>& pins, const DipFrame& f, float bodyHalfWidth) {
+    for (size_t i = 0; i < pins.size(); ++i) {
+      const float side = i < pins.size() / 2 ? -1.0f : 1.0f;  // which row
+      const Vector3 shoulder = lifted(Vector3Add(pins[i], Vector3Scale(f.up, -side * (f.rowGap / 2 - bodyHalfWidth))), 0.55f);
+      g.rod(lifted(pins[i], -0.35f), lifted(pins[i], 0.55f), kLeg * 1.3f, kMetal, 0.0f, kMetalGloss);
+      g.rod(lifted(pins[i], 0.55f), shoulder, kLeg * 1.3f, kMetal, 0.0f, kMetalGloss);
+    }
+  }
+
+  // A black chip: body between the pin rows, a notch and a dot at the pin-1 end.
+  void chip(const std::vector<Vector3>& pins) {
+    const DipFrame f = dipFrame(pins);
+    const float length = f.rowLength + 1.0f, width = f.rowGap - 0.7f;
+    dipLegs(pins, f, width / 2);
+    dipBox(f, 0, 0, 0.8f, length, 0.9f, width, {26, 26, 29, 255}, 0.0f, 0.45f);
+    const Vector3 notch = dipPoint(f, -length / 2 + 0.05f, 0, 1.2f);
+    g.rod(notch, lifted(notch, 1.27f), 0.32f, {58, 58, 62, 255});
+    g.rod(dipPoint(f, -length / 2 + 0.55f, -width / 2 + 0.4f, 1.2f), dipPoint(f, -length / 2 + 0.55f, -width / 2 + 0.4f, 1.265f), 0.14f,
+          {150, 150, 156, 255});  // pin-1 dot
+  }
+
+  // Seven-segment display. `lit` is the brightness of segments a b c d e f g and the decimal point.
+  void sevenSegment(const std::vector<Vector3>& pins, const std::vector<float>& lit, unsigned color) {
+    const DipFrame f = dipFrame(pins);
+    const float length = f.rowLength + 1.2f, width = f.rowGap + 1.5f, top = 2.3f;
+    for (const Vector3& pin : pins) leg(pin, 0.6f);
+    dipBox(f, 0, 0, 0.2f + top / 2, length, top, width, {226, 226, 222, 255}, 0.0f, 0.3f);      // white case
+    dipBox(f, 0, 0, 0.2f + top + 0.01f, length - 0.3f, 0.04f, width - 0.3f, {22, 22, 25, 255});  // dark face
+
+    const float y = 0.2f + top + 0.05f, h = 2.35f, w = 1.25f;
+    auto segment = [&](int index, float u, float v, bool horizontal) {
+      const float level = index < int(lit.size()) ? lit[index] : 0.0f;
+      const Color c = level > 0.02f ? rgb(color, 0.5f + 0.5f * level) : Color{58, 24, 22, 255};
+      dipBox(f, u, v, y, horizontal ? 2.0f : 0.42f, 0.04f, horizontal ? 0.42f : 2.0f, c, level, 0.0f);
+    };
+    segment(0, 0, h, true);             // a: top
+    segment(1, w, h / 2, false);        // b: upper right
+    segment(2, w, -h / 2, false);       // c: lower right
+    segment(3, 0, -h, true);            // d: bottom
+    segment(4, -w, -h / 2, false);      // e: lower left
+    segment(5, -w, h / 2, false);       // f: upper left
+    segment(6, 0, 0, true);             // g: middle
+    const float point = lit.size() > 7 ? lit[7] : 0.0f;
+    dipBox(f, w + 0.85f, -h, y, 0.42f, 0.04f, 0.42f, point > 0.02f ? rgb(color) : Color{58, 24, 22, 255}, point, 0.0f);
+  }
+
+  // Ten-LED bar graph. `lit` is the brightness of each bar, pin 1's first.
+  void barGraph(const std::vector<Vector3>& pins, const std::vector<float>& lit, unsigned color) {
+    const DipFrame f = dipFrame(pins);
+    const float length = f.rowLength + 1.0f, width = f.rowGap - 0.5f;
+    dipLegs(pins, f, width / 2);
+    dipBox(f, 0, 0, 0.95f, length, 1.2f, width, {30, 30, 33, 255}, 0.0f, 0.4f);
+    for (int i = 0; i < 10; ++i) {
+      const float level = i < int(lit.size()) ? lit[i] : 0.0f;
+      const Color c = level > 0.02f ? rgb(color, 0.5f + 0.5f * level) : Color{70, 26, 24, 255};
+      dipBox(f, -f.rowLength / 2 + float(i), 0, 1.57f, 0.62f, 0.04f, width - 0.5f, c, level, 0.0f);
+    }
+  }
+
+  // RGB LED: four legs in a row under one clear lens. The solid parts only; see ledLens.
+  void rgbLedBase(const std::vector<Vector3>& pins) {
+    const Vector3 mid = Vector3Lerp(pins.front(), pins.back(), 0.5f);
+    for (const Vector3& pin : pins) {
+      leg(pin, 0.4f);
+      g.rod(lifted(pin, 0.4f), lifted(Vector3Lerp(pin, mid, 0.75f), 0.8f), kLeg, kMetal, 0.0f, kMetalGloss);
+    }
+    g.rod(lifted(mid, 0.7f), lifted(mid, 0.86f), 0.84f, {214, 216, 222, 255}, 0.0f, 0.5f);  // flange
   }
 
   void marker(const HoleRef& h, Color c) { g.box(lifted(pos(h), 0.03f), {0.74f, 0.03f, 0.74f}, c, 1.0f, 0.0f); }

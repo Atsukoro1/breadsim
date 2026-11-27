@@ -1,14 +1,17 @@
+#include <algorithm>
 #include <cmath>
 #include <cstdio>
+#include <initializer_list>
 
-#include "bsim/board_model.hpp"
-#include "bsim/examples.hpp"
-#include "bsim/storage.hpp"
+#include "bsim/board/board_model.hpp"
+#include "bsim/board/examples.hpp"
+#include "bsim/board/storage.hpp"
 #include <fstream>
 #include <sstream>
 #include <string>
-#include "bsim/connectivity.hpp"
-#include "bsim/simulator.hpp"
+#include "bsim/board/connectivity.hpp"
+#include "bsim/devices.hpp"
+#include "bsim/solver/simulator.hpp"
 
 using namespace bsim;
 
@@ -650,6 +653,920 @@ static void mosfetOnTheBoard() {
   CHECK(m.failedSteps() == 0);
 }
 
+// A chip on a 9 V supply with some pins tied high or low.
+struct ChipBench {
+  Circuit c;
+  std::vector<NodeId> pins;
+  NodeId vcc;
+  ChipBench(int pinCount, int supplyPin, int groundPin) {
+    for (int i = 0; i < pinCount; ++i) pins.push_back(c.addNode());
+    vcc = pins[supplyPin - 1];
+    pins[groundPin - 1] = kGround;
+    c.add<VoltageSource>(vcc, kGround, 9.0);
+  }
+  VoltageSource& drive(int pin, bool high) { return c.add<VoltageSource>(pins[pin - 1], kGround, high ? 9.0 : 0.0); }
+  double volts(const Simulator& sim, int pin) const { return sim.voltage(pins[pin - 1]); }
+};
+
+// Runs a chip for a few steps so it powers up, reads its inputs and drives its outputs.
+static void settle(Simulator& sim, int steps = 3) {
+  for (int i = 0; i < steps; ++i) CHECK(sim.step(1e-4));
+}
+
+static void logicGates() {
+  struct Case {
+    const char* spec;
+    bool truth[4];  // output on pin 3 for inputs (pin 1, pin 2) = 00, 01, 10, 11
+  };
+  const Case cases[] = {{"nand 1,2>3", {1, 1, 1, 0}}, {"and 1,2>3", {0, 0, 0, 1}}, {"or 1,2>3", {0, 1, 1, 1}},
+                        {"xor 1,2>3", {0, 1, 1, 0}},  {"nor 1,2>3", {1, 0, 0, 0}}};
+  for (const Case& k : cases)
+    for (int in = 0; in < 4; ++in) {
+      ChipBench b(14, 14, 7);
+      b.drive(1, in & 2);
+      b.drive(2, in & 1);
+      b.c.add<Resistor>(b.pins[2], kGround, 10e3);  // a light load on the output
+      CHECK(makeChip(b.c, "gates", k.spec, b.pins) != nullptr);
+      Simulator sim(b.c);
+      settle(sim);
+      CHECK((b.volts(sim, 3) > 4.5) == k.truth[in]);
+    }
+  // A three-input gate and an inverter, from the same description language.
+  ChipBench three(14, 14, 7);
+  three.drive(1, true);
+  three.drive(2, true);
+  three.drive(13, true);
+  makeChip(three.c, "gates", "nand 1,2,13>12 3,4,5>6", three.pins);
+  Simulator s1(three.c);
+  settle(s1);
+  CHECK(three.volts(s1, 12) < 0.5 && three.volts(s1, 6) > 8.5);  // all high -> low; the other gate's inputs float low
+  ChipBench inv(14, 14, 7);
+  inv.drive(1, true);
+  makeChip(inv.c, "gates", "not 1>2 3>4", inv.pins);
+  Simulator s2(inv.c);
+  settle(s2);
+  CHECK(inv.volts(s2, 2) < 0.5);
+  Circuit none;
+  CHECK(makeChip(none, "no such chip", "", {}) == nullptr);
+}
+
+static void timer555Astable() {
+  // The classic: Ra from supply to DISCH, Rb from DISCH to THRES+TRIG, C from there to ground.
+  const double ra = 10e3, rb = 47e3, cap = 1e-6;
+  ChipBench b(8, 8, 1);
+  b.c.add<Resistor>(b.vcc, b.pins[6], ra);
+  b.c.add<Resistor>(b.pins[6], b.pins[5], rb);
+  b.c.add<Switch>(b.pins[5], b.pins[1], true);  // THRES tied to TRIG
+  b.c.add<Capacitor>(b.pins[5], kGround, cap);
+  b.c.add<Switch>(b.pins[3], b.vcc, true);      // RESET held high
+  auto& timer = b.c.add<Timer555>(b.pins);
+  Simulator sim(b.c);
+  int rising = 0, highSteps = 0, steps = 20000;  // 2 s
+  bool was = false;
+  double firstEdge = 0, lastEdge = 0;
+  for (int i = 0; i < steps; ++i) {
+    CHECK(sim.step(1e-4));
+    const bool high = b.volts(sim, 3) > 4.5;
+    if (high && !was) {
+      if (++rising == 1) firstEdge = sim.time();
+      lastEdge = sim.time();
+    }
+    highSteps += high && sim.time() > 0.5;
+    was = high;
+  }
+  const double measured = (rising - 1) / (lastEdge - firstEdge), expected = 1.44 / ((ra + 2 * rb) * cap);
+  std::printf("  555 astable: %.2f Hz, formula says %.2f Hz\n", measured, expected);
+  CHECK_NEAR(measured, expected, 0.05 * expected);
+  // Duty cycle (Ra+Rb)/(Ra+2Rb) = 55 %.
+  CHECK_NEAR(highSteps / double(steps - 5000), (ra + rb) / (ra + 2 * rb), 0.04);
+  CHECK(timer.state() == "output high" || timer.state() == "output low");
+}
+
+static void counters() {
+  // 4017: each rising clock edge moves the single high output along.
+  {
+    ChipBench b(16, 16, 8);
+    VoltageSource& clock = b.drive(14, false);
+    b.drive(13, false);  // enabled
+    b.drive(15, false);  // not reset
+    auto& chip = b.c.add<Counter4017>(b.pins);
+    Simulator sim(b.c);
+    auto pulse = [&] {
+      clock.volts = 9.0;
+      for (int i = 0; i < 3; ++i) sim.step(1e-4);
+      clock.volts = 0.0;
+      for (int i = 0; i < 3; ++i) sim.step(1e-4);
+    };
+    for (int i = 0; i < 3; ++i) sim.step(1e-4);
+    CHECK(b.volts(sim, 3) > 8.5 && b.volts(sim, 2) < 0.5);  // Q0 high
+    pulse();
+    CHECK(b.volts(sim, 2) > 8.5 && b.volts(sim, 3) < 0.5);  // Q1 high
+    for (int i = 0; i < 6; ++i) pulse();
+    CHECK(chip.state() == "count 7" && b.volts(sim, 6) > 8.5);  // Q7 is pin 6
+    CHECK(b.volts(sim, 12) < 0.5);                              // carry is low for 5-9
+    for (int i = 0; i < 3; ++i) pulse();
+    CHECK(chip.state() == "count 0");
+  }
+  // 4026: the segment outputs spell each digit.
+  {
+    ChipBench b(16, 16, 8);
+    VoltageSource& clock = b.drive(1, false);
+    b.drive(2, false);  // not inhibited
+    b.drive(3, true);   // display on
+    b.drive(15, false);
+    makeChip(b.c, "4026", "", b.pins);
+    Simulator sim(b.c);
+    const int segmentPins[7] = {10, 12, 13, 9, 11, 6, 7};
+    for (int digit = 0; digit < 10; ++digit) {
+      for (int i = 0; i < 3; ++i) sim.step(1e-4);
+      unsigned lit = 0;
+      for (int s = 0; s < 7; ++s) lit |= (b.volts(sim, segmentPins[s]) > 4.5) << s;
+      CHECK(lit == sevenSegmentPattern(digit));
+      clock.volts = 9.0;
+      for (int i = 0; i < 3; ++i) sim.step(1e-4);
+      clock.volts = 0.0;
+    }
+    CHECK(sevenSegmentPattern(8) == 0x7F && sevenSegmentPattern(1) == 0x06 && sevenSegmentPattern(12) == 0);
+  }
+  // A chip without power drives nothing.
+  Circuit c;
+  std::vector<NodeId> pins;
+  for (int i = 0; i < 14; ++i) pins.push_back(c.addNode());
+  c.add<Resistor>(pins[2], kGround, 10e3);
+  c.add<LogicGates>("nand 1,2>3", pins);
+  Simulator sim(c);
+  for (int i = 0; i < 3; ++i) CHECK(sim.step(1e-4));
+  CHECK_NEAR(sim.voltage(pins[2]), 0.0, 1e-6);
+}
+
+static void chipsOnTheBoard() {
+  using Rail = Breadboard::Rail;
+  const auto H = HoleRef::strip;
+  const auto P = HoleRef::power;
+  BoardModel m;
+
+  // A chip straddles the gap: pin 1 in column f, the last pin straight across in column e.
+  CHECK(m.place("NE555", H('e', 2), H('f', 2)) == -1);   // wrong way round
+  CHECK(m.place("NE555", H('f', 2), H('e', 3)) == -1);   // not straight across
+  CHECK(m.place("NE555", H('f', 28), H('e', 28)) == -1); // runs off the end of the board
+  const auto ends = m.chipEnds("NE555", H('b', 6));       // one click anywhere in the row
+  CHECK(ends && ends->first == H('f', 6) && ends->second == H('e', 6));
+  const int timer = m.place("NE555", ends->first, ends->second);
+  CHECK(timer > 0 && m.find(timer)->pins.size() == 8);
+  CHECK(m.find(timer)->pins[3] == H('f', 9) && m.find(timer)->pins[4] == H('e', 9));  // pins 4 and 5 face each other
+  CHECK(!m.isFree(H('e', 7)) && m.isFree(H('d', 7)));
+  CHECK(m.place("CD4017", H('f', 8), H('e', 8)) == -1);  // would overlap the 555
+  CHECK(!m.chipEnds("Resistor", H('b', 6)));
+  CHECK(m.move(timer, H('f', 12), H('e', 12)) && m.find(timer)->pins[0] == H('f', 12));
+
+  // RGB LED: four legs in a row. Lighting the green leg lights only green.
+  const int rgb = m.place("RGB_LED", H('c', 20), H('c', 23));
+  CHECK(rgb > 0 && m.find(rgb)->pins.size() == 4);
+  CHECK(m.place("RGB_LED", H('c', 24), H('c', 26)) == -1);  // three holes is one short
+  m.place(PartKind::Resistor, P(Rail::TopPlus, 22), H('a', 22), 470.0);  // to the G leg, row 22
+  m.place(PartKind::Wire, H('a', 21), P(Rail::BottomMinus, 21));         // common leg, row 21
+  m.advance(100e-6, 50);
+  const std::vector<double> colours = m.lights(rgb);
+  CHECK(colours.size() == 3 && colours[1] > 0.01 && colours[0] < 1e-6 && colours[2] < 1e-6);
+
+  // Bar graph: twenty pins, ten LEDs straight across.
+  const int bar = m.place("LED_BAR", H('f', 1), H('e', 1));
+  CHECK(bar > 0 && m.find(bar)->pins.size() == 20);
+  m.place(PartKind::Resistor, P(Rail::BottomPlus, 3), H('h', 3), 470.0);  // anode 3 is f3
+  m.place(PartKind::Wire, P(Rail::TopPlus, 25), P(Rail::BottomPlus, 25));
+  m.place(PartKind::Wire, H('a', 3), P(Rail::BottomMinus, 4));             // cathode 3 is e3
+  m.advance(100e-6, 50);
+  const std::vector<double> bars = m.lights(bar);
+  CHECK(bars.size() == 10 && bars[2] > 0.01 && bars[1] < 1e-6 && bars[3] < 1e-6);
+  CHECK(m.failedSteps() == 0);
+}
+
+// Reads the digit a 7-segment display is showing from its segment currents, or -1.
+static int digitShown(const BoardModel& m, int display) {
+  const std::vector<double> lights = m.lights(display);
+  if (lights.size() != 8) return -1;
+  unsigned lit = 0;
+  for (int s = 0; s < 7; ++s) lit |= (lights[s] > 1e-3) << s;
+  for (int d = 0; d < 10; ++d)
+    if (sevenSegmentPattern(d) == lit) return d;
+  return -1;
+}
+
+static void counterExample() {
+  BoardModel m;
+  const Counter c = buildCounter(m);
+  CHECK(c.timer > 0 && c.counter > 0 && c.display > 0);
+  CHECK(m.parts().size() == 26);
+
+  // Run 5 s. The display must always show a digit, and step through them in order.
+  int changes = 0, wrong = 0, last = -1;
+  for (int ms = 0; ms < 5000; ++ms) {
+    m.advance(100e-6, 10);
+    if (ms < 20) continue;  // the chips power up over the first steps
+    const int shown = digitShown(m, c.display);
+    if (shown < 0) ++wrong;
+    if (shown >= 0 && shown != last) {
+      if (last >= 0 && shown != (last + 1) % 10) ++wrong;
+      ++changes;
+      last = shown;
+    }
+  }
+  std::printf("  counter: display changed %d times in 5 s, now shows %d (%s, %s)\n", changes, last,
+              m.chipState(c.counter).c_str(), m.chipState(c.timer).c_str());
+  CHECK(changes >= 6 && changes <= 9);  // the 555 runs at about 1.4 Hz
+  CHECK(wrong == 0);
+  CHECK(m.chipState(c.counter) == "count " + std::to_string(last));
+  CHECK(m.pinVoltages(c.timer).size() == 8 && m.pinVoltages(c.timer)[7] > 8.5);  // pin 8 is the supply
+  CHECK(m.failedSteps() == 0);
+
+  // It survives a save and load.
+  BoardModel again;
+  const LoadResult r = loadBoard(again, saveBoard(m));
+  CHECK(r.ok && r.skipped == 0 && again.parts().size() == m.parts().size());
+  CHECK(saveBoard(again) == saveBoard(m));
+}
+
+// One clock pulse on a driven pin.
+static void pulse(Simulator& sim, VoltageSource& clock) {
+  clock.volts = 9.0;
+  settle(sim);
+  clock.volts = 0.0;
+  settle(sim);
+}
+
+// The value on several output pins, first pin listed as bit 0.
+static unsigned outputs(const ChipBench& b, const Simulator& sim, std::initializer_list<int> pins) {
+  unsigned value = 0, bit = 0;
+  for (int pin : pins) value |= unsigned(b.volts(sim, pin) > 4.5) << bit++;
+  return value;
+}
+
+static void moreCounters() {
+  // 74161: counts up, loads a value, wraps at 16; 74160 wraps at 10.
+  for (const char* model : {"74161", "74160"}) {
+    ChipBench b(16, 16, 8);
+    VoltageSource& clock = b.drive(2, false);
+    VoltageSource& clear = b.drive(1, true);
+    VoltageSource& load = b.drive(9, true);
+    b.drive(7, true);
+    b.drive(10, true);
+    b.drive(3, false), b.drive(4, true), b.drive(5, true), b.drive(6, false);  // parallel input = 6
+    makeChip(b.c, model, "", b.pins);
+    Simulator sim(b.c);
+    settle(sim);
+    for (int i = 0; i < 3; ++i) pulse(sim, clock);
+    CHECK(outputs(b, sim, {14, 13, 12, 11}) == 3);
+    load.volts = 0.0;
+    pulse(sim, clock);
+    load.volts = 9.0;
+    CHECK(outputs(b, sim, {14, 13, 12, 11}) == 6);
+    const unsigned modulus = std::string(model) == "74160" ? 10 : 16;
+    for (unsigned i = 6; i < modulus - 1; ++i) pulse(sim, clock);
+    CHECK(outputs(b, sim, {14, 13, 12, 11}) == modulus - 1 && b.volts(sim, 15) > 4.5);  // carry at the top count
+    pulse(sim, clock);
+    CHECK(outputs(b, sim, {14, 13, 12, 11}) == 0);
+    pulse(sim, clock);
+    clear.volts = 0.0;  // the 161 and 160 clear at once, no clock needed
+    settle(sim);
+    CHECK(outputs(b, sim, {14, 13, 12, 11}) == 0);
+  }
+  // 4040 counts falling edges in binary.
+  ChipBench b(16, 16, 8);
+  VoltageSource& clock = b.drive(10, false);
+  b.drive(11, false);
+  makeChip(b.c, "4040", "", b.pins);
+  Simulator sim(b.c);
+  settle(sim);
+  for (int i = 0; i < 5; ++i) pulse(sim, clock);
+  CHECK(outputs(b, sim, {9, 7, 6}) == 5);  // Q1 Q2 Q3
+}
+
+static void flipFlopsAndShiftRegisters() {
+  // 7474: Q takes D on the rising clock edge; clear (active low) overrides.
+  {
+    ChipBench b(14, 14, 7);
+    VoltageSource& d = b.drive(2, true);
+    VoltageSource& clock = b.drive(3, false);
+    VoltageSource& clear = b.drive(1, true);
+    b.drive(4, true);
+    makeChip(b.c, "7474", "", b.pins);
+    Simulator sim(b.c);
+    settle(sim);
+    CHECK(b.volts(sim, 5) < 0.5 && b.volts(sim, 6) > 8.5);
+    pulse(sim, clock);
+    CHECK(b.volts(sim, 5) > 8.5 && b.volts(sim, 6) < 0.5);
+    d.volts = 0.0;
+    settle(sim);
+    CHECK(b.volts(sim, 5) > 8.5);  // no clock edge, no change
+    d.volts = 9.0;
+    clear.volts = 0.0;
+    settle(sim);
+    CHECK(b.volts(sim, 5) < 0.5);
+  }
+  // 4013: the same, with active-high set and reset.
+  {
+    ChipBench b(14, 14, 7);
+    b.drive(5, true);
+    VoltageSource& clock = b.drive(3, false);
+    VoltageSource& reset = b.drive(4, false);
+    b.drive(6, false);
+    makeChip(b.c, "4013", "", b.pins);
+    Simulator sim(b.c);
+    settle(sim);
+    pulse(sim, clock);
+    CHECK(b.volts(sim, 1) > 8.5);
+    reset.volts = 9.0;
+    settle(sim);
+    CHECK(b.volts(sim, 1) < 0.5 && b.volts(sim, 2) > 8.5);
+  }
+  // 74595: shift a byte in, latch it, read it on the outputs; OE' high lets them float.
+  {
+    ChipBench b(16, 16, 8);
+    VoltageSource& data = b.drive(14, false);
+    VoltageSource& shiftClock = b.drive(11, false);
+    VoltageSource& latchClock = b.drive(12, false);
+    VoltageSource& outputEnable = b.drive(13, false);
+    b.drive(10, true);
+    b.c.add<Resistor>(b.pins[14], kGround, 10e3);  // QA to ground, to see it float
+    makeChip(b.c, "74595", "", b.pins);
+    Simulator sim(b.c);
+    settle(sim);
+    const unsigned byte = 0xB1;  // sent most significant bit first
+    for (int bit = 7; bit >= 0; --bit) {
+      data.volts = (byte >> bit) & 1 ? 9.0 : 0.0;
+      settle(sim);
+      pulse(sim, shiftClock);
+    }
+    CHECK(outputs(b, sim, {15, 1, 2, 3, 4, 5, 6, 7}) == 0);  // nothing shows until latched
+    pulse(sim, latchClock);
+    CHECK(outputs(b, sim, {15, 1, 2, 3, 4, 5, 6, 7}) == byte);
+    outputEnable.volts = 9.0;
+    settle(sim);
+    CHECK(b.volts(sim, 15) < 0.01);  // floating, pulled down by the resistor
+  }
+  // 74164: serial in is pins 1 AND 2.
+  ChipBench b(14, 14, 7);
+  b.drive(1, true);
+  b.drive(2, true);
+  VoltageSource& clock = b.drive(8, false);
+  b.drive(9, true);
+  makeChip(b.c, "74164", "", b.pins);
+  Simulator sim(b.c);
+  settle(sim);
+  for (int i = 0; i < 3; ++i) pulse(sim, clock);
+  CHECK(outputs(b, sim, {3, 4, 5, 6, 10, 11, 12, 13}) == 0x07);
+}
+
+static void decodersAndArithmetic() {
+  // 74138: address 5 pulls Y5 (pin 10) low and nothing else.
+  {
+    ChipBench b(16, 16, 8);
+    b.drive(1, true), b.drive(2, false), b.drive(3, true);  // A B C = 1 0 1
+    b.drive(6, true), b.drive(4, false), b.drive(5, false);
+    makeChip(b.c, "74138", "", b.pins);
+    Simulator sim(b.c);
+    settle(sim);
+    CHECK(outputs(b, sim, {15, 14, 13, 12, 11, 10, 9, 7}) == (0xFFu & ~(1u << 5)));
+  }
+  // 74139: each half on its own.
+  {
+    ChipBench b(16, 16, 8);
+    b.drive(1, false), b.drive(2, false), b.drive(3, true);    // half 1 enabled, address 2
+    b.drive(15, true), b.drive(14, true), b.drive(13, true);   // half 2 disabled
+    makeChip(b.c, "74139", "", b.pins);
+    Simulator sim(b.c);
+    settle(sim);
+    CHECK(outputs(b, sim, {4, 5, 6, 7}) == 0xB && outputs(b, sim, {12, 11, 10, 9}) == 0xF);
+  }
+  // 74151: picks input D6 (pin 13).
+  {
+    ChipBench b(16, 16, 8);
+    b.drive(11, false), b.drive(10, true), b.drive(9, true);  // A B C = 0 1 1
+    b.drive(7, false);
+    b.drive(13, true);
+    for (int pin : {4, 3, 2, 1, 15, 14, 12}) b.drive(pin, false);
+    makeChip(b.c, "74151", "", b.pins);
+    Simulator sim(b.c);
+    settle(sim);
+    CHECK(b.volts(sim, 5) > 8.5 && b.volts(sim, 6) < 0.5);
+  }
+  // 74157: select high passes the B inputs.
+  {
+    ChipBench b(16, 16, 8);
+    b.drive(1, true), b.drive(15, false);
+    b.drive(2, false), b.drive(3, true);    // 1A 1B
+    b.drive(5, true), b.drive(6, false);    // 2A 2B
+    b.drive(11, false), b.drive(10, true);  // 3A 3B
+    b.drive(14, true), b.drive(13, false);  // 4A 4B
+    makeChip(b.c, "74157", "", b.pins);
+    Simulator sim(b.c);
+    settle(sim);
+    CHECK(outputs(b, sim, {4, 7, 9, 12}) == 0x5);
+  }
+  // 74283: 9 + 7 = 16: sum 0, carry out.
+  {
+    ChipBench b(16, 16, 8);
+    b.drive(5, true), b.drive(3, false), b.drive(14, false), b.drive(12, true);  // A = 9
+    b.drive(6, true), b.drive(2, true), b.drive(15, true), b.drive(11, false);   // B = 7
+    b.drive(7, false);
+    makeChip(b.c, "74283", "", b.pins);
+    Simulator sim(b.c);
+    settle(sim);
+    CHECK(outputs(b, sim, {4, 1, 13, 10}) == 0 && b.volts(sim, 9) > 8.5);
+  }
+  // 4511: every digit, then blank above nine.
+  for (unsigned value = 0; value < 16; ++value) {
+    ChipBench b(16, 16, 8);
+    b.drive(7, value & 1), b.drive(1, value & 2), b.drive(2, value & 4), b.drive(6, value & 8);
+    b.drive(3, true), b.drive(4, true), b.drive(5, false);
+    makeChip(b.c, "4511", "", b.pins);
+    Simulator sim(b.c);
+    settle(sim);
+    CHECK(outputs(b, sim, {13, 12, 11, 10, 9, 15, 14}) == sevenSegmentPattern(int(value), false));
+  }
+}
+
+static void opAmpAndComparator() {
+  // Follower: the output tracks the input, also into a load.
+  {
+    Circuit c;
+    const NodeId vcc = c.addNode(), in = c.addNode(), out = c.addNode();
+    c.add<VoltageSource>(vcc, kGround, 9.0);
+    auto& source = c.add<VoltageSource>(in, kGround, 3.0);
+    c.add<Resistor>(out, kGround, 1000.0);
+    c.add<OpAmp>(in, out, out, vcc, kGround);
+    Simulator sim(c);
+    for (int i = 0; i < 50; ++i) CHECK(sim.step(1e-4));
+    CHECK_NEAR(sim.voltage(out), 3.0, 0.02);
+    source.volts = 8.9;  // more than the output can reach: it stops 1.5 V short of the supply
+    for (int i = 0; i < 50; ++i) CHECK(sim.step(1e-4));
+    CHECK_NEAR(sim.voltage(out), 7.5 * 1000.0 / 1050.0, 0.02);  // the limit, less the drop in its 50 ohm output
+    CHECK(sim.voltage(out) <= 7.51);  // and never overshoots the limit on the way
+  }
+  // Non-inverting amplifier, gain 1 + 10k/1k = 11.
+  {
+    Circuit c;
+    const NodeId vcc = c.addNode(), in = c.addNode(), out = c.addNode(), feedback = c.addNode();
+    c.add<VoltageSource>(vcc, kGround, 9.0);
+    c.add<VoltageSource>(in, kGround, 0.5);
+    c.add<Resistor>(out, feedback, 10e3);
+    c.add<Resistor>(feedback, kGround, 1e3);
+    c.add<OpAmp>(in, feedback, out, vcc, kGround);
+    Simulator sim(c);
+    double peak = 0.0;
+    for (int i = 0; i < 100; ++i) {
+      CHECK(sim.step(1e-4));
+      peak = std::max(peak, sim.voltage(out));
+    }
+    CHECK_NEAR(sim.voltage(out), 5.5, 0.1);
+    CHECK(peak < 7.6);  // settles without banging into the rail
+  }
+  // Open loop it is a comparator: full swing one way or the other.
+  for (double plus : {4.0, 6.0}) {
+    Circuit c;
+    const NodeId vcc = c.addNode(), p = c.addNode(), n = c.addNode(), out = c.addNode();
+    c.add<VoltageSource>(vcc, kGround, 9.0);
+    c.add<VoltageSource>(p, kGround, plus);
+    c.add<VoltageSource>(n, kGround, 5.0);
+    c.add<Resistor>(out, kGround, 10e3);
+    c.add<OpAmp>(p, n, out, vcc, kGround);
+    Simulator sim(c);
+    for (int i = 0; i < 20; ++i) CHECK(sim.step(1e-4));
+    if (plus > 5.0) CHECK_NEAR(sim.voltage(out), 7.5, 0.05);
+    else CHECK(sim.voltage(out) < 0.05);
+  }
+  // LM393: the output only pulls down; a pull-up resistor makes the high level.
+  for (bool minusHigher : {true, false}) {
+    ChipBench b(8, 8, 4);
+    b.drive(2, minusHigher);
+    b.c.add<VoltageSource>(b.pins[2], kGround, 4.5);  // + input at half supply
+    b.c.add<Resistor>(b.vcc, b.pins[0], 10e3);
+    makeChip(b.c, "393", "", b.pins);
+    Simulator sim(b.c);
+    settle(sim);
+    CHECK(minusHigher ? b.volts(sim, 1) < 0.1 : b.volts(sim, 1) > 8.9);
+  }
+}
+
+static void everyCatalogChipRuns() {
+  // Each chip and display in the catalog can be put on a board, powered, and stepped.
+  using Rail = Breadboard::Rail;
+  Catalog cat;
+  int chips = 0;
+  for (const CatalogEntry& e : cat.entries()) {
+    if (e.kind != PartKind::Chip) continue;
+    ++chips;
+    CHECK(int(e.pinNames.size()) == e.pinCount && e.pinCount % 2 == 0);
+    BoardModel m;
+    const auto ends = m.chipEnds(e.name, HoleRef::strip('a', 3));
+    CHECK(ends.has_value());
+    const int id = m.place(e.name, ends->first, ends->second);
+    CHECK(id > 0);
+    m.place(PartKind::Wire, HoleRef::power(Rail::TopPlus, 1), HoleRef::power(Rail::BottomPlus, 1 + 1));
+    m.advance(100e-6, 20);
+    CHECK(int(m.pinVoltages(id).size()) == e.pinCount);
+    CHECK(m.failedSteps() == 0);
+    if (m.failedSteps() != 0 || id <= 0) std::printf("    (%s)\n", e.name.c_str());
+  }
+  std::printf("  %d chips and displays in the catalog, each placed and stepped\n", chips);
+  CHECK(chips >= 40);
+}
+
+static void opAmpOnTheBoard() {
+  // LM358 as a follower of a potentiometer's wiper, lighting an LED from its output.
+  using Rail = Breadboard::Rail;
+  const auto H = HoleRef::strip;
+  const auto P = HoleRef::power;
+  BoardModel m;
+  const int amp = m.place("LM358", H('f', 10), H('e', 10));  // pins 1-4 on f10-f13, pins 8-5 on e10-e13
+  CHECK(amp > 0);
+  m.place(PartKind::Wire, H('a', 10), P(Rail::TopPlus, 10));       // 8 VCC
+  m.place(PartKind::Wire, H('j', 13), P(Rail::BottomMinus, 13));   // 4 GND
+  const int pot = m.place("Potentiometer", H('h', 16), H('h', 18));
+  m.place(PartKind::Wire, P(Rail::TopPlus, 16), H('j', 16));
+  m.place(PartKind::Wire, H('j', 18), P(Rail::BottomMinus, 19));
+  m.place(PartKind::Wire, H('i', 17), H('i', 12));                 // wiper to 3 IN+
+  m.place(PartKind::Wire, H('g', 10), H('g', 11));                 // 1 OUT to 2 IN-: a follower
+  m.setPosition(pot, 0.5);
+  m.advance(100e-6, 200);
+  const std::vector<double> pins = m.pinVoltages(amp);
+  CHECK(pins.size() == 8);
+  CHECK_NEAR(pins[2], 4.5, 0.05);        // the wiper, at half the supply
+  CHECK_NEAR(pins[0], pins[2], 0.03);    // the output follows it
+  m.setPosition(pot, 0.8);
+  m.advance(100e-6, 200);
+  CHECK_NEAR(m.pinVoltages(amp)[0], 9.0 * 0.2, 0.05);
+  CHECK(m.failedSteps() == 0);
+}
+
+static void newExamples() {
+  CHECK(examples().size() == 8 && exampleIndex("chaser") == 1 && exampleIndex("nope") == -1);
+  // Every example builds completely: nothing refused for want of a hole.
+  const size_t expected[] = {26, 38, 26, 12, 11, 12, 15, 6};
+  for (size_t i = 0; i < examples().size(); ++i) {
+    BoardModel m;
+    examples()[i].build(m);
+    if (m.parts().size() != expected[i]) std::printf("    %s has %zu parts\n", examples()[i].id, m.parts().size());
+    CHECK(m.parts().size() == expected[i]);
+    m.advance(100e-6, 500);
+    CHECK(m.failedSteps() == 0);
+    CHECK(m.batteryCurrent() < 0.2);  // nothing shorted
+    CHECK(std::none_of(m.parts().begin(), m.parts().end(), [](const Part& p) { return p.burnt; }));
+  }
+
+  // Chaser: exactly one bar lit, the one the counter says, and it moves along.
+  {
+    BoardModel m;
+    const Chaser c = buildChaser(m);
+    int moves = 0, wrong = 0, last = -1;
+    bool behind = false;
+    for (int ms = 0; ms < 3000; ++ms) {
+      m.advance(100e-6, 10);
+      if (ms < 20) continue;
+      const std::vector<double> bars = m.lights(c.bar);
+      int lit = 0, which = -1;
+      for (int i = 0; i < int(bars.size()); ++i)
+        if (bars[i] > 2e-3) ++lit, which = i;
+      if (lit != 1) ++wrong;
+      // An output follows its chip's count one step late, so the bar may trail
+      // the count for a single sample; never for two.
+      const bool trailing = m.chipState(c.counter) != "count " + std::to_string(which);
+      if (trailing && behind) ++wrong;
+      behind = trailing;
+      if (which != last) {
+        if (last >= 0 && which != (last + 1) % 10) ++wrong;
+        ++moves;
+        last = which;
+      }
+    }
+    std::printf("  chaser: the light moved %d times in 3 s\n", moves);
+    CHECK(wrong == 0);
+    CHECK(moves >= 14 && moves <= 22);  // about 6 Hz
+  }
+
+  // Binary counter: the four LEDs spell the chip's count.
+  {
+    BoardModel m;
+    const BinaryCounter c = buildBinaryCounter(m);
+    int wrong = 0, last = -1, changes = 0;
+    bool behind = false;
+    for (int ms = 0; ms < 4000; ++ms) {
+      m.advance(100e-6, 10);
+      if (ms < 20) continue;
+      int shown = 0;
+      for (int bit = 0; bit < 4; ++bit) shown |= (m.current(c.leds[bit]) > 2e-3) << bit;
+      const bool trailing = m.chipState(c.counter) != "count " + std::to_string(shown);
+      if (trailing && behind) ++wrong;  // as above: one sample late is the chip's output lag
+      behind = trailing;
+      if (shown != last) ++changes, last = shown;
+    }
+    std::printf("  binary counter: %d counts in 4 s, now %d\n", changes, last);
+    CHECK(wrong == 0);
+    CHECK(changes >= 9 && changes <= 14);  // about 3 Hz
+  }
+
+  // Dimmer: turning the knob toward the supply makes the LED brighter, and the output follows the wiper.
+  {
+    BoardModel m;
+    const Dimmer d = buildDimmer(m);
+    double previous = -1.0;
+    for (double position : {0.7, 0.5, 0.3}) {
+      m.setPosition(d.pot, position);
+      m.advance(100e-6, 300);
+      const double wiper = m.legVoltages(d.pot)[1], output = m.pinVoltages(d.amp)[0];
+      CHECK_NEAR(wiper, 9.0 * (1.0 - position), 0.1);
+      CHECK_NEAR(output, wiper, 0.05);
+      CHECK(m.current(d.led) > previous);
+      previous = m.current(d.led);
+    }
+    CHECK(previous > 0.008);
+    // The LED's current is drawn from the battery, through the op-amp's supply pin.
+    CHECK(m.batteryCurrent() > previous);
+    CHECK(m.batteryCurrent() < previous + 0.003);  // plus only the potentiometer and the chip's own draw
+  }
+}
+
+// The frequency of a recorded sound, from how often it crosses its own average going up.
+static double pitchOf(const std::vector<float>& samples, double sampleRate) {
+  if (samples.size() < 2) return 0.0;
+  double mean = 0.0;
+  for (float s : samples) mean += s;
+  mean /= double(samples.size());
+  int crossings = 0;
+  for (size_t i = 1; i < samples.size(); ++i) crossings += samples[i - 1] < mean && samples[i] >= mean;
+  return crossings * sampleRate / double(samples.size());
+}
+
+// A Micro 8 on a bench with a program. Pins: 5 = D0, 6 = D1, 7 = D2, 2 = D3, 3 = D4.
+struct MicroBench {
+  ChipBench b{8, 8, 4};
+  Microcontroller* chip;
+  std::unique_ptr<Simulator> sim;
+  explicit MicroBench(const char* program) {
+    chip = &b.c.add<Microcontroller>(Microcontroller::small(), b.pins, program);
+    for (int pin : {5, 6, 7}) b.c.add<Resistor>(b.pins[pin - 1], kGround, 100e3);  // light loads
+  }
+  void run(double seconds) {
+    if (!sim) sim = std::make_unique<Simulator>(b.c);
+    for (int i = 0; i < int(std::lround(seconds / 1e-4)); ++i) CHECK(sim->step(1e-4));
+  }
+  double volts(int pin) const { return b.volts(*sim, pin); }
+};
+
+static void microcontrollerPrograms() {
+  // Blink: 20 ms high, 30 ms low.
+  {
+    MicroBench m("function setup() pinMode(0, OUTPUT) end\n"
+                 "function loop() digitalWrite(0, HIGH) delay(20) digitalWrite(0, LOW) delay(30) end");
+    int high = 0, total = 0, edges = 0;
+    bool last = false;
+    m.run(0.001);
+    for (int i = 0; i < 5000; ++i) {
+      m.run(1e-4);
+      const bool now = m.volts(5) > 4.5;
+      high += now;
+      ++total;
+      edges += now && !last;
+      last = now;
+    }
+    CHECK(m.chip->state() == "running");
+    CHECK(edges >= 9 && edges <= 11);                    // ten periods in half a second
+    CHECK_NEAR(double(high) / total, 0.4, 0.02);
+  }
+  // Reading: a digital input copied to an output, an analogue level printed, millis counting.
+  {
+    MicroBench m("pinMode(0, OUTPUT)\n"
+                 "function loop()\n"
+                 "  digitalWrite(0, digitalRead(3))\n"
+                 "  level = analogRead(A2)\n"
+                 "  if millis() >= 20 and not said then said = true print('level', level, millis()) end\n"
+                 "end");
+    VoltageSource& button = m.b.drive(2, true);          // D3
+    m.b.c.add<VoltageSource>(m.b.pins[2], kGround, 3.0);  // D4, also A2: a third of the supply
+    m.run(0.03);
+    CHECK(m.volts(5) > 8.5);
+    button.volts = 0.0;
+    m.run(0.005);
+    CHECK(m.volts(5) < 0.5);
+    CHECK(m.chip->console()->size() == 1);
+    if (!m.chip->console()->empty()) CHECK(m.chip->console()->front() == "level  341  20");
+  }
+  // Pull-up: a floating input reads high with it and low without.
+  {
+    MicroBench m("pinMode(3, INPUT_PULLUP) pinMode(0, OUTPUT) pinMode(1, OUTPUT)\n"
+                 "function loop() digitalWrite(0, digitalRead(3)) digitalWrite(1, digitalRead(4)) end");
+    m.run(0.01);
+    CHECK(m.volts(2) > 8.0 && m.volts(5) > 8.5 && m.volts(6) < 0.5);
+  }
+  // analogWrite is a quarter-on square wave; tone is a square wave at the asked pitch.
+  {
+    MicroBench m("analogWrite(0, 64) tone(1, 250)");
+    int high = 0, edges = 0;
+    bool last = false;
+    m.run(0.001);
+    for (int i = 0; i < 2000; ++i) {
+      m.run(1e-4);
+      high += m.volts(5) > 4.5;
+      const bool now = m.volts(6) > 4.5;
+      edges += now && !last;
+      last = now;
+    }
+    CHECK_NEAR(high / 2000.0, 0.25, 0.03);
+    CHECK(edges >= 49 && edges <= 51);
+    CHECK(m.chip->state() == "running");  // a program with no loop() idles; it does not end
+  }
+  // Mistakes are reported, with the line; the chip stops but the circuit carries on.
+  {
+    MicroBench syntax("function loop( digitalWrite(0, HIGH) end");
+    syntax.run(0.002);
+    CHECK(syntax.chip->state().rfind("error: ", 0) == 0);
+    MicroBench runtime("function loop()\n  delay(1)\n  nothing.here = 1\nend");
+    runtime.run(0.005);
+    CHECK(runtime.chip->state().find("program\"]:3:") != std::string::npos);
+    MicroBench badPin("digitalWrite(9, HIGH)");
+    badPin.run(0.002);
+    CHECK(badPin.chip->state().find("there is no pin 9") != std::string::npos);
+    MicroBench files("print(io, os, require, load, dofile)");
+    files.run(0.002);
+    CHECK(files.chip->console()->front() == "nil  nil  nil  nil  nil");
+  }
+  // A program that never pauses cannot hang the bench, and still gets its work done bit by bit.
+  {
+    MicroBench m("pinMode(0, OUTPUT) n = 0\nwhile true do n = n + 1 digitalWrite(0, n % 20000 < 10000) end");
+    int edges = 0;
+    bool last = false;
+    for (int i = 0; i < 2000; ++i) {
+      m.run(1e-4);
+      const bool now = m.volts(5) > 4.5;
+      edges += now != last;
+      last = now;
+    }
+    CHECK(m.chip->state() == "running" && edges >= 3);
+    // Nor can one that eats memory: it is stopped with an error.
+    MicroBench hog("t = {} while true do t[#t + 1] = string.rep('x', 100000) end");
+    hog.run(0.1);
+    CHECK(hog.chip->state().find("not enough memory") != std::string::npos);
+  }
+}
+
+static void microcontrollerOnTheBoard() {
+  Catalog cat;
+  const CatalogEntry* water = cat.find("Water sensor");
+  CHECK(water && cat.find("Micro 8") && cat.find("Micro 28"));
+  CHECK_NEAR(water->sensorOhms(0.0), 10e6, 1.0);
+  CHECK_NEAR(water->sensorOhms(1.0), 10e3, 1e-3);
+  CHECK(water->sensorReading(0.0) == "dry" && water->sensorReading(0.6) == "wet 60 %");
+
+  // The alarm: dry, the LED flashes briefly once a second and the buzzer is quiet.
+  BoardModel m;
+  const WaterAlarm alarm = buildWaterAlarm(m);
+  CHECK(alarm.micro > 0 && alarm.sensor > 0 && alarm.led > 0 && alarm.buzzer > 0);
+  auto watch = [&](double seconds, double& ledOn, double& buzzerOn) {
+    int led = 0, buzz = 0, n = 0;
+    for (double t = 0; t < seconds; t += 1e-3, ++n) {
+      m.advance(100e-6, 10);
+      led += m.current(alarm.led) > 1e-3;
+      buzz += std::fabs(m.voltage(alarm.buzzer)) > 3.0;
+    }
+    ledOn = double(led) / n;
+    buzzerOn = double(buzz) / n;
+  };
+  double led = 0, buzzer = 0;
+  watch(2.0, led, buzzer);
+  CHECK(m.chipState(alarm.micro) == "running");
+  CHECK_NEAR(led, 0.06, 0.02);
+  CHECK(buzzer == 0.0 && !m.chipConsole(alarm.micro).empty());
+  // Wet: both go on and off together, half the time.
+  m.setPosition(alarm.sensor, 0.7);
+  m.advance(100e-6, 12000);
+  watch(1.2, led, buzzer);
+  CHECK_NEAR(led, 0.5, 0.06);
+  CHECK_NEAR(buzzer, 0.5, 0.06);
+  CHECK(m.hasSounders() && m.failedSteps() == 0);
+
+  // The program is saved with the board and runs again after loading.
+  const std::string saved = saveBoard(m);
+  CHECK(saved.find("code=") != std::string::npos && saved.find('\n', saved.find("code=")) != std::string::npos);
+  BoardModel again;
+  CHECK(loadBoard(again, saved).ok && saveBoard(again) == saved);
+  const Part* chip = nullptr;
+  for (const Part& p : again.parts())
+    if (p.model == "Micro 8") chip = &p;
+  CHECK(chip && chip->code == kWaterAlarmProgram);
+
+  // A new program replaces the old one and starts at once; a broken one says what is wrong.
+  m.setCode(alarm.micro, "pinMode(0, OUTPUT) digitalWrite(0, HIGH) print('hello')");
+  m.advance(100e-6, 50);
+  CHECK(m.current(alarm.led) > 5e-3 && m.chipConsole(alarm.micro) == std::vector<std::string>{"hello"});
+  m.setCode(alarm.micro, "this is not a program");
+  m.advance(100e-6, 50);
+  CHECK(m.chipState(alarm.micro).rfind("error: ", 0) == 0 && m.current(alarm.led) < 1e-4);
+
+  // The 28-pin chip: an output at each end, an analogue pin read, both grounds joined inside.
+  BoardModel big;
+  using Rail = Breadboard::Rail;
+  const auto H = HoleRef::strip;
+  const auto P = HoleRef::power;
+  const auto ends = big.chipEnds("Micro 28", H('f', 3));
+  CHECK(ends.has_value());
+  const int mc = big.place("Micro 28", ends->first, ends->second);  // pins 1-14 on f3-f16, 28-15 on e3-e16
+  CHECK(mc > 0);
+  big.place(PartKind::Wire, H('j', 9), P(Rail::BottomPlus, 9));    // 7 VCC
+  big.place(PartKind::Wire, H('j', 10), P(Rail::BottomMinus, 10)); // 8 GND
+  big.place(PartKind::Wire, P(Rail::TopPlus, 29), P(Rail::BottomPlus, 29));
+  big.place(PartKind::Wire, H('a', 3), P(Rail::TopPlus, 3));       // 28 A5 at the supply
+  big.setCode(mc, "pinMode(13, OUTPUT) pinMode(0, OUTPUT) digitalWrite(13, analogRead(A5) > 1000) digitalWrite(0, analogRead(A0) > 1000)");
+  big.advance(100e-6, 50);
+  const std::vector<double> pins = big.pinVoltages(mc);
+  CHECK(pins.size() == 28 && big.chipState(mc) == "running");
+  CHECK(pins[19 - 1] > 8.5 && pins[2 - 1] < 0.5);  // D13 high, D0 low
+  CHECK(pins[20 - 1] > 8.5 && pins[22 - 1] < 0.1); // AVCC and the second ground follow the first
+}
+
+static void soundAndSensors() {
+  using Rail = Breadboard::Rail;
+  const auto H = HoleRef::strip;
+  const auto P = HoleRef::power;
+  Catalog cat;
+
+  // Sensor laws.
+  const CatalogEntry* ldr = cat.find("LDR");
+  const CatalogEntry* ntc = cat.find("Thermistor");
+  CHECK(ldr && ntc && cat.find("Push button")->momentary && !cat.find("Switch")->momentary);
+  CHECK_NEAR(ldr->sensorOhms(0.0), 1e6, 1.0);
+  CHECK_NEAR(ldr->sensorOhms(1.0), 1e3, 1e-6);
+  CHECK(ldr->sensorOhms(0.3) > ldr->sensorOhms(0.6));
+  CHECK_NEAR(ntc->sensorOhms(35.0 / 110.0), 10e3, 1.0);  // 25 C
+  CHECK(ntc->sensorOhms(0.9) < 1500.0 && ntc->sensorOhms(0.0) > 40e3);
+  CHECK(ldr->sensorReading(0.7) == "light 70 %" && ntc->sensorReading(35.0 / 110.0) == "25 C");
+
+  // A light sensor as the top half of a divider: more light, more voltage across the resistor below.
+  {
+    BoardModel m;
+    const int sensor = m.place("LDR", P(Rail::TopPlus, 5), H('b', 5));
+    const int lower = m.place(PartKind::Resistor, H('d', 5), H('d', 9), 10e3);
+    m.place(PartKind::Wire, H('a', 9), P(Rail::BottomMinus, 9));
+    CHECK(sensor > 0 && lower > 0);
+    double previous = -1.0;
+    for (double light : {0.1, 0.5, 0.9}) {
+      m.setPosition(sensor, light);
+      m.advance(100e-6, 20);
+      CHECK_NEAR(m.voltage(lower), 9.0 * 10e3 / (10e3 + ldr->sensorOhms(light) + BoardModel::kBatteryOhms), 0.01);
+      CHECK(m.voltage(lower) > previous);
+      previous = m.voltage(lower);
+    }
+    // Its level survives a save and load.
+    BoardModel again;
+    CHECK(loadBoard(again, saveBoard(m)).ok && saveBoard(again) == saveBoard(m));
+    CHECK(saveBoard(m).find("position=0.9") != std::string::npos);
+  }
+
+  // A buzzer across the battery makes its 2 kHz tone; pulled out, the board is silent.
+  {
+    BoardModel m;
+    CHECK(!m.hasSounders());
+    m.place(PartKind::Wire, P(Rail::TopPlus, 5), H('a', 5));
+    const int buzzer = m.place("Buzzer", H('c', 5), H('c', 8));
+    m.place(PartKind::Wire, H('a', 8), P(Rail::BottomMinus, 8));
+    CHECK(buzzer > 0 && m.hasSounders());
+    m.advance(100e-6, 5000);
+    CHECK(m.sound().size() == 5000);
+    CHECK_NEAR(pitchOf(m.sound(), 10000.0), 2000.0, 20.0);
+    CHECK_NEAR(m.current(buzzer), 9.0 / 301.5, 1e-3);
+    m.sound().clear();
+    m.remove(buzzer);
+    m.advance(100e-6, 100);
+    CHECK(m.sound().empty());
+  }
+
+  // The tone example: silent until the button is held, then a pitch that rises with the light.
+  {
+    BoardModel m;
+    const Theremin t = buildTheremin(m);
+    CHECK(t.timer > 0 && t.sensor > 0 && t.button > 0 && t.speaker > 0);
+    m.advance(100e-6, 3000);
+    double loudest = 0.0;
+    for (float s : m.sound()) loudest = std::max(loudest, double(std::fabs(s)));
+    CHECK(loudest < 0.01);  // button up: nothing reaches the speaker
+
+    m.setClosed(t.button, true);
+    double previous = 0.0;
+    for (double light : {0.45, 0.6, 0.75}) {
+      m.setPosition(t.sensor, light);
+      m.advance(100e-6, 2000);  // let it settle at the new pitch
+      m.sound().clear();
+      m.advance(100e-6, 10000);  // one second
+      const double pitch = pitchOf(m.sound(), 10000.0);
+      const double formula = 1.44 / ((1e3 + 2.0 * ldr->sensorOhms(light)) * 100e-9);
+      std::printf("  tone at light %.0f %%: %.0f Hz (formula %.0f Hz)\n", light * 100, pitch, formula);
+      CHECK(pitch > previous);                       // brighter is higher
+      CHECK(pitch > 0.6 * formula && pitch < 1.4 * formula);
+      previous = pitch;
+    }
+    CHECK(m.failedSteps() == 0);
+  }
+}
+
 static void saveAndLoad() {
   HoleRef h;
   CHECK(holeFromText("c12", h) && h == HoleRef::strip('c', 12));
@@ -725,6 +1642,21 @@ int main() {
       {"field-effect transistors", fieldEffectTransistors},
       {"every library FET works", everyLibraryFetWorks},
       {"MOSFET on the board", mosfetOnTheBoard},
+      {"logic gates", logicGates},
+      {"555 astable", timer555Astable},
+      {"counters", counters},
+      {"more counters", moreCounters},
+      {"flip-flops and shift registers", flipFlopsAndShiftRegisters},
+      {"decoders and arithmetic", decodersAndArithmetic},
+      {"op-amp and comparator", opAmpAndComparator},
+      {"every catalog chip runs", everyCatalogChipRuns},
+      {"op-amp on the board", opAmpOnTheBoard},
+      {"chips on the board", chipsOnTheBoard},
+      {"counter example", counterExample},
+      {"new examples", newExamples},
+      {"sound and sensors", soundAndSensors},
+      {"microcontroller programs", microcontrollerPrograms},
+      {"microcontroller on the board", microcontrollerOnTheBoard},
       {"save and load", saveAndLoad},
   };
   for (const Case& c : cases) {

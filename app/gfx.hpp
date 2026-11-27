@@ -4,6 +4,7 @@
 
 #include <cmath>
 #include <cstring>
+#include <string>
 #include <utility>
 #include <vector>
 
@@ -99,10 +100,10 @@ struct Renderer {
   Mesh cube{}, cylinder{}, sphere{}, dome{}, dShape{};
   Material material{};
   int locEmissive = -1, locGloss = -1, locLight = -1, locView = -1;
-  Font font{}, bold{};
+  Font font{}, bold{}, mono{};
   bool ownFont = false;
 
-  void load(const char* fontPath, const char* boldPath) {
+  void load(const char* fontPath, const char* boldPath, const char* monoPath) {
     shader = LoadShaderFromMemory(kVertexShader, kFragmentShader);
     locEmissive = GetShaderLocation(shader, "emissive");
     locGloss = GetShaderLocation(shader, "gloss");
@@ -146,6 +147,7 @@ struct Renderer {
     };
     ownFont = loadFont(fontPath, font);
     if (!ownFont || !loadFont(boldPath, bold)) bold = font;
+    if (!loadFont(monoPath, mono)) mono = font;
   }
 
   void begin(const Camera3D& camera) const { SetShaderValue(shader, locView, &camera.position, SHADER_UNIFORM_VEC3); }
@@ -210,9 +212,23 @@ struct Renderer {
   void text(const char* s, float x, float y, float size, Color color, bool heavy = false) const {
     DrawTextEx(heavy ? bold : font, s, {std::round(x), std::round(y)}, size, ownFont ? 0.0f : size / 10.0f, color);
   }
-  float width(const char* s, float size) const {
-    return MeasureTextEx(font, s, size, ownFont ? 0.0f : size / 10.0f).x;
+  // Program text, in the fixed-width font. Every character is codeAdvance() wide.
+  void code(const char* s, float x, float y, float size, Color color) const {
+    DrawTextEx(mono, s, {std::round(x), std::round(y)}, size, 0.0f, color);
   }
+  float codeAdvance(float size) const { return MeasureTextEx(mono, "MMMMMMMMMM", size, 0.0f).x / 10.0f; }
+  // Bold text is wider: measure with the font it will be drawn in.
+  float width(const char* s, float size, bool heavy = false) const {
+    return MeasureTextEx(heavy ? bold : font, s, size, ownFont ? 0.0f : size / 10.0f).x;
+  }
+  // Shortens text with an ellipsis until it fits.
+  std::string fit(const std::string& s, float size, float maxWidth, bool heavy = false) const {
+    if (width(s.c_str(), size, heavy) <= maxWidth) return s;
+    std::string out = s;
+    while (!out.empty() && width((out + ellipsis()).c_str(), size, heavy) > maxWidth) out.pop_back();
+    return out + ellipsis();
+  }
+
   // Symbols that only exist in the loaded font.
   const char* ohm() const { return ownFont ? "\xCE\xA9" : "ohm"; }
   const char* micro() const { return ownFont ? "\xC2\xB5" : "u"; }
