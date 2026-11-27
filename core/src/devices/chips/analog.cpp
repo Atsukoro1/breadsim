@@ -7,7 +7,7 @@ namespace bsim {
 
 // ---- LM393 ------------------------------------------------------------------
 
-Comparators393::Comparators393(std::vector<NodeId> pins) : Chip(std::move(pins), 8, 4) {
+Comparators393::Comparators393(std::vector<NodeId> pins) : ChipOf(std::move(pins), 8, 4) {
   quiescentOhms_ = 20e3;
   for (int pin : {1, 7}) {
     addOutput(pin, false);  // can only pull low...

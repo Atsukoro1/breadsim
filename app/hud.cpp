@@ -101,15 +101,18 @@ void Hud::drawBattery() const {
     fillRound({x + 64 + 10.0f * i, y + 34, 7, 10}, 2, i < int(level * 18.0f + 0.5f) ? tone : Color{58, 62, 74, 255});
 }
 
-void Hud::drawCorner(bool showCurrent, bool soundOn) const {
+void Hud::drawCorner(bool showCurrent, bool soundOn, bool scopeOn) const {
   const float W = float(GetScreenWidth()), H = float(GetScreenHeight());
   const char* stats = TextFormat("%d parts    %.1f s    %d fps", int(model_.parts().size()), model_.time(), GetFPS());
   label(stats, W - 18 - g_.width(stats, 13), 18, 13, kDim);
   const char* flow = showCurrent ? "C   current flow on" : "C   current flow off";
   label(flow, W - 18 - g_.width(flow, 13), 38, 13, showCurrent ? kGold : kDim);
-  if (model_.hasSounders()) {  // only worth a line when something on the bench can make a noise
+  const char* scope = scopeOn ? "O   scope on" : "O   scope";
+  const float scopeWidth = g_.width(scope, 13);
+  label(scope, W - 18 - scopeWidth, 58, 13, scopeOn ? kGold : kDim);
+  if (model_.hasSounders()) {  // only worth a mention when something on the bench can make a noise
     const char* sound = soundOn ? "M   sound on" : "M   sound off";
-    label(sound, W - 18 - g_.width(sound, 13), 58, 13, soundOn ? kGold : kDim);
+    label(sound, W - 18 - scopeWidth - 22 - g_.width(sound, 13), 58, 13, soundOn ? kGold : kDim);
   }
 
   // Key reminders either side of the hotbar, where there is room for them.
@@ -187,11 +190,12 @@ Hud::Readings Hud::readingsOf(const Part& p) const {
     case PartKind::Transistor: {
       // Sort the leg figures into terminal order: (collector, base, emitter) or (drain, gate, source).
       const auto legAmps = model_.legCurrents(p.id), legVolts = model_.legVoltages(p.id);
+      const std::string pinout = model_.pinoutOf(p);
       const char* terminals = e->isFet() ? "DGS" : "CBE";
       double amp[3] = {0, 0, 0}, volt[3] = {0, 0, 0};
-      for (int leg = 0; leg < 3 && leg < int(e->pinout.size()); ++leg)
+      for (int leg = 0; leg < 3 && leg < int(pinout.size()); ++leg)
         for (int t = 0; t < 3; ++t)
-          if (e->pinout[leg] == terminals[t]) amp[t] = legAmps[leg], volt[t] = legVolts[leg];
+          if (pinout[leg] == terminals[t]) amp[t] = legAmps[leg], volt[t] = legVolts[leg];
       if (e->isFet()) {
         add("Drain", format::amps(amp[0]));
         add("Gate-source", volts(volt[1] - volt[2]));
@@ -201,9 +205,12 @@ Hud::Readings Hud::readingsOf(const Part& p) const {
         add("Base", format::amps(amp[1]));
         add("Collector-emitter", volts(volt[0] - volt[2]));
       }
-      add("Legs", TextFormat("%c - %c - %c", e->pinout[0], e->pinout[1], e->pinout[2]));
+      add("Legs", TextFormat("%c - %c - %c", pinout[0], pinout[1], pinout[2]));
       break;
     }
+    case PartKind::Motor:
+      add("Speed", TextFormat("%d rpm", int(std::lround(std::fabs(v) * 1000.0))));
+      [[fallthrough]];
     case PartKind::Sounder:
       add("Voltage", volts(v));
       add("Current", format::amps(i));
@@ -287,7 +294,9 @@ void Hud::drawSelectedTag(const Camera3D& camera) const {
                           p->kind == PartKind::Sensor;
   const bool pushButton = p->kind == PartKind::Switch && model_.entryOf(*p)->momentary;
   const std::string keys = std::string(adjustable ? "[  ]  change    " : "") +
-                           (pushButton ? "hold it, or Space    " : p->kind == PartKind::Switch ? "Space  toggle    " : "") + "Del  remove";
+                           (pushButton ? "hold it, or Space    " : p->kind == PartKind::Switch ? "Space  toggle    " : "") +
+                           (p->kind == PartKind::Transistor ? "R  swap legs    " : "") +
+                           (p->kind == PartKind::Chip && model_.entryOf(*p)->chip == ChipType::Microcontroller ? "E  program    " : "") + "Del  remove";
 
   // Size the plate to its widest line.
   float w = std::max(g_.width(title.c_str(), 17, true), g_.width(keys.c_str(), 12)) + 28;

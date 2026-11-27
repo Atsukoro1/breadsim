@@ -261,6 +261,27 @@ WaterAlarm buildWaterAlarm(BoardModel& m) {
   return w;
 }
 
+RelayDemo buildRelayDemo(BoardModel& m) {
+  m.clear();
+  RelayDemo r;
+  powerBothSides(m);
+  wire(m, P(Rail::TopMinus, 28), P(Rail::BottomMinus, 28));
+  // Relay on rows 10-13: pins 1-4 in column f, pins 8-5 in column e.
+  r.relay = m.place("Relay", H('f', 10), H('e', 10));
+  // The coil (pins 8 and 1): from the supply through the push button, and on to ground.
+  wire(m, H('a', 7), P(Rail::TopPlus, 7));
+  r.button = m.place("Push button", H('c', 7), H('c', 10));
+  wire(m, H('j', 10), P(Rail::BottomMinus, 10));
+  // The contact: common (pin 4) at the supply; normally open (pin 5) feeds the motor.
+  wire(m, H('j', 13), P(Rail::BottomPlus, 13));
+  r.motor = m.place("Motor", H('a', 13), H('a', 16));
+  wire(m, H('b', 16), P(Rail::TopMinus, 16));
+  // Normally closed (pin 6) lights an LED while the motor is off.
+  m.place(PartKind::Resistor, H('c', 12), H('c', 20), 470.0);
+  r.led = m.place("LED_GREEN", H('a', 20), P(Rail::TopMinus, 20));
+  return r;
+}
+
 const std::vector<Example>& examples() {
   static const std::vector<Example> all = {
       {"counter", "Counting display", "A 555 ticks, a 4026 counts, a 7-segment display shows the count",
@@ -271,6 +292,8 @@ const std::vector<Example>& examples() {
        [](BoardModel& m) { buildTheremin(m); }},
       {"alarm", "Water alarm", "A microcontroller watches a water sensor: select the sensor and press ] to wet it, E on the chip shows its code",
        [](BoardModel& m) { buildWaterAlarm(m); }},
+      {"relay", "Relay and motor", "Hold the button (or Space): the relay clicks over, the motor runs and the LED goes out",
+       [](BoardModel& m) { buildRelayDemo(m); }},
       {"dimmer", "Op-amp dimmer", "Turn the knob with [ and ]: an op-amp follows it and dims an LED",
        [](BoardModel& m) { buildDimmer(m); }},
       {"blinker", "Two-transistor blinker", "Two transistors take turns lighting an LED each",

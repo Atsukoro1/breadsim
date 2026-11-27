@@ -11,7 +11,7 @@ double halfOf(double value, double fraction) { return std::max(1.0, value * frac
 }  // namespace
 
 BoardCircuit::BoardCircuit(const std::vector<Part>& parts, const Catalog& catalog, const BoardGeometry& geometry,
-                           const Battery& battery, const BoardCircuit* previous) {
+                           const Battery& battery, BoardCircuit* previous) {
   // Each strip and rail is a site. Wires are real (tiny) resistances rather
   // than joins, so the current through each one is known.
   Connectivity conn;
@@ -34,6 +34,17 @@ BoardCircuit::BoardCircuit(const std::vector<Part>& parts, const Catalog& catalo
     if (p.pins.size() > 2) w.mid = node(p.mid);
   }
   nextNode_ = NodeId(compact.size());  // nodes inside parts come after the strips
+  // Remember which strip is which node, for probes.
+  auto remember = [&](const HoleRef& h) {
+    const auto found = compact.find(conn.node(site(h)));
+    if (found != compact.end()) stripNodes_[stripKey(h)] = found->second;
+  };
+  for (int row = 1; row <= geometry.rows(); ++row) {
+    remember(HoleRef::strip('a', row));
+    remember(HoleRef::strip('f', row));
+  }
+  for (Breadboard::Rail rail : {Breadboard::Rail::TopPlus, Breadboard::Rail::TopMinus, Breadboard::Rail::BottomPlus, Breadboard::Rail::BottomMinus})
+    remember(HoleRef::power(rail, 1));
 
   sim_.options.gmin = kBoardLeakage;
   sim_.options.maxIterations = 40;  // give up early and let step() shorten the step instead
@@ -57,14 +68,20 @@ BoardCircuit::BoardCircuit(const std::vector<Part>& parts, const Catalog& catalo
         if (!p.burnt) addDiode(*entry, w);
         break;
       case PartKind::Transistor:
-        w.pinout = entry->pinout;
+        w.pinout = p.pinout.empty() ? entry->pinout : p.pinout;
         if (entry->isFet()) addFet(*entry, w);
         else addBjt(*entry, w);
         break;
       case PartKind::Potentiometer: addPotentiometer(p, w); break;
       case PartKind::RgbLed: addRgbLed(catalog, *entry, w); break;
-      case PartKind::Chip: addChip(p, *entry, w); break;
-      case PartKind::Sounder: w.main = &circuit_.add<Resistor>(w.a, w.b, entry->value); break;
+      case PartKind::Chip: {
+        addChip(p, *entry, w);
+        const Wiring* old = previous ? previous->wiringOf(p.id) : nullptr;
+        if (w.chip && old && old->chip) w.chip->inherit(*old->chip);  // an edit elsewhere must not reset a counter
+        break;
+      }
+      case PartKind::Sounder:
+      case PartKind::Motor: w.main = &circuit_.add<Resistor>(w.a, w.b, entry->value); break;
       case PartKind::Sensor:
         w.main = &circuit_.add<Resistor>(w.a, w.b, entry->sensorOhms(p.position));
         w.sensor = entry->sensor;
@@ -182,6 +199,10 @@ void BoardCircuit::addChip(const Part& part, const CatalogEntry& entry, Wiring& 
       break;
     case ChipType::Logic: w.chip = makeChip(circuit_, entry.chipModel, entry.chipSpec, w.pins); break;
     case ChipType::OpAmpDual: addOpAmpPair(w); break;
+    case ChipType::Relay:  // 1 and 8 the coil, 4 common, 5 normally open, 6 normally closed
+      w.relay = &circuit_.add<Relay>(pin(1), pin(8), pin(4), pin(5), pin(6));
+      w.main = const_cast<Relay*>(w.relay);
+      break;
     case ChipType::Microcontroller: {
       const bool big = entry.chipModel == "micro28";
       if (big) {
@@ -312,8 +333,15 @@ std::vector<double> BoardCircuit::lightCurrents(int id) const {
   return out;
 }
 
+std::optional<double> BoardCircuit::holeVoltage(const HoleRef& h) const {
+  const auto found = stripNodes_.find(stripKey(h));
+  if (found == stripNodes_.end()) return std::nullopt;
+  return sim_.solution().v(found->second);
+}
+
 std::string BoardCircuit::chipState(int id) const {
   const Wiring* w = wiringOf(id);
+  if (w && w->relay) return w->relay->energised() ? "pulled in: COM to NO" : "released: COM to NC";
   return w && w->chip ? w->chip->state() : "";
 }
 

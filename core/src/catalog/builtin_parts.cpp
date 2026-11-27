@@ -134,6 +134,11 @@ void Catalog::addBuiltInParts() {
   speaker.value = 1000.0;
   add(speaker);
 
+  // A small DC motor: a resistance to the solver; the app spins it by its voltage.
+  CatalogEntry motor = part("Motor", "DC motor", "Sound and sensors", "spins faster with more voltage, either way round", PartKind::Motor);
+  motor.value = 60.0;
+  add(motor);
+
   // Sensors: resistors whose value follows light or heat. Set the level with [ and ].
   CatalogEntry ldr = part("LDR", "Light sensor", "Sound and sensors", "photoresistor: 1 M dark, 1 k bright; [ ] sets the light", PartKind::Sensor);
   ldr.sensor = CatalogEntry::Sensor::Light;
@@ -185,6 +190,10 @@ void Catalog::addBuiltInParts() {
   // Pin layouts were checked against the manufacturers' datasheets on 2026-11-27: Texas
   // Instruments for the 74HC, CD4000, LM358, LM393 and NE555 parts (onsemi for the 74HC160),
   // Kingbright for the displays.
+  CatalogEntry relay = dip("Relay", "Relay", "Chips", "a 400 ohm coil switches COM from NC to NO at 5 V", ChipType::Relay,
+                           "COIL - - COM NO NC - COIL");
+  add(relay);
+
   // Microcontrollers: chips that run the program you write for them (E opens the editor).
   const char* const blink =
       "-- Blinks an LED on pin 0.\n"
@@ -246,7 +255,7 @@ void Catalog::addBuiltInParts() {
   add(gates("74HC08", "four AND gates", "and", kQuad74Layout, kQuadGates74));
   add(gates("74HC10", "three 3-input NAND gates", "nand", "1,2,13>12 3,4,5>6 9,10,11>8", "1A 1B 2A 2B 2C 2Y GND 3Y 3A 3B 3C 1Y 1C VCC"));
   add(gates("74HC11", "three 3-input AND gates", "and", "1,2,13>12 3,4,5>6 9,10,11>8", "1A 1B 2A 2B 2C 2Y GND 3Y 3A 3B 3C 1Y 1C VCC"));
-  add(gates("74HC14", "six Schmitt inverters", "not", kHexLayout, kHexInverter));
+  add(gates("74HC14", "six Schmitt inverters", "schmitt-not", kHexLayout, kHexInverter));
   add(gates("74HC20", "two 4-input NAND gates", "nand", "1,2,4,5>6 9,10,12,13>8", "1A 1B NC 1C 1D 1Y GND 2Y 2A 2B NC 2C 2D VCC"));
   add(gates("74HC27", "three 3-input NOR gates", "nor", "1,2,13>12 3,4,5>6 9,10,11>8", "1A 1B 2A 2B 2C 2Y GND 3Y 3A 3B 3C 1Y 1C VCC"));
   add(gates("74HC30", "one 8-input NAND gate", "nand", "1,2,3,4,5,6,11,12>8", "A B C D E F GND Y NC NC G H NC VCC"));
@@ -258,7 +267,7 @@ void Catalog::addBuiltInParts() {
   add(gates("CD4070", "four XOR gates", "xor", kQuad40Layout, kQuadGates40));
   add(gates("CD4071", "four OR gates", "or", kQuad40Layout, kQuadGates40));
   add(gates("CD4081", "four AND gates", "and", kQuad40Layout, kQuadGates40));
-  add(gates("CD4093", "four Schmitt NAND gates", "nand", kQuad40Layout, kQuadGates40));
+  add(gates("CD4093", "four Schmitt NAND gates", "schmitt-nand", kQuad40Layout, kQuadGates40));
 
   // Analogue.
   add(dip("LM358", "LM358 op-amp", "Chips", "two op-amps, single supply", ChipType::OpAmpDual,

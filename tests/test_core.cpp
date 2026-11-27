@@ -1200,9 +1200,9 @@ static void opAmpOnTheBoard() {
 }
 
 static void newExamples() {
-  CHECK(examples().size() == 8 && exampleIndex("chaser") == 1 && exampleIndex("nope") == -1);
+  CHECK(examples().size() == 9 && exampleIndex("chaser") == 1 && exampleIndex("nope") == -1);
   // Every example builds completely: nothing refused for want of a hole.
-  const size_t expected[] = {26, 38, 26, 12, 11, 12, 15, 6};
+  const size_t expected[] = {26, 38, 26, 12, 11, 11, 12, 15, 6};
   for (size_t i = 0; i < examples().size(); ++i) {
     BoardModel m;
     examples()[i].build(m);
@@ -1407,6 +1407,216 @@ static void microcontrollerPrograms() {
     hog.run(0.1);
     CHECK(hog.chip->state().find("not enough memory") != std::string::npos);
   }
+}
+
+static void microcontrollerExtras() {
+  // An interrupt counts the rising edges of a square wave from another pin, wired back in.
+  {
+    MicroBench m("count = 0\n"
+                 "attachInterrupt(3, function() count = count + 1 end, RISING)\n"
+                 "tone(0, 100)\n"
+                 "function loop() delay(100) print(count) end");
+    m.b.c.add<Resistor>(m.b.pins[5 - 1], m.b.pins[2 - 1], 100.0);  // D0 to D3
+    m.run(0.305);
+    CHECK(m.chip->state() == "running" && m.chip->console()->size() == 3);
+    if (m.chip->console()->size() == 3) {
+      const int n = std::atoi(m.chip->console()->back().c_str());
+      CHECK(n >= 29 && n <= 31);
+    }
+    // A handler that never ends is stopped and reported.
+    MicroBench stuck("attachInterrupt(3, function() while true do end end)\ntone(0, 100)");
+    stuck.b.c.add<Resistor>(stuck.b.pins[5 - 1], stuck.b.pins[2 - 1], 100.0);
+    stuck.run(0.05);
+    CHECK(stuck.chip->state().find("ran too long") != std::string::npos);
+  }
+  // shiftOut drives a real 74HC595: data on D0, clock on D1, latch on D2.
+  {
+    MicroBench m("for pin = 0, 2 do pinMode(pin, OUTPUT) end\n"
+                 "shiftOut(0, 1, MSBFIRST, 0xA5)\n"
+                 "digitalWrite(2, HIGH) delay(1) digitalWrite(2, LOW)\n"
+                 "print('sent')");
+    std::vector<NodeId> reg;
+    for (int i = 0; i < 16; ++i) reg.push_back(m.b.c.addNode());
+    reg[16 - 1] = m.b.vcc;      // VCC
+    reg[8 - 1] = kGround;       // GND
+    reg[10 - 1] = m.b.vcc;      // SRCLR high: do not clear
+    reg[13 - 1] = kGround;      // OE low: outputs on
+    reg[14 - 1] = m.b.pins[5 - 1];  // SER   <- D0
+    reg[11 - 1] = m.b.pins[6 - 1];  // SRCLK <- D1
+    reg[12 - 1] = m.b.pins[7 - 1];  // RCLK  <- D2
+    CHECK(makeChip(m.b.c, "74595", "", reg) != nullptr);
+    for (int pin : {15, 1, 2, 3, 4, 5, 6, 7}) m.b.c.add<Resistor>(reg[size_t(pin) - 1], kGround, 100e3);
+    m.run(0.01);
+    unsigned shown = 0;
+    const int outputs[8] = {15, 1, 2, 3, 4, 5, 6, 7};  // QA..QH
+    for (int bit = 0; bit < 8; ++bit) shown |= unsigned(m.sim->voltage(reg[size_t(outputs[bit]) - 1]) > 4.5) << bit;
+    CHECK(shown == 0xA5 && m.chip->console()->size() == 1);
+  }
+  // pulseIn measures a pulse the chip makes itself on another pin.
+  {
+    MicroBench m("analogWrite(0, 64)\nprint(pulseIn(3, HIGH))");
+    m.b.c.add<Resistor>(m.b.pins[5 - 1], m.b.pins[2 - 1], 100.0);
+    m.run(0.02);
+    CHECK(m.chip->console()->size() == 1);
+    if (!m.chip->console()->empty()) CHECK_NEAR(std::atof(m.chip->console()->front().c_str()), 0.25e6 / 490.0, 110.0);
+  }
+  // Serial: one chip sends a word down a wire, the other receives it.
+  {
+    Circuit c;
+    const NodeId vcc = c.addNode(), line = c.addNode();
+    c.add<VoltageSource>(vcc, kGround, 9.0);
+    auto pinsWith = [&](int linePin) {
+      std::vector<NodeId> pins;
+      for (int i = 0; i < 8; ++i) pins.push_back(c.addNode());
+      pins[8 - 1] = vcc;
+      pins[4 - 1] = kGround;
+      pins[size_t(linePin) - 1] = line;
+      return pins;
+    };
+    c.add<Microcontroller>(Microcontroller::small(), pinsWith(5), "delay(5) serialWrite(0, 'Hi!') serialWrite(0, 200)");
+    Microcontroller& listener = c.add<Microcontroller>(
+        Microcontroller::small(), pinsWith(6),
+        "function loop()\n  if serialAvailable(1) > 0 then print(serialRead(1)) end\n  delay(1)\nend");
+    Simulator sim(c);
+    for (int i = 0; i < 600; ++i) CHECK(sim.step(1e-4));
+    const std::vector<std::string> expected = {"72", "105", "33", "200"};
+    CHECK(*listener.console() == expected);
+  }
+}
+
+static void boardFixes() {
+  using Rail = Breadboard::Rail;
+  const auto H = HoleRef::strip;
+  const auto P = HoleRef::power;
+  // A counter keeps its count when something else on the board changes.
+  {
+    BoardModel m;
+    const Counter counter = buildCounter(m);
+    m.advance(100e-6, 30000);
+    const std::string before = m.chipState(counter.counter);
+    CHECK(before.find("count 0") == std::string::npos);
+    const int extra = m.place(PartKind::Resistor, H('a', 25), H('a', 29), 1e3);  // an edit somewhere else
+    CHECK(extra > 0);
+    m.advance(100e-6, 5);
+    CHECK(m.chipState(counter.counter) == before);
+    // A microcontroller keeps running too, but restarts when its own program changes.
+    const WaterAlarm alarm = buildWaterAlarm(m);
+    m.advance(100e-6, 3000);
+    const size_t printed = m.chipConsole(alarm.micro).size();
+    CHECK(printed >= 1);
+    m.place(PartKind::Resistor, H('h', 25), H('h', 29), 1e3);
+    m.advance(100e-6, 20000);
+    CHECK(m.chipConsole(alarm.micro).size() > printed);  // the old lines are still there, with new ones after
+    m.setCode(alarm.micro, "print('new')");
+    m.advance(100e-6, 20);
+    CHECK(m.chipConsole(alarm.micro) == std::vector<std::string>{"new"});
+  }
+  // The holes under a display's body are taken; an ordinary chip covers none.
+  {
+    BoardModel m;
+    const auto ends = m.chipEnds("7SEG_RED", H('a', 10));
+    CHECK(ends.has_value() && m.place("7SEG_RED", ends->first, ends->second) > 0);
+    CHECK(!m.isFree(H('e', 11)) && !m.isFree(H('f', 12)) && !m.isFree(H('d', 10)));
+    CHECK(m.isFree(H('b', 11)) && m.isFree(H('h', 11)) && m.isFree(H('e', 16)));
+    CHECK(m.place(PartKind::Resistor, H('e', 11), H('e', 20), 1e3) < 0);
+    // Nor can a display be put down on top of something.
+    BoardModel other;
+    CHECK(other.place(PartKind::Resistor, H('e', 11), H('e', 20), 1e3) > 0);
+    CHECK(!other.canPlace("7SEG_RED", ends->first, ends->second));
+    CHECK(other.place("NE555", H('f', 2), H('e', 2)) > 0 && other.isFree(H('d', 3)) && other.isFree(H('g', 3)));
+  }
+  // Schmitt inputs: an inverter's output changes only once the input has passed the far threshold.
+  {
+    ChipBench b(14, 14, 7);
+    VoltageSource& in = b.drive(1, false);
+    makeChip(b.c, "gates", "schmitt-not 1>2", b.pins);
+    b.c.add<Resistor>(b.pins[1], kGround, 100e3);
+    Simulator sim(b.c);
+    auto out = [&](double volts) {
+      in.volts = volts;
+      settle(sim);
+      return b.volts(sim, 2) > 4.5;
+    };
+    CHECK(out(0.0) && out(4.7) && !out(5.6) && !out(4.3) && !out(3.8) && out(3.4) && out(4.7));
+    Catalog cat;
+    CHECK(cat.find("74HC14")->chipSpec.rfind("schmitt-not", 0) == 0 && cat.find("CD4093")->chipSpec.rfind("schmitt-nand", 0) == 0);
+  }
+  // A transistor's legs can be put in another order, and the order is saved.
+  {
+    BoardModel m;
+    const int q = m.place("2N3904", H('c', 10), H('c', 12));
+    CHECK(q > 0);
+    const std::string original = m.pinoutOf(*m.find(q));
+    CHECK(original.size() == 3 && saveBoard(m).find("pinout=") == std::string::npos);
+    std::vector<std::string> seen{original};
+    for (int i = 0; i < 5; ++i) {
+      m.cyclePinout(q);
+      seen.push_back(m.pinoutOf(*m.find(q)));
+    }
+    std::sort(seen.begin(), seen.end());
+    CHECK(std::unique(seen.begin(), seen.end()) == seen.end());  // all six orders, each once
+    m.cyclePinout(q);
+    CHECK(m.pinoutOf(*m.find(q)) == original);
+    m.setPinout(q, "BCE");
+    m.setPinout(q, "XYZ");  // not its letters: ignored
+    BoardModel again;
+    CHECK(loadBoard(again, saveBoard(m)).ok && again.pinoutOf(again.parts().front()) == "BCE");
+  }
+  // Probes: the voltage at a hole, recorded every step.
+  {
+    BoardModel m;
+    m.place(PartKind::Resistor, P(Rail::TopPlus, 5), H('b', 5), 10e3);
+    m.place(PartKind::Resistor, H('d', 5), H('d', 9), 10e3);
+    m.place(PartKind::Wire, H('a', 9), P(Rail::BottomMinus, 9));
+    m.setProbe(0, H('c', 5));
+    m.setProbe(1, H('h', 20));
+    m.advance(100e-6, 50);
+    CHECK(m.holeVoltage(H('e', 5)).has_value() && !m.holeVoltage(H('h', 20)).has_value());
+    CHECK_NEAR(*m.holeVoltage(H('a', 5)), 4.5, 0.01);
+    CHECK(m.probeTrace(0).size() == 50 && m.probeTrace(1).size() == 50);
+    CHECK_NEAR(m.probeTrace(0).back(), 4.5, 0.01);
+    CHECK(m.probeTrace(1).back() == 0.0f);
+    m.setProbe(0, std::nullopt);
+    CHECK(m.probeTrace(0).empty() && !m.probe(0));
+  }
+}
+
+static void relayAndMotor() {
+  // The relay alone: it pulls in at 5 V and lets go at 2 V, and the contact changes over.
+  Circuit c;
+  const NodeId coil = c.addNode(), common = c.addNode(), no = c.addNode(), nc = c.addNode();
+  VoltageSource& drive = c.add<VoltageSource>(coil, kGround, 0.0);
+  c.add<VoltageSource>(common, kGround, 9.0);
+  c.add<Resistor>(no, kGround, 1e3);
+  c.add<Resistor>(nc, kGround, 1e3);
+  Relay& relay = c.add<Relay>(coil, kGround, common, no, nc);
+  Simulator sim(c);
+  auto at = [&](double volts) {
+    drive.volts = volts;
+    settle(sim);
+    return relay.energised();
+  };
+  CHECK(!at(0.0) && sim.voltage(nc) > 8.9 && sim.voltage(no) < 0.1);
+  CHECK(!at(4.5) && at(5.5) && sim.voltage(no) > 8.9 && sim.voltage(nc) < 0.1);
+  CHECK(at(3.0) && !at(1.5) && at(-6.0));
+  CHECK_NEAR(relay.current(sim.solution()), -6.0 / Relay::kCoilOhms, 1e-6);
+
+  // On the board: the button runs the motor through the relay and puts the LED out.
+  BoardModel m;
+  const RelayDemo demo = buildRelayDemo(m);
+  CHECK(demo.relay > 0 && demo.button > 0 && demo.motor > 0 && demo.led > 0);
+  m.advance(100e-6, 50);
+  CHECK(std::fabs(m.voltage(demo.motor)) < 0.01 && m.current(demo.led) > 5e-3);
+  CHECK(m.chipState(demo.relay).rfind("released", 0) == 0);
+  m.setClosed(demo.button, true);
+  m.advance(100e-6, 50);
+  CHECK(std::fabs(m.voltage(demo.motor)) > 7.0 && m.current(demo.led) < 1e-4);
+  CHECK(m.chipState(demo.relay).rfind("pulled in", 0) == 0);
+  m.setClosed(demo.button, false);
+  m.advance(100e-6, 50);
+  CHECK(std::fabs(m.voltage(demo.motor)) < 0.01 && m.failedSteps() == 0);
+  BoardModel again;
+  CHECK(loadBoard(again, saveBoard(m)).ok && saveBoard(again) == saveBoard(m));
 }
 
 static void microcontrollerOnTheBoard() {
@@ -1656,7 +1866,10 @@ int main() {
       {"new examples", newExamples},
       {"sound and sensors", soundAndSensors},
       {"microcontroller programs", microcontrollerPrograms},
+      {"microcontroller extras", microcontrollerExtras},
       {"microcontroller on the board", microcontrollerOnTheBoard},
+      {"board fixes and probes", boardFixes},
+      {"relay and motor", relayAndMotor},
       {"save and load", saveAndLoad},
   };
   for (const Case& c : cases) {

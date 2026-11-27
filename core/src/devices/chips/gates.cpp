@@ -5,10 +5,18 @@
 
 namespace bsim {
 
-LogicGates::LogicGates(const std::string& spec, std::vector<NodeId> pins) : Chip(std::move(pins), 14, 7) {
+namespace {
+constexpr double kSchmittUp = 0.6, kSchmittDown = 0.4;  // fractions of the supply, typical of a 74HC14
+}
+
+LogicGates::LogicGates(const std::string& spec, std::vector<NodeId> pins) : ChipOf(std::move(pins), 14, 7) {
   std::istringstream words(spec);
   std::string name;
   words >> name;
+  if (name.rfind("schmitt-", 0) == 0) {
+    schmitt_ = true;
+    name.erase(0, 8);
+  }
   function_ = name == "and"   ? Function::And
               : name == "or"  ? Function::Or
               : name == "nor" ? Function::Nor
@@ -26,6 +34,7 @@ LogicGates::LogicGates(const std::string& spec, std::vector<NodeId> pins) : Chip
     std::istringstream inputs(word.substr(0, arrow));
     for (std::string pin; std::getline(inputs, pin, ',');) gate.inputs.push_back(std::atoi(pin.c_str()));
     if (gate.output > 0 && !gate.inputs.empty()) {
+      gate.seen.assign(gate.inputs.size(), false);
       gates_.push_back(gate);
       addOutput(gate.output, false);
     }
@@ -33,9 +42,19 @@ LogicGates::LogicGates(const std::string& spec, std::vector<NodeId> pins) : Chip
 }
 
 void LogicGates::update(const Solution& sol, double) {
-  for (const Gate& gate : gates_) {
+  for (Gate& gate : gates_) {
     int high = 0;
-    for (int pin : gate.inputs) high += isHigh(sol, pin);
+    for (size_t i = 0; i < gate.inputs.size(); ++i) {
+      if (schmitt_) {
+        // Two thresholds: an input must pass the far one to change what the gate sees.
+        const double v = volts(sol, gate.inputs[i]), vcc = supply(sol);
+        if (v > kSchmittUp * vcc) gate.seen[i] = true;
+        else if (v < kSchmittDown * vcc) gate.seen[i] = false;
+      } else {
+        gate.seen[i] = isHigh(sol, gate.inputs[i]);
+      }
+      high += gate.seen[i];
+    }
     const bool all = high == int(gate.inputs.size()), any = high > 0;
     bool out = false;
     switch (function_) {

@@ -1,5 +1,9 @@
 #include "scene.hpp"
 
+#include <unordered_map>
+
+#include "scope.hpp"
+
 #include <algorithm>
 #include <cmath>
 #include <optional>
@@ -55,11 +59,20 @@ void drawChip(shapes::Painter& s, const BoardModel& model, const Part& p, const 
   switch (e.chip) {
     case ChipType::SevenSegment: s.sevenSegment(pins, lightLevels(model, p), e.color); break;
     case ChipType::BarGraph: s.barGraph(pins, lightLevels(model, p), e.color); break;
+    case ChipType::Relay: s.relay(pins, model.chipState(p.id).rfind("pulled", 0) == 0); break;
     default: s.chip(pins); break;
   }
 }
 
-void drawParts(shapes::Painter& s, const BoardModel& model) {
+// How far round a motor's propeller is. Each motor's angle is carried from frame to frame.
+float spin(const BoardModel& model, const Part& p, float seconds) {
+  static std::unordered_map<int, float> angles;
+  float& angle = angles[p.id];
+  angle = std::fmod(angle + float(model.voltage(p.id)) * 3.0f * seconds, 2.0f * PI);  // not to scale: slow enough to see
+  return angle;
+}
+
+void drawParts(shapes::Painter& s, const BoardModel& model, float seconds) {
   for (const Part& p : model.parts()) {
     const Vector3 a = pos(p.a), b = pos(p.b);
     const CatalogEntry* e = model.entryOf(p);
@@ -84,6 +97,7 @@ void drawParts(shapes::Painter& s, const BoardModel& model) {
         if (e->sounder == CatalogEntry::Sounder::Buzzer) s.buzzer(a, b);
         else s.speaker(a, b);
         break;
+      case PartKind::Motor: s.motor(a, b, spin(model, p, seconds)); break;
       case PartKind::Sensor:
         if (e->sensor == CatalogEntry::Sensor::Light) s.lightSensor(a, b, float(p.position));
         else if (e->sensor == CatalogEntry::Sensor::Water) s.waterSensor(a, b, float(p.position));
@@ -112,6 +126,8 @@ void drawEditorMarkers(gfx::Renderer& g, shapes::Painter& s, const BoardModel& m
                        const Camera3D& camera, const Options& options) {
   if (const Part* p = editor.selectedPart())
     for (const HoleRef& pin : p->pins) s.marker(pin, ui::kGold);
+  for (int ch = 0; ch < 2; ++ch)
+    if (options.probes[ch]) s.probe(*options.probes[ch], Scope::colourOf(ch));
 
   const Vector2 mouse = GetMousePosition();
   if (editor.placingSomething()) {
@@ -141,7 +157,7 @@ void draw(gfx::Renderer& g, const BoardModel& model, const Editor& editor, const
   shapes::Painter s{g};
   s.board(model);
   s.battery(pos(model.batteryPlus()), pos(model.batteryMinus()));
-  drawParts(s, model);
+  drawParts(s, model, options.seconds);
   drawEditorMarkers(g, s, model, editor, camera, options);
   if (options.showCurrent) flow.draw(g, model, options.seconds);
 

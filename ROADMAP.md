@@ -47,7 +47,7 @@ builds natively as a desktop app.
 - [x] Demo circuit on a 3D breadboard driven live by the solver (hard-coded layout)
 - [x] Clear message instead of a crash when the browser has no WebGL
 - [x] `breadsim --screenshot out.png [open]` renders one frame off-screen, for checking visuals
-- [ ] Confirm the web build in a WebGL-capable browser (the desktop build is confirmed)
+- [x] Web build confirmed drawing in a real browser, and published to GitHub Pages by a workflow on every push
 - [x] Fixed-step simulation loop decoupled from the frame rate
 - [ ] Time-scale control (slow motion, pause, single step)
 - [x] Camera orbit and zoom; ray picking (the switch is clickable)
@@ -91,7 +91,7 @@ builds natively as a desktop app.
 - [x] Part shapes: D-shaped transistor bodies, see-through LED lenses with a pool of light, upright and axial capacitors, dog-bone resistors, tactile switch, trimmer; gloss per material
 - [x] Save and load: text board format in the core, a save slot (file on desktop, browser storage on the web), restore on start, drop a `.bsim` file to open it
 - [ ] Named saves and a file dialog; export/download on the web
-- [ ] Leg order per transistor from datasheets (now a naming rule: BC types C-B-E, others E-B-C)
+- [x] Leg order: still a naming rule for imported parts (BC types C-B-E, others E-B-C), but R on a selected transistor now steps through the six orders, and the choice is saved
 - [ ] The library's op-amps and regulators (need subcircuit support)
 
 ### M4d — Field-effect transistors (done)
@@ -111,7 +111,7 @@ builds natively as a desktop app.
 - [x] Battery gauge with a load meter; notices as banners
 - [x] Workbench and cutting mat under the board
 - [ ] Drag a part from the inventory straight onto the board; rearrange hotbar slots by dragging
-- [ ] Sound; a small first-run walkthrough
+- [x] Sound (see M7c). Still to do: a small first-run walkthrough
 
 ### M7a — Displays and chips (done)
 - [x] Parts with any number of pins: legs in a row, and chip packages straddling the centre gap
@@ -122,7 +122,7 @@ builds natively as a desktop app.
 - [x] Pin-by-pin voltage readout and a state line ("count 7") on a selected chip; part number printed on the package
 - [x] Example: a 555 clocking a 4026 that drives a 7-segment display
 - [ ] Common-anode displays; multi-digit displays; a character LCD
-- [ ] Holes under a wide part's body are still treated as free
+- [x] Holes under a display's body are taken; nothing can be placed there, and a display cannot be put down over a part
 - [ ] The 555 is modelled as the rail-to-rail CMOS kind; a bipolar NE555's output drop is not modelled
 
 ### M7b — More chips (done)
@@ -133,8 +133,8 @@ builds natively as a desktop app.
 - [x] LM358 op-amp, solved together with the circuit so feedback works; LM393 comparator with open-collector outputs
 - [x] 40 chips and displays in all; every one is placed on a board and stepped in a test
 - [x] Pin layouts and pin behaviour of all 38 chips and both displays checked against manufacturer datasheets (TI, onsemi, Kingbright): all matched; two pin labels corrected
-- [ ] Not yet checked against a datasheet: which counts the 4026's carry output is high for, whether the 4026 draws 6 and 9 with tails, and the RGB LED's leg order
-- [ ] Schmitt-trigger chips (74HC14, 4093) switch at half supply like the others: no hysteresis yet
+- [x] Checked against the TI CD4026B datasheet and two RGB LED datasheets: carry out is high for counts 0-4, 6 and 9 are drawn with tails, the RGB LED is R - common - G - B (Kingbright's swaps G and B). No changes were needed
+- [x] Schmitt-trigger chips (74HC14, 4093) have hysteresis: high above 60 % of the supply, low below 40 %
 - [ ] Voltage regulators (7805, LM317), JK flip-flops, up/down counters, 4060, analogue switches (4066)
 - [x] Examples: light chaser (555, 4017, bar graph), binary counter (555, 74HC161, four LEDs), op-amp dimmer (potentiometer, LM358, LED)
 - [x] Examples live in one list in the core; the Esc menu has an Examples page with a line on what each shows
@@ -147,9 +147,9 @@ builds natively as a desktop app.
 - [x] Light sensor and thermistor: resistors whose value follows a level set with [ and ]
 - [x] Rings rise off a part that is sounding; M mutes; `--mute` starts silent
 - [x] Example: a 555 tone whose pitch follows the light sensor, gated by the push button
-- [ ] Tones above about 1 kHz come out flat (909 Hz where the formula says 1176 Hz): chips react one step late, and at 0.1 ms steps that is a large part of a short cycle. Needs a shorter step for audio circuits
+- [x] High tones are in tune: the 555's comparators look ahead along the slope of their inputs, which cancels the one-step lag (1176 Hz now measures 1176 Hz; it was 909 Hz)
 - [ ] Sound in the browser build is untested, and browsers only start audio after a click
-- [ ] Motor, relay, microphone; a room-wide light level in place of setting each sensor by hand
+- [x] DC motor and relay, with a relay-and-motor example. Still to do: a microphone, and a room-wide light level in place of setting each sensor by hand
 
 ### M7d — Water sensor and microcontrollers (done)
 - [x] Water sensor: two bare tracks, 10 M dry to 10 k under water, wetness set with [ and ]
@@ -161,10 +161,15 @@ builds natively as a desktop app.
 - [x] Program editor on E: syntax colours, auto-indent, the chip's status and error line, its pins, what it printed
 - [x] Example: a water alarm (probe, LED, buzzer)
 - [x] Fixed on the way: saved boards lost parts whose name has a space (Push button)
-- [ ] The editor has no text selection, undo or find; Ctrl+C copies the whole program
+- [x] Editor: selection with Shift and the mouse, cut/copy/paste, undo and redo, find (Ctrl+F)
 - [ ] The editor and the clipboard are untested in the browser
 - [ ] Real C/C++ Arduino sketches and AVR firmware are not supported: programs are Lua
-- [ ] Serial, I2C and SPI between chips; interrupts; EEPROM; a servo and a character LCD to drive
+- [x] attachInterrupt, shiftOut/shiftIn (drives a real 74HC595), pulseIn, and one-wire serial between chips (serialWrite/serialRead, 2500 bits a second). Still to do: I2C, EEPROM, a servo and a character LCD to drive
+
+### M7e — Fixes (done)
+- [x] Chips keep what they remember when the board is edited: counters keep their count and microcontrollers keep running. A microcontroller restarts only when its own program is uploaded
+- [ ] Sound, saving and the code editor are still unchecked in a real browser
+- [ ] The tests are still one file with hand-written macros
 
 ### Code structure
 - [x] Core split into `solver/`, `devices/`, `catalog/` and `board/`, one concern per file (see ARCHITECTURE.md)
@@ -179,19 +184,19 @@ builds natively as a desktop app.
 - [ ] Switch between views without losing the circuit
 
 ### M6 — Instruments
-- [ ] Multimeter probes (voltage, current, resistance)
-- [ ] Oscilloscope with two channels and a trigger
+- [x] Voltmeter: two probes on holes, each with its voltage now, its range and average, and the voltage between them. Current is read on each part's tag; there is no resistance range
+- [x] Oscilloscope (O): two channels, triggered on a rising edge, automatic or manual time base, frequency and duty cycle
 - [ ] Function generator
 
 ### M7 — ICs
-- [ ] DIP packages straddling the centre gap
-- [ ] 555 timer, 74xx logic, op-amp packages as behavioural models
+- [x] DIP packages straddling the centre gap
+- [x] 555 timer, 74xx logic, op-amp packages as behavioural models
 
 ### M8 — Product
 - [x] Save and load (text format)
 - [ ] Share by URL
 - [ ] Undo and redo
-- [ ] Example circuits
+- [x] Example circuits
 - [ ] Desktop packaging
 
 ### Later

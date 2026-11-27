@@ -1,6 +1,7 @@
 #pragma once
 
 #include <array>
+#include <optional>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -24,9 +25,10 @@ struct Battery {
 // changes that keep the wiring (a switch, a value, a knob) are applied in place.
 class BoardCircuit {
  public:
-  // `previous`, if given, supplies the charge on capacitors that are still there.
+  // `previous`, if given, supplies the charge on capacitors that are still there and what chips remember.
+  // Its chips are left empty-handed: it is about to be thrown away.
   BoardCircuit(const std::vector<Part>& parts, const Catalog& catalog, const BoardGeometry& geometry,
-               const Battery& battery, const BoardCircuit* previous);
+               const Battery& battery, BoardCircuit* previous);
 
   // Advances by dt, splitting the step in two (repeatedly) wherever the solver
   // cannot follow it in one go. False if even the smallest step failed.
@@ -37,6 +39,8 @@ class BoardCircuit {
 
   double current(const Part& part) const;                    // a to b; collector or drain for a transistor
   std::array<double, 3> legCurrents(const Part& part) const; // into the part at legs a, mid, b
+  // The voltage at a hole, relative to the battery's minus. Empty where nothing is plugged into that strip.
+  std::optional<double> holeVoltage(const HoleRef& h) const;
   std::array<double, 3> legVoltages(int id) const;           // relative to the battery's minus
   std::vector<double> pinVoltages(int id) const;             // every pin, in pin order
   std::vector<double> lightCurrents(int id) const;           // each LED inside a display or RGB LED
@@ -52,7 +56,8 @@ class BoardCircuit {
     NodeId a = kGround, mid = kGround, b = kGround;
     std::vector<NodeId> pins;        // every leg's node, in pin order
     std::vector<Diode*> lights;      // the LEDs inside a display or an RGB LED
-    const Chip* chip = nullptr;      // behavioural chips, for their state line
+    Chip* chip = nullptr;
+    const Relay* relay = nullptr;      // behavioural chips, for their state line
     CatalogEntry::Sensor sensor = CatalogEntry::Sensor::None;  // sensors: which law maps level to resistance
     std::string pinout;         // transistors: which terminal each leg is
     bool fet = false, pChannel = false;
@@ -75,6 +80,8 @@ class BoardCircuit {
   bool stepBy(double dt, int depth);
 
   Circuit circuit_;
+  static int stripKey(const HoleRef& h) { return h.onRail ? 1000 + int(h.rail) : h.row * 2 + (h.column <= 'e' ? 0 : 1); }
+  std::unordered_map<int, NodeId> stripNodes_;  // strips and rails with a leg in them
   Simulator sim_{circuit_};
   VoltageSource* battery_ = nullptr;
   std::unordered_map<int, Wiring> wiring_;  // by part id

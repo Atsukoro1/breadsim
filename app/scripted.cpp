@@ -253,9 +253,36 @@ void editCode(App& app) {
                   "function loop()\n  n = n + 1\n  print(\"count \" .. n)\n  digitalWrite(0, n % 2)\n  delay(100)\nend\n");
   app.code.upload();
   for (int i = 0; i < 60; ++i) app.frame();
+  // Editing: find a word, replace it, undo, redo.
+  const bool found = app.code.find("count ");
+  const std::string picked = app.code.selectedText();
+  app.code.insert("tick ");
+  const bool replaced = app.code.text().find("\"tick \"") != std::string::npos;
+  app.code.undo();
+  const bool undone = app.code.text().find("\"count \"") != std::string::npos && app.code.text().find("tick") == std::string::npos;
+  app.code.redo();
+  const bool redone = app.code.text().find("\"tick \"") != std::string::npos;
+  app.code.undo();
+  app.code.selectAll();
+  const bool all = app.code.selectedText() + "\n" == app.code.text();
+  app.code.find("digitalWrite");
+  std::printf("editor: find %d (\"%s\"), replace %d, undo %d, redo %d, select all %d\n", int(found), picked.c_str(), int(replaced),
+              int(undone), int(redone), int(all));
   const std::vector<std::string> console = app.model.chipConsole(chip);
   std::printf("editor: after typing a counter, chip is %s and last printed \"%s\"\n", app.model.chipState(chip).c_str(),
               console.empty() ? "" : console.back().c_str());
+}
+
+void useScope(App& app) {
+  app.loadExample("chaser");
+  app.scope.open = true;
+  app.model.setProbe(0, HoleRef::strip('g', 4));  // the 555's output
+  app.model.setProbe(1, HoleRef::strip('a', 4));  // its timing capacitor
+  for (int i = 0; i < 150; ++i) app.frame();
+  const Scope::Reading out = app.scope.reading(0), cap = app.scope.reading(1);
+  std::printf("scope: output %.2f to %.2f V at %.2f Hz, on %.0f %%; capacitor %.2f to %.2f V (a third and two thirds of 9 V are 3 and 6)\n",
+              out.low, out.high, out.hertz, out.duty * 100, cap.low, cap.high);
+  app.scope.handleKeys();
 }
 
 void report(const App& app, const Outcome& o) {

@@ -65,6 +65,11 @@ class BoardModel {
   void setClosed(int id, bool closed);
   void setValue(int id, double value);
   void setPosition(int id, double position);  // potentiometer wiper, or a sensor's light or heat, 0..1
+  // Transistors: which terminal each leg is, "CBE" or "GDS". The catalog's order for imported parts is a
+  // guess from the part's name, so it can be changed: cyclePinout() moves to the next of the six orders.
+  std::string pinoutOf(const Part& p) const;
+  void setPinout(int id, const std::string& pinout);
+  void cyclePinout(int id);
   // Gives a microcontroller a new program. It starts running from the top.
   void setCode(int id, const std::string& code);
 
@@ -86,6 +91,19 @@ class BoardModel {
   std::vector<std::string> chipConsole(int id) const;  // what a microcontroller has printed
   double batteryCurrent() const;                    // delivered by the battery
   double time() const { return time_; }
+
+  // ---- instruments ----
+  // Two probes, each on a hole. While a probe is set, its voltage (relative to the battery's
+  // minus) is recorded once per step; the last two seconds are kept.
+  static constexpr int kProbes = 2;
+  static constexpr size_t kProbeSamples = 20000;
+  void setProbe(int channel, std::optional<HoleRef> hole);
+  std::optional<HoleRef> probe(int channel) const { return probes_[size_t(channel)]; }
+  // The voltage at a hole right now; empty if nothing is plugged into its strip.
+  std::optional<double> holeVoltage(const HoleRef& h) const;
+  // Oldest first. A floating probe records zero.
+  const std::vector<float>& probeTrace(int channel) const { return traces_[size_t(channel)]; }
+  double stepSeconds() const { return lastStep_; }  // how far apart the samples are
   int failedSteps() const { return failedSteps_; }
 
   // ---- sound ----
@@ -101,6 +119,8 @@ class BoardModel {
   // `entry` is null for wires.
   std::vector<HoleRef> pinsFor(const CatalogEntry* entry, const HoleRef& a, const HoleRef& b) const;
   bool fits(const CatalogEntry* entry, PartKind kind, const HoleRef& a, const HoleRef& b, int ignoreId) const;
+  // Holes with no leg in them that the part's body sits on, so nothing else can go there.
+  std::vector<HoleRef> coveredBy(const CatalogEntry* entry, const std::vector<HoleRef>& pins) const;
   int add(PartKind kind, const std::string& model, const HoleRef& a, const HoleRef& b, double value);
   void rebuildCircuit();
   void burnOutOverloadedParts();
@@ -114,6 +134,9 @@ class BoardModel {
   std::unique_ptr<BoardCircuit> circuit_;  // null until the first advance()
   bool circuitStale_ = true;               // the parts changed since it was built
   double time_ = 0.0;
+  double lastStep_ = 100e-6;
+  std::array<std::optional<HoleRef>, kProbes> probes_;
+  std::array<std::vector<float>, kProbes> traces_;
   int failedSteps_ = 0;
   std::vector<float> sound_;
   void recordSound(double dt);

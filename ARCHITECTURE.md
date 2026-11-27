@@ -23,7 +23,7 @@ board/     what is plugged in where, and the circuit that makes
 
 ### devices/
 One file per family: `passives` (resistor, capacitor, inductor), `switch`,
-`sources`, `diode`, `bjt`, `fet`. Integrated circuits are behavioural: `chip`
+`sources`, `diode`, `bjt`, `fet`, `relay`. Integrated circuits are behavioural: `chip`
 is their base class, `chips.hpp` declares them all, and `src/devices/chips/`
 holds one file per family (timer, gates, counters, registers, decoders,
 analogue) plus the factory that makes a chip from its model name.
@@ -82,6 +82,7 @@ audio           AudioOut: the bench's recorded sound, out through the speakers
 part_pictures   PartPictures: small 3D pictures for the hotbar and inventory
 
 code_editor     CodeEditor: a microcontroller's program, its status and console
+scope           Scope: two probes on holes, their traces and voltmeter readouts
 
 hud             Hud: hotbar, battery gauge, notices, floating tags
 inventory       Inventory: the parts window, its filter and its layout

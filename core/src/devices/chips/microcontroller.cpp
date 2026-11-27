@@ -22,6 +22,50 @@ constexpr size_t kMemoryLimit = 8u << 20;   // bytes a program may hold; past th
 
 // Constants the program sees.
 constexpr int kInput = 0, kOutput = 1, kInputPullUp = 2;
+constexpr int kRising = 1, kFalling = 2, kChange = 3;
+constexpr int kSerialBitSteps = 4;            // steps per serial bit: 2500 bits a second at 0.1 ms steps
+constexpr int kHandlerInstructions = 20000;   // an interrupt handler that runs longer than this is stopped
+
+// Functions written in Lua itself, on top of the pin functions. delay(0) waits one step,
+// which is how long a pin takes to change and the chip at the other end to notice.
+const char* const kPrelude = R"(
+MSBFIRST, LSBFIRST = 1, 0
+function delayMicroseconds(us) delay(us / 1000) end
+function shiftOut(data, clock, order, value)
+  value = math.floor(value)
+  for i = 0, 7 do
+    local n = order == MSBFIRST and 7 - i or i
+    digitalWrite(clock, LOW)
+    digitalWrite(data, (value >> n) & 1)
+    delay(0)
+    digitalWrite(clock, HIGH)
+    delay(0)
+  end
+  digitalWrite(clock, LOW)
+end
+function shiftIn(data, clock, order)
+  local value = 0
+  for i = 0, 7 do
+    digitalWrite(clock, HIGH)
+    delay(0) delay(0)
+    local n = order == MSBFIRST and 7 - i or i
+    value = value | (digitalRead(data) << n)
+    digitalWrite(clock, LOW)
+    delay(0)
+  end
+  return value
+end
+function pulseIn(pin, level, timeout)
+  timeout = timeout or 1000
+  local start = millis()
+  local function late() return millis() - start > timeout end
+  while digitalRead(pin) == level do if late() then return 0 end delay(0) end
+  while digitalRead(pin) ~= level do if late() then return 0 end delay(0) end
+  local began = micros()
+  while digitalRead(pin) == level do if late() then return 0 end delay(0) end
+  return micros() - began
+end
+)";
 
 // Runs the program: its top level, then setup() once, then loop() for ever.
 const char* const kMainLoop = R"(
@@ -41,6 +85,7 @@ while true do loop() end
 struct Microcontroller::Runtime {
   lua_State* L = nullptr;
   lua_State* thread = nullptr;  // the coroutine the program runs in
+  Microcontroller* owner = nullptr;  // the chip this program runs on
   size_t allocated = 0;
 
   ~Runtime() {
@@ -61,9 +106,9 @@ struct Microcontroller::Runtime {
     return fresh;
   }
 
-  // Every function below is called by Lua with the chip as its first upvalue.
+  // Every function below is called by Lua with this runtime as its first upvalue.
   static Microcontroller& chip(lua_State* L) {
-    return *static_cast<Microcontroller*>(lua_touserdata(L, lua_upvalueindex(1)));
+    return *static_cast<Runtime*>(lua_touserdata(L, lua_upvalueindex(1)))->owner;
   }
   static Pin& pin(lua_State* L, int argument) {
     Microcontroller& mc = chip(L);
@@ -148,11 +193,76 @@ struct Microcontroller::Runtime {
     return 0;
   }
 
+  static int attachInterrupt(lua_State* L) {
+    Pin& p = pin(L, 1);
+    luaL_checktype(L, 2, LUA_TFUNCTION);
+    const lua_Integer trigger = luaL_optinteger(L, 3, kChange);
+    if (p.handler >= 0) luaL_unref(L, LUA_REGISTRYINDEX, p.handler);
+    lua_pushvalue(L, 2);
+    p.handler = luaL_ref(L, LUA_REGISTRYINDEX);
+    p.trigger = int(trigger);
+    return 0;
+  }
+  static int detachInterrupt(lua_State* L) {
+    Pin& p = pin(L, 1);
+    if (p.handler >= 0) luaL_unref(L, LUA_REGISTRYINDEX, p.handler);
+    p.handler = -1;
+    return 0;
+  }
+  // serialWrite(pin, 65) or serialWrite(pin, "text"): queued, and sent a bit at a time.
+  static int serialWrite(lua_State* L) {
+    Pin& p = pin(L, 1);
+    if (lua_type(L, 2) == LUA_TNUMBER) {
+      p.sending.push_back(static_cast<unsigned char>(luaL_checkinteger(L, 2) & 0xFF));
+    } else {
+      size_t length = 0;
+      const char* text = luaL_checklstring(L, 2, &length);
+      for (size_t i = 0; i < length; ++i) p.sending.push_back(static_cast<unsigned char>(text[i]));
+    }
+    // A line that was not serial before must first be seen idling high, or the first start bit has no edge.
+    if (p.mode != Mode::SerialOut) p.sendStep = -1 - 3 * kSerialBitSteps;
+    p.mode = Mode::SerialOut;
+    return 0;
+  }
+  static int serialAvailable(lua_State* L) {
+    Pin& p = pin(L, 1);
+    p.listening = true;
+    lua_pushinteger(L, lua_Integer(p.received.size()));
+    return 1;
+  }
+  // The next byte received, or -1 if there is none yet.
+  static int serialRead(lua_State* L) {
+    Pin& p = pin(L, 1);
+    p.listening = true;
+    if (p.received.empty()) {
+      lua_pushinteger(L, -1);
+    } else {
+      lua_pushinteger(L, p.received.front());
+      p.received.pop_front();
+    }
+    return 1;
+  }
+
+  // An interrupt handler runs to its end at once, so it must be short.
+  static void handlerTooSlow(lua_State* L, lua_Debug*) { luaL_error(L, "an interrupt handler ran too long"); }
+  // Calls the Lua function behind a registry reference. Returns an error, or an empty string.
+  std::string call(int reference) {
+    lua_rawgeti(L, LUA_REGISTRYINDEX, reference);
+    lua_sethook(L, handlerTooSlow, LUA_MASKCOUNT, kHandlerInstructions);
+    const int status = lua_pcall(L, 0, 0, 0);
+    lua_sethook(L, nullptr, 0, 0);
+    if (status == LUA_OK) return "";
+    const char* message = lua_tostring(L, -1);
+    std::string text = message ? message : "error in an interrupt handler";
+    lua_pop(L, 1);
+    return text;
+  }
+
   // Called by Lua every so many instructions: time for the circuit to catch up.
   static void outOfBudget(lua_State* L, lua_Debug*) { lua_yield(L, 0); }
 
-  void define(Microcontroller& mc, const char* name, lua_CFunction function) {
-    lua_pushlightuserdata(L, &mc);
+  void define(Microcontroller&, const char* name, lua_CFunction function) {
+    lua_pushlightuserdata(L, this);
     lua_pushcclosure(L, function, 1);
     lua_setglobal(L, name);
   }
@@ -163,6 +273,7 @@ struct Microcontroller::Runtime {
 
   // Loads the program. Returns the error, or an empty string.
   std::string start(Microcontroller& mc) {
+    owner = &mc;
     L = lua_newstate(allocate, this);
     if (!L) return "out of memory";
     // Only what a microcontroller would have: no files, no operating system.
@@ -187,12 +298,22 @@ struct Microcontroller::Runtime {
     define(mc, "millis", millis);
     define(mc, "micros", micros);
     define(mc, "print", print);
+    define(mc, "attachInterrupt", attachInterrupt);
+    define(mc, "detachInterrupt", detachInterrupt);
+    define(mc, "serialWrite", serialWrite);
+    define(mc, "serialAvailable", serialAvailable);
+    define(mc, "serialRead", serialRead);
+    define("RISING", kRising);
+    define("FALLING", kFalling);
+    define("CHANGE", kChange);
     define("HIGH", 1);
     define("LOW", 0);
     define("INPUT", kInput);
     define("OUTPUT", kOutput);
     define("INPUT_PULLUP", kInputPullUp);
     for (const auto& [name, number] : mc.layout_.names) define(name.c_str(), number);
+
+    if (luaL_dostring(L, kPrelude) != LUA_OK) return lua_tostring(L, -1);
 
     thread = lua_newthread(L);  // stays on L's stack, so it is not collected
     if (luaL_loadstring(thread, kMainLoop) != LUA_OK) return lua_tostring(thread, -1);
@@ -245,7 +366,11 @@ Microcontroller::Microcontroller(Layout layout, std::vector<NodeId> pins, std::s
 Microcontroller::~Microcontroller() = default;
 
 void Microcontroller::restart() {
-  for (Pin& p : io_) p = Pin{p.physical};
+  for (Pin& p : io_) {
+    const int physical = p.physical;
+    p = Pin{};
+    p.physical = physical;
+  }
   console_.clear();
   error_.clear();
   clock_ = wakeAt_ = 0.0;
@@ -254,25 +379,86 @@ void Microcontroller::restart() {
   fresh_ = true;
 }
 
+void Microcontroller::inherit(Chip& old) {
+  Microcontroller* same = dynamic_cast<Microcontroller*>(&old);
+  if (!same || same->program_ != program_ || same->io_.size() != io_.size()) return;  // a new program starts from the top
+  inheritBase(old);
+  io_ = std::move(same->io_);
+  runtime_ = std::move(same->runtime_);
+  if (runtime_) runtime_->owner = this;
+  console_ = std::move(same->console_);
+  error_ = same->error_;
+  wasPowered_ = same->wasPowered_;
+  fresh_ = same->fresh_;
+  clock_ = same->clock_;
+  wakeAt_ = same->wakeAt_;
+}
+
 void Microcontroller::update(const Solution& sol, double dt) {
   if (!wasPowered_) restart();  // power has just arrived
   wasPowered_ = true;
   clock_ += dt;
+  reading_ = &sol;
+  if (error_.empty() && !fresh_) watchPins(sol);
   if (error_.empty() && clock_ >= wakeAt_) {
-    reading_ = &sol;
     error_ = runtime_->resume(fresh_);  // the first time, this passes the program to the main loop
     fresh_ = false;
-    reading_ = nullptr;
   }
+  reading_ = nullptr;
   applyOutputs();
+}
+
+// Once a step, before the program runs: receive serial bits and call interrupt handlers.
+void Microcontroller::watchPins(const Solution& sol) {
+  for (Pin& p : io_) {
+    const bool level = isHigh(sol, p.physical);
+    if (p.listening) {
+      if (p.receiveStep < 0) {
+        if (p.was && !level) {  // the start bit begins
+          p.receiveStep = 0;
+          p.receiveByte = 0;
+        }
+      } else {
+        ++p.receiveStep;
+        // Sample each data bit in its middle, then check the stop bit.
+        for (int bit = 0; bit < 8; ++bit)
+          if (p.receiveStep == kSerialBitSteps * (bit + 1) + kSerialBitSteps / 2 && level) p.receiveByte |= 1u << bit;
+        if (p.receiveStep >= kSerialBitSteps * 9 + kSerialBitSteps / 2) {
+          if (level) p.received.push_back(static_cast<unsigned char>(p.receiveByte));  // a low stop bit: not a byte
+          if (p.received.size() > 256) p.received.pop_front();
+          p.receiveStep = -1;
+        }
+      }
+    }
+    const bool rose = level && !p.was, fell = !level && p.was;
+    p.was = level;
+    if (p.handler >= 0 && ((rose && p.trigger != kFalling) || (fell && p.trigger != kRising))) {
+      error_ = runtime_->call(p.handler);
+      if (!error_.empty()) return;
+    }
+  }
 }
 
 // Turns each pin's mode into what the Chip base drives.
 void Microcontroller::applyOutputs() {
-  for (const Pin& p : io_) {
-    const bool driven = p.mode == Mode::Output || p.mode == Mode::Pwm || p.mode == Mode::Tone;
+  for (Pin& p : io_) {
+    const bool driven = p.mode != Mode::Input && p.mode != Mode::InputPullUp;
     drive(p.physical, driven);
     bool high = p.high;
+    if (p.mode == Mode::SerialOut) {
+      // The line idles high. A byte is a low start bit, eight data bits lowest first, and a high stop bit.
+      high = true;
+      if (p.sendStep < -1) ++p.sendStep;  // still idling before the first byte
+      else if (p.sendStep < 0 && !p.sending.empty()) p.sendStep = 0;
+      if (p.sendStep >= 0) {
+        const int bit = p.sendStep / kSerialBitSteps;
+        high = bit == 0 ? false : bit == 9 ? true : (p.sending.front() >> (bit - 1)) & 1;
+        if (++p.sendStep == 10 * kSerialBitSteps) {
+          p.sending.pop_front();
+          p.sendStep = -1;
+        }
+      }
+    }
     if (p.mode == Mode::Pwm) high = std::fmod(clock_ * kPwmHertz, 1.0) < p.duty;
     if (p.mode == Mode::Tone) high = p.hertz > 0.0 && std::fmod(clock_ * p.hertz, 1.0) < 0.5;
     set(p.physical, high);

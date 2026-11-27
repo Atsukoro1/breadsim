@@ -59,6 +59,12 @@ struct WaterAlarm {
 WaterAlarm buildWaterAlarm(BoardModel& m);
 extern const char* const kWaterAlarmProgram;
 
+struct RelayDemo {
+  int relay = -1, button = -1, motor = -1, led = -1;
+};
+// A push button works a relay; the relay switches a motor on and a "ready" LED off.
+RelayDemo buildRelayDemo(BoardModel& m);
+
 // Every example, for menus.
 struct Example {
   const char* id;       // short and stable: "counter"

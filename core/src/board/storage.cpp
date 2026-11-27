@@ -83,6 +83,7 @@ std::string saveBoard(const BoardModel& board) {
       out += " value=" + number(p.value);
     if (p.kind == PartKind::Potentiometer || p.kind == PartKind::Sensor) out += " position=" + number(p.position);
     if (p.kind == PartKind::Switch) out += std::string(" closed=") + (p.closed ? "1" : "0");
+    if (!p.pinout.empty()) out += " pinout=" + p.pinout;
     if (!p.code.empty()) out += " code=" + encode(p.code);
     out += "\n";
   }
@@ -140,6 +141,7 @@ LoadResult loadBoard(BoardModel& board, std::string_view text) {
     if (fields.count("value")) board.setValue(id, std::atof(fields["value"].c_str()));
     if (fields.count("position")) board.setPosition(id, std::atof(fields["position"].c_str()));
     if (fields.count("closed")) board.setClosed(id, fields["closed"] == "1");
+    if (fields.count("pinout")) board.setPinout(id, fields["pinout"]);
     if (fields.count("code")) board.setCode(id, decode(fields["code"]));
   }
   result.ok = header;

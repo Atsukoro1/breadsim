@@ -25,6 +25,10 @@ void playTone(App& app);
 // editor, uploads it and reports what the chip did. Leaves the editor open.
 void editCode(App& app);
 
+// Loads the light chaser, puts the scope's probes on the 555's output and its timing
+// capacitor, and reports what the scope measures. Leaves the scope open.
+void useScope(App& app);
+
 // The settled circuit's figures, printed after some frames have run.
 void report(const App& app, const Outcome& outcome);
 

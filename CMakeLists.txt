@@ -29,6 +29,7 @@ add_library(bsim_core STATIC
   # devices: what each kind of component contributes to the equations
   core/src/devices/passives.cpp
   core/src/devices/switch.cpp
+  core/src/devices/relay.cpp
   core/src/devices/sources.cpp
   core/src/devices/diode.cpp
   core/src/devices/bjt.cpp
@@ -82,6 +83,7 @@ if(BSIM_BUILD_APP)
     app/hud.cpp             # hotbar, gauges, notices, floating tags
     app/inventory.cpp
     app/pause_menu.cpp
+    app/scope.cpp           # the oscilloscope and voltmeter
     app/code_editor.cpp     # the program editor for microcontrollers
     app/audio.cpp           # the bench's sound, out through the speakers
     app/bench_files.cpp     # libraries, the save slot, dropped files

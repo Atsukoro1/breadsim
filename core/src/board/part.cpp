@@ -15,6 +15,7 @@ Reach reachOf(PartKind kind) {
     case PartKind::RgbLed: return {3.0, 3.0};
     case PartKind::Chip: return {0.0, 1e9};  // fixed by its package, not by reach
     case PartKind::Sounder: return {2.0, 4.0};
+    case PartKind::Motor: return {2.0, 4.0};
     case PartKind::Sensor: return {1.0, 6.0};
   }
   return {1.0, 1e9};

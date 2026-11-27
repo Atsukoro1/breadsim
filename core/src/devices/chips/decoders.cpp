@@ -4,7 +4,7 @@ namespace bsim {
 
 // ---- 74138 ------------------------------------------------------------------
 
-Decoder138::Decoder138(std::vector<NodeId> pins) : Chip(std::move(pins), 16, 8) {
+Decoder138::Decoder138(std::vector<NodeId> pins) : ChipOf(std::move(pins), 16, 8) {
   for (int pin : {15, 14, 13, 12, 11, 10, 9, 7}) addOutput(pin, true);  // Y0..Y7, idle high
 }
 
@@ -16,7 +16,7 @@ void Decoder138::update(const Solution& sol, double) {
 
 // ---- 74139 ------------------------------------------------------------------
 
-Decoder139::Decoder139(std::vector<NodeId> pins) : Chip(std::move(pins), 16, 8) {
+Decoder139::Decoder139(std::vector<NodeId> pins) : ChipOf(std::move(pins), 16, 8) {
   for (int pin : {4, 5, 6, 7, 12, 11, 10, 9}) addOutput(pin, true);
 }
 
@@ -27,7 +27,7 @@ void Decoder139::update(const Solution& sol, double) {
 
 // ---- 74151 ------------------------------------------------------------------
 
-Mux151::Mux151(std::vector<NodeId> pins) : Chip(std::move(pins), 16, 8) {
+Mux151::Mux151(std::vector<NodeId> pins) : ChipOf(std::move(pins), 16, 8) {
   addOutput(5, false);  // Y
   addOutput(6, true);   // W, its inverse
 }
@@ -42,7 +42,7 @@ void Mux151::update(const Solution& sol, double) {
 
 // ---- 74157 ------------------------------------------------------------------
 
-Mux157::Mux157(std::vector<NodeId> pins) : Chip(std::move(pins), 16, 8) {
+Mux157::Mux157(std::vector<NodeId> pins) : ChipOf(std::move(pins), 16, 8) {
   for (int pin : {4, 7, 9, 12}) addOutput(pin, false);
 }
 
@@ -54,7 +54,7 @@ void Mux157::update(const Solution& sol, double) {
 
 // ---- 74283 ------------------------------------------------------------------
 
-Adder283::Adder283(std::vector<NodeId> pins) : Chip(std::move(pins), 16, 8) {
+Adder283::Adder283(std::vector<NodeId> pins) : ChipOf(std::move(pins), 16, 8) {
   for (int pin : {4, 1, 13, 10, 9}) addOutput(pin, false);  // S1..S4, carry out
 }
 
@@ -65,7 +65,7 @@ void Adder283::update(const Solution& sol, double) {
 
 // ---- 4511 -------------------------------------------------------------------
 
-SegmentDecoder4511::SegmentDecoder4511(std::vector<NodeId> pins) : Chip(std::move(pins), 16, 8) {
+SegmentDecoder4511::SegmentDecoder4511(std::vector<NodeId> pins) : ChipOf(std::move(pins), 16, 8) {
   for (int pin : {13, 12, 11, 10, 9, 15, 14}) addOutput(pin, false);  // segments a..g
 }
 

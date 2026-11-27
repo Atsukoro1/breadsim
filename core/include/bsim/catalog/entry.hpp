@@ -9,7 +9,7 @@
 
 namespace bsim {
 
-enum class PartKind { Wire, Resistor, Led, Capacitor, Switch, Diode, Transistor, Potentiometer, RgbLed, Chip, Sounder, Sensor };
+enum class PartKind { Wire, Resistor, Led, Capacitor, Switch, Diode, Transistor, Potentiometer, RgbLed, Chip, Sounder, Sensor, Motor };
 
 // How a part's legs are arranged.
 enum class Package {
@@ -25,6 +25,7 @@ enum class ChipType {
   BarGraph,      // ten separate LEDs
   Logic,         // a behavioural chip, made by makeChip(chipModel, chipSpec)
   Microcontroller,  // runs the part's program; chipModel says which pin layout
+  Relay,            // a coil and a change-over contact in a chip-sized case
   OpAmpDual,     // two op-amps in an 8-pin package (LM358 layout)
 };
 

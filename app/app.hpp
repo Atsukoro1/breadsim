@@ -19,6 +19,7 @@
 #include "inventory.hpp"
 #include "part_pictures.hpp"
 #include "pause_menu.hpp"
+#include "scope.hpp"
 #include "style.hpp"
 
 struct App {
@@ -41,6 +42,7 @@ struct App {
   Hud hud{g, model, editor, pictures};
   Inventory inventory{g, model.catalog()};
   PauseMenu menu{g};
+  Scope scope{g, model};      // O: probes on holes, traces and voltages
   CodeEditor code{g, model};  // E on a selected microcontroller
   BenchFiles files{model, toast};
 

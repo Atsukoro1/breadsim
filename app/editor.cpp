@@ -67,7 +67,8 @@ const char* Editor::hint() const {
     case PartKind::Transistor:
     case PartKind::Potentiometer: return "Click the hole for the first leg, then the hole two along for the third";
     case PartKind::RgbLed: return "Click the hole for the R leg, then the hole three along for the B leg";
-    case PartKind::Sounder: return "Click the hole for one leg, then one two to four holes away for the other";
+    case PartKind::Sounder:
+    case PartKind::Motor: return "Click the hole for one leg, then one two to four holes away for the other";
     case PartKind::Chip: return "Click a hole.  The chip sits across the gap with pin 1 in that row";
     default: return "Click the hole for one end, then the hole for the other";
   }

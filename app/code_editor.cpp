@@ -106,8 +106,112 @@ void CodeEditor::upload() {
 void CodeEditor::setText(const std::string& text) {
   lines_.assign(1, "");
   row_ = column_ = top_ = left_ = 0;
-  insert(text);
+  anchor_.reset();
+  rawInsert(text);
   row_ = column_ = top_ = left_ = 0;
+  undo_.clear();
+  redo_.clear();
+  finding_ = false;
+}
+
+// ---- undo, selection, find --------------------------------------------------
+
+void CodeEditor::remember(bool typing) {
+  const double now = GetTime();
+  const bool joins = typing && !undo_.empty() && now - lastTyped_ < 0.8;
+  lastTyped_ = typing ? now : -10.0;
+  if (joins) return;
+  undo_.push_back({lines_, {row_, column_}});
+  if (undo_.size() > 200) undo_.erase(undo_.begin());
+  redo_.clear();
+}
+
+void CodeEditor::undo() {
+  if (undo_.empty()) return;
+  redo_.push_back({lines_, {row_, column_}});
+  lines_ = undo_.back().lines;
+  anchor_.reset();
+  moveTo(undo_.back().cursor.row, undo_.back().cursor.column);
+  undo_.pop_back();
+  lastTyped_ = -10.0;
+  changed_ = true;
+}
+
+void CodeEditor::redo() {
+  if (redo_.empty()) return;
+  undo_.push_back({lines_, {row_, column_}});
+  lines_ = redo_.back().lines;
+  anchor_.reset();
+  moveTo(redo_.back().cursor.row, redo_.back().cursor.column);
+  redo_.pop_back();
+  changed_ = true;
+}
+
+void CodeEditor::selection(Position& from, Position& to) const {
+  const Position cursor{row_, column_}, other = anchor_.value_or(cursor);
+  from = std::min(cursor, other);
+  to = std::max(cursor, other);
+}
+
+std::string CodeEditor::selectedText() const {
+  if (!hasSelection()) return "";
+  Position from, to;
+  selection(from, to);
+  std::string out;
+  for (int row = from.row; row <= to.row; ++row) {
+    const std::string& l = lines_[size_t(row)];
+    const size_t a = row == from.row ? size_t(from.column) : 0, b = row == to.row ? size_t(to.column) : l.size();
+    out += l.substr(a, b - a);
+    if (row < to.row) out += "\n";
+  }
+  return out;
+}
+
+void CodeEditor::deleteSelection() {
+  if (!hasSelection()) {
+    anchor_.reset();
+    return;
+  }
+  Position from, to;
+  selection(from, to);
+  lines_[size_t(from.row)] = lines_[size_t(from.row)].substr(0, size_t(from.column)) + lines_[size_t(to.row)].substr(size_t(to.column));
+  lines_.erase(lines_.begin() + from.row + 1, lines_.begin() + to.row + 1);
+  anchor_.reset();
+  row_ = from.row;
+  column_ = from.column;
+  changed_ = true;
+  keepCursorVisible();
+}
+
+void CodeEditor::selectAll() {
+  anchor_ = Position{0, 0};
+  moveTo(int(lines_.size()) - 1, 1 << 20, true);
+}
+
+bool CodeEditor::find(const std::string& query, bool forward) {
+  if (query.empty()) return false;
+  const int count = int(lines_.size());
+  Position from, to;
+  selection(from, to);
+  // Start just past the current match (or cursor) and go round once.
+  for (int step = 0; step <= count; ++step) {
+    const int row = ((forward ? from.row + step : from.row - step) % count + count) % count;
+    const std::string& l = lines_[size_t(row)];
+    size_t at;
+    if (forward) at = l.find(query, step == 0 ? size_t(from.column) + (hasSelection() ? 1 : 0) : 0);
+    else at = step == 0 ? (from.column > 0 ? l.rfind(query, size_t(from.column) - 1) : std::string::npos) : l.rfind(query);
+    if (at == std::string::npos) continue;
+    anchor_ = Position{row, int(at)};
+    moveTo(row, int(at + query.size()), true);
+    return true;
+  }
+  return false;
+}
+
+void CodeEditor::insert(const std::string& text) {
+  remember(text.size() == 1 && text != "\n" && !hasSelection());
+  deleteSelection();
+  rawInsert(text);
 }
 
 std::string CodeEditor::text() const {
@@ -116,7 +220,7 @@ std::string CodeEditor::text() const {
   return out;
 }
 
-void CodeEditor::insert(const std::string& text) {
+void CodeEditor::rawInsert(const std::string& text) {
   for (char c : text) {
     if (c == '\n') {
       line().insert(size_t(column_), "");
@@ -160,6 +264,12 @@ void CodeEditor::newLine() {
 }
 
 void CodeEditor::erase(bool forward) {
+  remember();
+  if (hasSelection()) {
+    deleteSelection();
+    return;
+  }
+  anchor_.reset();
   if (forward) {
     if (column_ < int(line().size())) {
       line().erase(size_t(column_), 1);
@@ -187,7 +297,9 @@ void CodeEditor::erase(bool forward) {
   keepCursorVisible();
 }
 
-void CodeEditor::moveTo(int row, int column) {
+void CodeEditor::moveTo(int row, int column, bool extend) {
+  if (extend && !anchor_) anchor_ = Position{row_, column_};
+  if (!extend) anchor_.reset();
   row_ = std::clamp(row, 0, int(lines_.size()) - 1);
   column_ = std::clamp(column, 0, int(line().size()));
   keepCursorVisible();
@@ -204,62 +316,118 @@ void CodeEditor::keepCursorVisible() {
 // ---- input ------------------------------------------------------------------
 
 void CodeEditor::handleKeys() {
+  const bool ctrl = control();
+  const bool shift = IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT);
+  const bool enter = held(KEY_ENTER) || held(KEY_KP_ENTER);
+
+  // ---- the find bar takes the typing while it is open ----
+  if (finding_) {
+    if (IsKeyPressed(KEY_ESCAPE)) {
+      finding_ = false;
+      return;
+    }
+    for (int c = GetCharPressed(); c > 0; c = GetCharPressed())
+      if (c >= 32 && c < 127 && !ctrl) {
+        query_ += char(c);
+        anchor_.reset();  // search again from where the cursor is
+        find(query_);
+      }
+    if (held(KEY_BACKSPACE) && !query_.empty()) query_.pop_back();
+    if (enter || IsKeyPressed(KEY_F3)) find(query_, !shift);
+    if (ctrl && IsKeyPressed(KEY_F)) finding_ = false;
+    return;
+  }
+
   if (IsKeyPressed(KEY_ESCAPE)) {
     close();
     return;
   }
-  const bool ctrl = control();
   if (ctrl && (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_KP_ENTER) || IsKeyPressed(KEY_S))) {
     upload();
   } else if (ctrl && IsKeyPressed(KEY_V)) {
     if (const char* clip = GetClipboardText()) insert(clip);
-  } else if (ctrl && IsKeyPressed(KEY_C)) {
-    SetClipboardText(text().c_str());  // there is no selection: the whole program is copied
+  } else if (ctrl && (IsKeyPressed(KEY_C) || IsKeyPressed(KEY_X))) {
+    // With nothing selected, the whole program is copied.
+    SetClipboardText(hasSelection() ? selectedText().c_str() : text().c_str());
+    if (IsKeyPressed(KEY_X) && hasSelection()) {
+      remember();
+      deleteSelection();
+    }
+  } else if (ctrl && IsKeyPressed(KEY_A)) {
+    selectAll();
+  } else if (ctrl && (IsKeyPressed(KEY_Y) || (shift && held(KEY_Z)))) {
+    redo();
+  } else if (ctrl && held(KEY_Z)) {
+    undo();
+  } else if (ctrl && IsKeyPressed(KEY_F)) {
+    finding_ = true;
+    if (hasSelection() && selectedText().find('\n') == std::string::npos) query_ = selectedText();
+  } else if (IsKeyPressed(KEY_F3)) {
+    find(query_, !shift);
   } else if (!ctrl) {
     for (int c = GetCharPressed(); c > 0; c = GetCharPressed())
       if (c >= 32 && c < 127) insert(std::string(1, char(c)));
-    if (held(KEY_ENTER) || held(KEY_KP_ENTER)) newLine();
+    if (enter) newLine();
     if (held(KEY_TAB)) insert("  ");
   }
   if (held(KEY_BACKSPACE)) erase(false);
   if (held(KEY_DELETE)) erase(true);
 
+  // Moving the cursor. With Shift it stretches the selection; without, an arrow leaves the selection at that end.
   if (held(KEY_LEFT)) {
-    if (column_ > 0) moveTo(row_, column_ - 1);
-    else if (row_ > 0) moveTo(row_ - 1, int(lines_[size_t(row_) - 1].size()));
+    Position from, to;
+    selection(from, to);
+    if (hasSelection() && !shift) moveTo(from.row, from.column);
+    else if (column_ > 0) moveTo(row_, column_ - 1, shift);
+    else if (row_ > 0) moveTo(row_ - 1, int(lines_[size_t(row_) - 1].size()), shift);
   }
   if (held(KEY_RIGHT)) {
-    if (column_ < int(line().size())) moveTo(row_, column_ + 1);
-    else if (row_ + 1 < int(lines_.size())) moveTo(row_ + 1, 0);
+    Position from, to;
+    selection(from, to);
+    if (hasSelection() && !shift) moveTo(to.row, to.column);
+    else if (column_ < int(line().size())) moveTo(row_, column_ + 1, shift);
+    else if (row_ + 1 < int(lines_.size())) moveTo(row_ + 1, 0, shift);
   }
-  if (held(KEY_UP)) moveTo(row_ - 1, column_);
-  if (held(KEY_DOWN)) moveTo(row_ + 1, column_);
+  if (held(KEY_UP)) moveTo(row_ - 1, column_, shift);
+  if (held(KEY_DOWN)) moveTo(row_ + 1, column_, shift);
   const int page = std::max(1, layout().visibleRows - 2);
-  if (held(KEY_PAGE_UP)) moveTo(row_ - page, column_);
-  if (held(KEY_PAGE_DOWN)) moveTo(row_ + page, column_);
-  if (IsKeyPressed(KEY_HOME)) moveTo(ctrl ? 0 : row_, 0);
-  if (IsKeyPressed(KEY_END)) moveTo(ctrl ? int(lines_.size()) - 1 : row_, 1 << 20);
+  if (held(KEY_PAGE_UP)) moveTo(row_ - page, column_, shift);
+  if (held(KEY_PAGE_DOWN)) moveTo(row_ + page, column_, shift);
+  if (IsKeyPressed(KEY_HOME)) moveTo(ctrl ? 0 : row_, 0, shift);
+  if (IsKeyPressed(KEY_END)) moveTo(ctrl ? int(lines_.size()) - 1 : row_, 1 << 20, shift);
+
+  // The mouse: press to put the cursor, drag to select.
+  const Layout l = layout();
+  const Vector2 mouse = GetMousePosition();
+  if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && CheckCollisionPointRec(mouse, l.code)) {
+    const Position at = positionAt(mouse);
+    const int keepTop = top_;
+    moveTo(at.row, at.column, shift);
+    top_ = keepTop;  // a click never scrolls
+    dragging_ = true;
+  }
+  if (dragging_ && IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
+    const Position at = positionAt(mouse);
+    if (!(at == Position{row_, column_})) moveTo(at.row, at.column, true);
+  }
+  if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) dragging_ = false;
 
   const float wheel = GetMouseWheelMove();
   if (wheel != 0.0f) {
-    const int last = std::max(0, int(lines_.size()) - layout().visibleRows);
+    const int last = std::max(0, int(lines_.size()) - l.visibleRows);
     top_ = std::clamp(top_ - int(std::lround(wheel * 3.0f)), 0, last);
   }
 }
 
-void CodeEditor::click(Vector2 mouse) {
+CodeEditor::Position CodeEditor::positionAt(Vector2 mouse) const {
   const Layout l = layout();
-  if (!CheckCollisionPointRec(mouse, l.panel)) {
-    close();  // a click on the bench puts the editor away
-    return;
-  }
-  if (!CheckCollisionPointRec(mouse, l.code)) return;
-  const int row = top_ + int((mouse.y - l.code.y - 8.0f) / l.lineHeight);
+  const int row = std::clamp(top_ + int(std::floor((mouse.y - l.code.y - 8.0f) / l.lineHeight)), 0, int(lines_.size()) - 1);
   const int column = left_ + int(std::lround((mouse.x - l.code.x - kGutter) / l.advance));
-  const int keepTop = top_;
-  moveTo(row, column);
-  top_ = keepTop;  // a click never scrolls
-  keepCursorVisible();
+  return {row, std::clamp(column, 0, int(lines_[size_t(row)].size()))};
+}
+
+void CodeEditor::click(Vector2 mouse) {
+  if (!CheckCollisionPointRec(mouse, layout().panel)) close();  // a click on the bench puts the editor away
 }
 
 // ---- drawing ----------------------------------------------------------------
@@ -336,7 +504,17 @@ void CodeEditor::draw() const {
     const int row = top_ + i;
     const float y = l.code.y + 8.0f + float(i) * l.lineHeight;
     if (row + 1 == badLine) DrawRectangleRec({l.code.x, y - 2, l.code.width, l.lineHeight}, {150, 40, 34, 120});
-    else if (row == row_) DrawRectangleRec({l.code.x, y - 2, l.code.width, l.lineHeight}, {255, 255, 255, 12});
+    else if (row == row_ && !hasSelection()) DrawRectangleRec({l.code.x, y - 2, l.code.width, l.lineHeight}, {255, 255, 255, 12});
+    if (hasSelection()) {
+      Position from, to;
+      selection(from, to);
+      if (row >= from.row && row <= to.row) {
+        const int a = row == from.row ? from.column : 0;
+        const int b = row == to.row ? to.column : int(lines_[size_t(row)].size()) + 1;  // +1: the line break is selected too
+        const float x0 = std::max(textX + float(a) * l.advance, l.code.x + kGutter - 2);
+        DrawRectangleRec({x0, y - 2, std::max(0.0f, textX + float(b) * l.advance - x0), l.lineHeight}, {70, 110, 190, 150});
+      }
+    }
     BeginScissorMode(int(l.code.x + kGutter - 2), int(l.code.y), int(l.code.width - kGutter), int(l.code.height));
     drawLine(lines_[size_t(row)], textX, y, l.size, l.advance);
     BeginScissorMode(int(l.code.x), int(l.code.y), int(l.code.width), int(l.code.height));
@@ -349,6 +527,18 @@ void CodeEditor::draw() const {
     if (x >= l.code.x + kGutter - 2) DrawRectangleRec({std::round(x), y - 1, 2, l.lineHeight - 3}, ui::kGold);
   }
   EndScissorMode();
+
+  if (finding_) {  // the find bar, over the top right corner of the program
+    const Rectangle bar = {l.code.x + l.code.width - 330, l.code.y + 8, 320, 34};
+    ui::fillRound(bar, 6, {40, 44, 54, 255});
+    ui::strokeRound(bar, 6, 1.5f, ui::kGold);
+    g_.text("Find", bar.x + 10, bar.y + 9, 13, ui::kDim);
+    const std::string shown = g_.fit(query_, 14, bar.width - 150);
+    g_.code(shown.c_str(), bar.x + 48, bar.y + 9, 14, ui::kText);
+    if (std::fmod(GetTime(), 1.0) < 0.6) DrawRectangleRec({bar.x + 49 + g_.codeAdvance(14) * float(shown.size()), bar.y + 8, 2, 18}, ui::kGold);
+    const char* hint = !query_.empty() && !hasSelection() ? "not found" : "Enter next";
+    g_.text(hint, bar.x + bar.width - 10 - g_.width(hint, 12), bar.y + 10, 12, !query_.empty() && !hasSelection() ? ui::kWarn : ui::kDim);
+  }
 
   // ---- the side column: status, pins, what the chip printed ----
   float y = l.side.y;
@@ -407,7 +597,7 @@ void CodeEditor::draw() const {
   EndScissorMode();
 
   // ---- the keys ----
-  const std::string keys = g_.fit("Ctrl+Enter  upload and run      Esc  close (uploads changes)      Ctrl+V  paste      Ctrl+C  copy all",
+  const std::string keys = g_.fit("Ctrl+Enter  upload and run      Esc  close (uploads changes)      Ctrl+Z  undo      Ctrl+F  find      Ctrl+C / V  copy, paste",
                                   13, l.panel.width - 2 * kPad);
   g_.text(keys.c_str(), l.panel.x + kPad, l.panel.y + l.panel.height - 25, 13, ui::kDim);
 }

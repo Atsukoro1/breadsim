@@ -42,7 +42,7 @@ std::vector<Vector3> outline(const Part& p) {
   }
   for (int i = 0; i <= kSamples; ++i) pts.push_back(lifted(Vector3Lerp(a, b, float(i) / kSamples), 0.9f));
   // Tall parts are also hit near their top.
-  const bool tall = p.kind == PartKind::Led || p.kind == PartKind::RgbLed || p.kind == PartKind::Sounder || threeLegged(p.kind) ||
+  const bool tall = p.kind == PartKind::Led || p.kind == PartKind::RgbLed || p.kind == PartKind::Sounder || p.kind == PartKind::Motor || threeLegged(p.kind) ||
                     (p.kind == PartKind::Capacitor && shapes::radialCapacitor(a, b));
   if (tall) pts.push_back(lifted(Vector3Lerp(a, b, 0.5f), 1.7f));
   if (threeLegged(p.kind)) pts.push_back(lifted(Vector3Lerp(a, b, 0.5f), 2.6f));

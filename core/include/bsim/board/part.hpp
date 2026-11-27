@@ -21,6 +21,7 @@ struct Part {
   bool closed = false;   // switches
   bool burnt = false;    // diodes and LEDs that saw too much current; they conduct nothing
   std::string code;      // microcontrollers: the program it runs
+  std::string pinout;    // transistors: the leg order if it was changed by hand ("EBC"); empty means the catalog's
 };
 
 inline bool threeLegged(PartKind kind) {

@@ -4,7 +4,7 @@ namespace bsim {
 
 // ---- D flip-flops -----------------------------------------------------------
 
-DFlipFlops::DFlipFlops(Kind kind, std::vector<NodeId> pins) : Chip(std::move(pins), 14, 7), kind_(kind) {
+DFlipFlops::DFlipFlops(Kind kind, std::vector<NodeId> pins) : ChipOf(std::move(pins), 14, 7), kind_(kind) {
   if (kind == Kind::Ttl7474) {
     pins_[0] = {2, 3, 4, 1, 5, 6};        // D, CLK, PRE', CLR', Q, Q'
     pins_[1] = {12, 11, 10, 13, 9, 8};
@@ -51,7 +51,7 @@ std::string bits8(unsigned v) {
 }
 }  // namespace
 
-ShiftRegister595::ShiftRegister595(std::vector<NodeId> pins) : Chip(std::move(pins), 16, 8) {
+ShiftRegister595::ShiftRegister595(std::vector<NodeId> pins) : ChipOf(std::move(pins), 16, 8) {
   for (int pin : {15, 1, 2, 3, 4, 5, 6, 7, 9}) addOutput(pin, false);  // QA..QH, then the serial output
 }
 
@@ -73,7 +73,7 @@ std::string ShiftRegister595::state() const { return "outputs " + bits8(latch_);
 
 // ---- 74164 ------------------------------------------------------------------
 
-ShiftRegister164::ShiftRegister164(std::vector<NodeId> pins) : Chip(std::move(pins), 14, 7) {
+ShiftRegister164::ShiftRegister164(std::vector<NodeId> pins) : ChipOf(std::move(pins), 14, 7) {
   for (int pin : {3, 4, 5, 6, 10, 11, 12, 13}) addOutput(pin, false);  // QA..QH
 }
 

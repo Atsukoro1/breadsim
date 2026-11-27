@@ -16,8 +16,23 @@ BoardModel::~BoardModel() = default;
 bool BoardModel::isFree(const HoleRef& h, int ignoreId) const {
   if (h == battery_.plus || h == battery_.minus) return false;
   return std::none_of(parts_.begin(), parts_.end(), [&](const Part& p) {
-    return p.id != ignoreId && std::find(p.pins.begin(), p.pins.end(), h) != p.pins.end();
+    if (p.id == ignoreId) return false;
+    if (std::find(p.pins.begin(), p.pins.end(), h) != p.pins.end()) return true;
+    const std::vector<HoleRef> under = coveredBy(entryOf(p), p.pins);
+    return std::find(under.begin(), under.end(), h) != under.end();
   });
+}
+
+// Only parts wider than the gap in the middle cover holes: a display's body reaches
+// from its top row of pins to its bottom row, over the columns in between.
+std::vector<HoleRef> BoardModel::coveredBy(const CatalogEntry* entry, const std::vector<HoleRef>& pins) const {
+  std::vector<HoleRef> under;
+  if (!entry || entry->package() != Package::Dip || pins.empty()) return under;
+  if (entry->dipTop >= 'e' && entry->dipBottom <= 'f') return under;  // an ordinary chip straddles the gap
+  const int rows = int(pins.size()) / 2;
+  for (int row = pins.front().row; row < pins.front().row + rows; ++row)
+    for (char column = char(entry->dipTop + 1); column < entry->dipBottom; ++column) under.push_back(HoleRef::strip(column, row));
+  return under;
 }
 
 std::vector<HoleRef> BoardModel::pinsFor(const CatalogEntry* entry, const HoleRef& a, const HoleRef& b) const {
@@ -39,6 +54,9 @@ bool BoardModel::fits(const CatalogEntry* entry, PartKind kind, const HoleRef& a
   if (pins.empty()) return false;
   for (const HoleRef& pin : pins)
     if (!isFree(pin, ignoreId)) return false;
+  for (const HoleRef& hole : coveredBy(entry, pins))  // nothing may already be where the body will sit
+    for (const Part& p : parts_)
+      if (p.id != ignoreId && std::find(p.pins.begin(), p.pins.end(), hole) != p.pins.end()) return false;
   if (pins.size() == 2) {  // legs that bend: they must reach, and not be cramped
     const Reach reach = reachOf(kind);
     const double distance = span(a, b);
@@ -164,6 +182,31 @@ void BoardModel::setPosition(int id, double position) {
   if (circuit_) circuit_->setValue(*p);
 }
 
+std::string BoardModel::pinoutOf(const Part& p) const {
+  const CatalogEntry* e = entryOf(p);
+  return !p.pinout.empty() ? p.pinout : e ? e->pinout : "";
+}
+
+void BoardModel::setPinout(int id, const std::string& pinout) {
+  Part* p = findMutable(id);
+  if (!p || p->kind != PartKind::Transistor) return;
+  // It must be the same three letters in some order.
+  std::string wanted = pinout, original = entryOf(*p)->pinout;
+  std::sort(wanted.begin(), wanted.end());
+  std::sort(original.begin(), original.end());
+  if (wanted != original) return;
+  p->pinout = pinout == entryOf(*p)->pinout ? "" : pinout;
+  circuitStale_ = true;
+}
+
+void BoardModel::cyclePinout(int id) {
+  const Part* p = find(id);
+  if (!p || p->kind != PartKind::Transistor) return;
+  std::string order = pinoutOf(*p);
+  if (!std::next_permutation(order.begin(), order.end())) std::sort(order.begin(), order.end());
+  setPinout(id, order);
+}
+
 void BoardModel::setCode(int id, const std::string& code) {
   Part* p = findMutable(id);
   if (!p || p->kind != PartKind::Chip || entryOf(*p)->chip != ChipType::Microcontroller) return;
@@ -180,14 +223,32 @@ void BoardModel::rebuildCircuit() {
 }
 
 void BoardModel::advance(double dt, int steps) {
+  lastStep_ = dt;
   if (circuitStale_ || !circuit_) rebuildCircuit();
   const bool listening = hasSounders();
   for (int i = 0; i < steps; ++i) {
     if (!circuit_->step(dt)) ++failedSteps_;
     time_ += dt;
     if (listening) recordSound(dt);
+    for (int ch = 0; ch < kProbes; ++ch) {
+      if (!probes_[size_t(ch)]) continue;
+      std::vector<float>& trace = traces_[size_t(ch)];
+      trace.push_back(float(circuit_->holeVoltage(*probes_[size_t(ch)]).value_or(0.0)));
+      if (trace.size() > 2 * kProbeSamples) trace.erase(trace.begin(), trace.end() - long(kProbeSamples));  // in bulk, not every step
+    }
   }
   burnOutOverloadedParts();
+}
+
+void BoardModel::setProbe(int channel, std::optional<HoleRef> hole) {
+  if (channel < 0 || channel >= kProbes) return;
+  if (hole && !exists(*hole)) return;
+  probes_[size_t(channel)] = hole;
+  traces_[size_t(channel)].clear();
+}
+
+std::optional<double> BoardModel::holeVoltage(const HoleRef& h) const {
+  return circuit_ ? circuit_->holeVoltage(h) : std::nullopt;
 }
 
 bool BoardModel::hasSounders() const {

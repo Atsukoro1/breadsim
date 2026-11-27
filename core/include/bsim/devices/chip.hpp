@@ -33,6 +33,10 @@ class Chip : public Component {
   virtual const std::vector<std::string>* console() const { return nullptr; }
   bool powered() const { return powered_; }
 
+  // Takes over the memory of `old`, the same chip in the circuit this one replaces:
+  // its count, its latches, what its outputs were. Does nothing if `old` is another kind of chip.
+  virtual void inherit(Chip& old) { (void)old; }
+
  protected:
   // Called after each accepted step while the chip has power: read inputs, set outputs.
   virtual void update(const Solution& sol, double dt) = 0;
@@ -59,6 +63,15 @@ class Chip : public Component {
   // False lets the pin float: a tri-state output switched off, or an open collector not pulling.
   void drive(int pin, bool driven);
 
+  // For inherit(): everything but which nodes the pins are on comes from `old`.
+  void inheritBase(Chip& old) {
+    std::vector<NodeId> pins = std::move(pins_);
+    *this = old;
+    pins_ = std::move(pins);
+  }
+  template <class T>
+  friend class ChipOf;
+
   double outputOhms_ = 50.0;    // how stiffly an output is driven
   double quiescentOhms_ = 1e6;  // supply to ground, for the chip's own consumption
 
@@ -74,6 +87,20 @@ class Chip : public Component {
   int supplyPin_, groundPin_;
   std::vector<Output> outputs_;
   bool powered_ = false;
+};
+
+// What chips derive from: gives each one inherit() without it having to list its own fields.
+template <class T>
+class ChipOf : public Chip {
+ public:
+  using Chip::Chip;
+  void inherit(Chip& old) override {
+    T* same = dynamic_cast<T*>(&old);
+    if (!same) return;
+    std::vector<NodeId> pins = std::move(pins_);
+    static_cast<T&>(*this) = *same;
+    pins_ = std::move(pins);
+  }
 };
 
 }  // namespace bsim

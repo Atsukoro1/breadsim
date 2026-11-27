@@ -40,7 +40,7 @@ void App::boardReplaced() {
 // ---- input ------------------------------------------------------------------
 
 bool App::mouseOverHud(Vector2 mouse) const {
-  return menu.open || inventory.open || code.open || CheckCollisionPointRec(mouse, hud.hotbarRect());
+  return menu.open || inventory.open || code.open || (scope.open && CheckCollisionPointRec(mouse, scope.rect())) || CheckCollisionPointRec(mouse, hud.hotbarRect());
 }
 
 void App::act(PauseMenu::Choice choice) {
@@ -126,7 +126,10 @@ void App::handleKeys() {
     if (IsKeyPressed(KEY_RIGHT_BRACKET)) editor.nudge(+1);
     if (IsKeyPressed(KEY_SPACE)) editor.switchKeyDown();
     if (IsKeyPressed(KEY_M)) audio.muted = !audio.muted;
-    if (IsKeyPressed(KEY_E)) code.show(editor.selected);  // only a microcontroller has a program to open
+    if (IsKeyPressed(KEY_O)) scope.open = !scope.open;
+    if (scope.open) scope.handleKeys();
+    if (IsKeyPressed(KEY_E)) code.show(editor.selected);
+    if (IsKeyPressed(KEY_R)) model.cyclePinout(editor.selected);  // only a transistor has legs to re-order  // only a microcontroller has a program to open
     // Esc backs out one step at a time; with nothing left to back out of, it opens the menu.
     if (IsKeyPressed(KEY_ESCAPE) && !editor.cancel()) menu.open = true;
     if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
@@ -172,6 +175,8 @@ void App::handleMouse() {
       if (editor.dragId >= 0) editor.endDrag(view, mouse);
     } else if (pressOnHud_) {
       clickHud(mouse);
+    } else if (editor.tool == Tool::Select && scope.clickBench(view, mouse)) {
+      // the click moved a probe
     } else {
       editor.click(view, mouse);
     }
@@ -212,6 +217,7 @@ void App::draw(const char* capture) {
   options.dragging = editor.dragId >= 0 && dragged_ >= kDragThreshold;
   options.seconds = frameSeconds_;
   options.soundLevel = audio.level();
+  for (int ch = 0; ch < BoardModel::kProbes && scope.open; ++ch) options.probes[ch] = model.probe(ch);
   scene::draw(g, model, editor, view, flow, options);
   EndMode3D();
 
@@ -222,9 +228,10 @@ void App::draw(const char* capture) {
     hud.drawSelectedTag(view);
   }
   hud.drawBattery();
-  hud.drawCorner(showCurrent, !audio.muted && audio.playing());
+  hud.drawCorner(showCurrent, !audio.muted && audio.playing(), scope.open);
   hud.drawHotbar(!menu.open);
   hud.drawNotices(toast);
+  if (!overlay) scope.draw();
   inventory.draw(pictures, editor.slots);
   code.draw();
   menu.draw(showCurrent);

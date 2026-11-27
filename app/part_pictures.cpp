@@ -61,6 +61,9 @@ void PartPictures::ensure(const Catalog& catalog) {
           else s.speaker({-1.5f, 0, 0}, {1.5f, 0, 0});
         });
         break;
+      case PartKind::Motor:
+        render(key, 1.4f, 9.0f, [&](P& s) { s.motor({-1.5f, 0, 0}, {1.5f, 0, 0}, 0.6f); });
+        break;
       case PartKind::Sensor:
         render(key, 0.7f, 6.0f, [&](P& s) {
           if (e.sensor == CatalogEntry::Sensor::Light) s.lightSensor({-1.0f, 0, 0}, {1.0f, 0, 0}, 0.7f);
@@ -97,6 +100,8 @@ void PartPictures::ensure(const Catalog& catalog) {
         const float away = 9.0f + 0.9f * half + (e.chip == ChipType::SevenSegment ? 6.0f : 0.0f);
         if (e.chip == ChipType::SevenSegment)
           render(key, 1.4f, away, [&](P& s) { s.sevenSegment(pins, {1, 1, 1, 1, 1, 1, 1, 0}, e.color); });  // showing 8
+        else if (e.chip == ChipType::Relay)
+          render(key, 1.2f, away, [&](P& s) { s.relay(pins, false); });
         else if (e.chip == ChipType::BarGraph)
           render(key, 0.8f, away, [&](P& s) { s.barGraph(pins, {1, 1, 1, 1, 1, 1, 0, 0, 0, 0}, e.color); });
         else

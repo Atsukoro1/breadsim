@@ -28,7 +28,7 @@ class Hud {
 
   void drawHotbar(bool highlightHover) const;
   void drawBattery() const;
-  void drawCorner(bool showCurrent, bool soundOn) const;  // stats, top right, and key reminders beside the hotbar
+  void drawCorner(bool showCurrent, bool soundOn, bool scopeOn) const;  // stats, top right, and key reminders beside the hotbar
   void drawNotices(const ui::Toast& toast) const;
 
   // The selected part's tag: pinned to the part in the scene, with its live figures.

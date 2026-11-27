@@ -251,6 +251,30 @@ struct Painter {
     g.ball(lifted(Vector3Lerp(mid, a, 0.6f), 1.92f), 0.1f, {236, 236, 236, 255});  // the + mark, by leg a
   }
 
+  // DC motor: a metal can standing on its legs, with a shaft and a two-bladed propeller turned to `angle`.
+  void motor(Vector3 a, Vector3 b, float angle) {
+    const Vector3 mid = Vector3Lerp(a, b, 0.5f);
+    const float r = std::max(1.2f, Vector3Distance(a, b) * 0.5f + 0.2f);
+    leg(a, 0.4f);
+    leg(b, 0.4f);
+    g.rod(lifted(mid, 0.3f), lifted(mid, 2.3f), r, {168, 172, 182, 255}, 0.0f, kMetalGloss);
+    g.rod(lifted(mid, 2.3f), lifted(mid, 2.5f), r * 0.55f, {40, 42, 48, 255}, 0.0f, 0.4f);
+    g.rod(lifted(mid, 2.5f), lifted(mid, 3.3f), 0.12f, kMetal, 0.0f, kMetalGloss);
+    const Vector3 hub = lifted(mid, 3.2f), blade = {std::cos(angle) * r * 1.25f, 0, std::sin(angle) * r * 1.25f};
+    g.rod(Vector3Subtract(hub, blade), Vector3Add(hub, blade), 0.16f, {236, 96, 60, 255}, 0.0f, 0.4f);
+    g.ball(hub, 0.24f, {250, 220, 90, 255}, 0.0f, 0.5f);
+  }
+
+  // Relay: a blue case the size of a chip.
+  void relay(const std::vector<Vector3>& pins, bool energised) {
+    const DipFrame f = dipFrame(pins);
+    const float length = f.rowLength + 1.0f, width = f.rowGap + 0.4f;
+    dipLegs(pins, f, width / 2 - 0.5f);
+    dipBox(f, 0, 0, 0.8f, length, 1.7f, width, {36, 92, 170, 255}, 0.0f, 0.45f);
+    const Vector3 lamp = dipPoint(f, -length / 2 + 0.6f, 0, 1.66f);
+    g.ball(lamp, 0.2f, energised ? Color{255, 210, 80, 255} : Color{30, 50, 90, 255}, energised ? 1.0f : 0.0f, 0.5f);
+  }
+
   // Piezo speaker: a brass disc with a ceramic disc on it.
   void speaker(Vector3 a, Vector3 b) {
     const Vector3 mid = Vector3Lerp(a, b, 0.5f);
@@ -480,6 +504,11 @@ struct Painter {
     g.rod(lifted(mid, 0.7f), lifted(mid, 0.86f), 0.84f, {214, 216, 222, 255}, 0.0f, 0.5f);  // flange
   }
 
+  // A scope probe: a coloured pin standing in its hole.
+  void probe(const HoleRef& h, Color c) {
+    g.rod(lifted(pos(h), 0.0f), lifted(pos(h), 2.6f), 0.09f, {200, 204, 212, 255}, 0.0f, kMetalGloss);
+    g.rod(lifted(pos(h), 1.3f), lifted(pos(h), 3.4f), 0.3f, c, 0.35f, 0.4f);
+  }
   void marker(const HoleRef& h, Color c) { g.box(lifted(pos(h), 0.03f), {0.74f, 0.03f, 0.74f}, c, 1.0f, 0.0f); }
 };
 
