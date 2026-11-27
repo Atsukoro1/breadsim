@@ -34,7 +34,7 @@ class BoardCircuit {
   // cannot follow it in one go. False if even the smallest step failed.
   bool step(double dt);
 
-  void setSwitch(int id, bool closed);
+  void setSwitch(int id, bool closed);  // a switch's contact, or what a module takes for one (motion, a button)
   void setValue(const Part& part);  // resistance, capacitance, or potentiometer value and position
 
   double current(const Part& part) const;                    // a to b; collector or drain for a transistor
@@ -46,6 +46,8 @@ class BoardCircuit {
   std::vector<double> lightCurrents(int id) const;           // each LED inside a display or RGB LED
   std::string chipState(int id) const;
   std::vector<std::string> chipConsole(int id) const;
+  // A character display's lines and backlight. False for parts without one.
+  bool displayText(int id, Chip::DisplayText& out) const;
   double batteryCurrent() const;                             // delivered by the battery
 
  private:
@@ -58,6 +60,8 @@ class BoardCircuit {
     std::vector<Diode*> lights;      // the LEDs inside a display or an RGB LED
     Chip* chip = nullptr;
     const Relay* relay = nullptr;      // behavioural chips, for their state line
+    const Regulator* regulator = nullptr;
+    bool changeOver = false;    // a slide switch: main is COM to A, aux is COM to B
     CatalogEntry::Sensor sensor = CatalogEntry::Sensor::None;  // sensors: which law maps level to resistance
     std::string pinout;         // transistors: which terminal each leg is
     bool fet = false, pChannel = false;
@@ -74,6 +78,9 @@ class BoardCircuit {
   void addPotentiometer(const Part& part, Wiring& w);
   void addRgbLed(const Catalog& catalog, const CatalogEntry& entry, Wiring& w);
   void addChip(const Part& part, const CatalogEntry& entry, Wiring& w);
+  // A part of another kind that is played by a behavioural model: sensors with electronics, a slide switch.
+  void addModule(const Part& part, const CatalogEntry& entry, Wiring& w);
+  void addNano(const Part& part, Wiring& w);
   void addOpAmpPair(Wiring& w);
   // One LED of a display, with its series resistance; remembered so its current can be read.
   void addLight(Wiring& w, NodeId anode, NodeId cathode, const DiodeModel& model);

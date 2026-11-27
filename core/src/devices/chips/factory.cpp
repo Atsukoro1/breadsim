@@ -22,6 +22,13 @@ Chip* makeChip(Circuit& c, const std::string& model, const std::string& spec, co
   if (model == "74283") return &c.add<Adder283>(pins);
   if (model == "4511") return &c.add<SegmentDecoder4511>(pins);
   if (model == "393") return &c.add<Comparators393>(pins);
+  if (model == "servo") return &c.add<Servo>(pins);
+  if (model == "hcsr04") return &c.add<UltrasonicSensor>(pins);
+  if (model == "hd44780") return &c.add<CharacterLcd>(pins);
+  if (model == "tmp36") return &c.add<Tmp36>(pins);
+  if (model == "pir") return &c.add<MotionSensor>(pins);
+  if (model == "joystick") return &c.add<Joystick>(pins);
+  if (model == "l293d") return &c.add<MotorDriver293>(pins);
   return nullptr;
 }
 

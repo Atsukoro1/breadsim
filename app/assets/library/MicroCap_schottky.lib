@@ -1,0 +1,3302 @@
+<Qucs Library 0.0.10 "Schottky diodes">
+
+<Component 1N5712>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode 1N5712_ 1 0 0 8 -26 0 0 "4.095e-09" 0 "1.222" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.502" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "20" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component 1N5817>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode 1N5817_ 1 0 0 8 -26 0 0 "6.321e-06" 0 "1.096" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.082062" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "20" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component 1N5818>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode 1N5818_ 1 0 0 8 -26 0 0 "6.321e-06" 0 "1.096" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.082062" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component 1N5819>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode 1N5819_ 1 0 0 8 -26 0 0 "6.321e-06" 0 "1.096" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.082062" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component 1N5819HW>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode 1N5819HW_ 1 0 0 8 -26 0 0 "0.000191" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.042" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component 1N5820>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode 1N5820_ 1 0 0 8 -26 0 0 "3.164e-06" 0 "0.882269" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.050696" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "20" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component 1N5821>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode 1N5821_ 1 0 0 8 -26 0 0 "3.164e-06" 0 "0.882269" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.050696" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component 1N5822>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode 1N5822_ 1 0 0 8 -26 0 0 "3.164e-06" 0 "0.882269" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.050696" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component 1N5823>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode 1N5823_ 1 0 0 8 -26 0 0 "2.766e-05" 0 "0.977122" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.00425" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "20" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component 1N5824>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode 1N5824_ 1 0 0 8 -26 0 0 "2.7658e-05" 0 "0.977116" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.00425" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component 1N5825>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode 1N5825_ 1 0 0 8 -26 0 0 "2.7658e-05" 0 "0.977116" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.00425" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component 1N5826>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode 1N5826_ 1 0 0 8 -26 0 0 "2.7658e-05" 0 "0.977118" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.00425" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "20" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component 1N5827>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode 1N5827_ 1 0 0 8 -26 0 0 "2.7657e-05" 0 "0.977114" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.00425" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component 1N5828>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode 1N5828_ 1 0 0 8 -26 0 0 "2.7658e-05" 0 "0.977116" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.00425" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component 1N5829>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode 1N5829_ 1 0 0 8 -26 0 0 "1.1994e-05" 0 "0.856587" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.004032" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "20" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component 1N5830>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode 1N5830_ 1 0 0 8 -26 0 0 "1.0995e-05" 0 "0.850793" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.004037" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component 1N5831>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode 1N5831_ 1 0 0 8 -26 0 0 "1.1971e-05" 0 "0.856462" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.004032" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component 1N5832>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode 1N5832_ 1 0 0 8 -26 0 0 "1.1953e-05" 0 "0.856365" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.004032" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "20" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component 1N5833>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode 1N5833_ 1 0 0 8 -26 0 0 "1.1971e-05" 0 "0.856462" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.004032" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component 1N5834>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode 1N5834_ 1 0 0 8 -26 0 0 "1.195e-05" 0 "0.856345" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.004033" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component 1N625>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode 1N625_ 1 0 0 8 -26 0 0 "4.78e-09" 0 "1.776" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.86975" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component 1N626>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode 1N626_ 1 0 0 8 -26 0 0 "4.78e-09" 0 "1.776" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.869743" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "50" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component 1N627>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode 1N627_ 1 0 0 8 -26 0 0 "4.78e-09" 0 "1.776" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.869733" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "100" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component 1N628>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode 1N628_ 1 0 0 8 -26 0 0 "3.843e-09" 0 "1.961" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.337629" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "150" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component 1N629>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode 1N629_ 1 0 0 8 -26 0 0 "3.843e-09" 0 "1.961" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.337629" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "200" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component B1100>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B1100_ 1 0 0 8 -26 0 0 "8.93e-05" 0 "2.45" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0422" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "100" 0 "5e-07" 0>
+  </Model>
+</Component>
+
+<Component B1100B>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B1100B_ 1 0 0 8 -26 0 0 "8.93e-05" 0 "2.45" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0422" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "100" 0 "5e-07" 0>
+  </Model>
+</Component>
+
+<Component B1100LB>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B1100LB_ 1 0 0 8 -26 0 0 "2e-08" 0 "1.22" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0247" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "100" 0 "5e-07" 0>
+  </Model>
+</Component>
+
+<Component B120>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B120_ 1 0 0 8 -26 0 0 "3.96e-05" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0502" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "20" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B120B>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B120B_ 1 0 0 8 -26 0 0 "3.96e-05" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0502" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "20" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B130>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B130_ 1 0 0 8 -26 0 0 "3.96e-05" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0502" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B130B>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B130B_ 1 0 0 8 -26 0 0 "3.96e-05" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0502" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B130L>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B130L_ 1 0 0 8 -26 0 0 "0.000188" 0 "1.65" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0185" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component B130LAW>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B130LAW_ 1 0 0 8 -26 0 0 "0.000407" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0755" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component B130LB>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B130LB_ 1 0 0 8 -26 0 0 "0.000458" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.028" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component B140>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B140_ 1 0 0 8 -26 0 0 "3.96e-05" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0502" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B140B>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B140B_ 1 0 0 8 -26 0 0 "3.96e-05" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0502" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B140HB>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B140HB_ 1 0 0 8 -26 0 0 "3.1e-05" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0421" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component B140HW>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B140HW_ 1 0 0 8 -26 0 0 "1.23e-07" 0 "1.07" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0664" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "4e-05" 0>
+  </Model>
+</Component>
+
+<Component B150>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B150_ 1 0 0 8 -26 0 0 "1.57e-05" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.042" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "50" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B150B>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B150B_ 1 0 0 8 -26 0 0 "1.57e-05" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.042" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "50" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B160>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B160_ 1 0 0 8 -26 0 0 "1.57e-05" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.042" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "60" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B160B>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B160B_ 1 0 0 8 -26 0 0 "1.57e-05" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.042" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "60" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B170>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B170_ 1 0 0 8 -26 0 0 "8.93e-05" 0 "2.45" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0422" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "70" 0 "5e-07" 0>
+  </Model>
+</Component>
+
+<Component B170B>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B170B_ 1 0 0 8 -26 0 0 "8.93e-05" 0 "2.45" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0422" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "70" 0 "5e-07" 0>
+  </Model>
+</Component>
+
+<Component B180>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B180_ 1 0 0 8 -26 0 0 "8.93e-05" 0 "2.45" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0422" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "80" 0 "5e-07" 0>
+  </Model>
+</Component>
+
+<Component B180B>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B180B_ 1 0 0 8 -26 0 0 "8.93e-05" 0 "2.45" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0422" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "80" 0 "5e-07" 0>
+  </Model>
+</Component>
+
+<Component B190>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B190_ 1 0 0 8 -26 0 0 "8.93e-05" 0 "2.45" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0422" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "90" 0 "5e-07" 0>
+  </Model>
+</Component>
+
+<Component B190B>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B190B_ 1 0 0 8 -26 0 0 "8.93e-05" 0 "2.45" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0422" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "90" 0 "5e-07" 0>
+  </Model>
+</Component>
+
+<Component B2100>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B2100_ 1 0 0 8 -26 0 0 "0.000746" 0 "2.87" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.021" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "100" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B220>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B220_ 1 0 0 8 -26 0 0 "7.98e-06" 0 "1.13" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0134" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "20" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B220A>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B220A_ 1 0 0 8 -26 0 0 "7.98e-06" 0 "1.13" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0134" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "20" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B230>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B230_ 1 0 0 8 -26 0 0 "7.98e-06" 0 "1.13" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0134" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B230A>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B230A_ 1 0 0 8 -26 0 0 "7.98e-06" 0 "1.13" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0134" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B240>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B240_ 1 0 0 8 -26 0 0 "7.98e-06" 0 "1.13" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0134" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B240A>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B240A_ 1 0 0 8 -26 0 0 "7.98e-06" 0 "1.13" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0134" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B250>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B250_ 1 0 0 8 -26 0 0 "6.08e-06" 0 "1.55" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0149" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "50" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B250A>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B250A_ 1 0 0 8 -26 0 0 "6.08e-06" 0 "1.55" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0149" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "50" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B260>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B260_ 1 0 0 8 -26 0 0 "6.08e-06" 0 "1.55" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0149" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "60" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B260A>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B260A_ 1 0 0 8 -26 0 0 "6.08e-06" 0 "1.55" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0149" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "60" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B270>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B270_ 1 0 0 8 -26 0 0 "0.000746" 0 "2.87" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.021" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "70" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B280>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B280_ 1 0 0 8 -26 0 0 "0.000746" 0 "2.87" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.021" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "80" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B290>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B290_ 1 0 0 8 -26 0 0 "0.000746" 0 "2.87" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.021" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "90" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B3100>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B3100_ 1 0 0 8 -26 0 0 "0.000916" 0 "3.04" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0141" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "100" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B320>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B320_ 1 0 0 8 -26 0 0 "9.9e-09" 0 "0.775" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.014" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B320A>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B320A_ 1 0 0 8 -26 0 0 "9.9e-09" 0 "0.775" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.014" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B320B>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B320B_ 1 0 0 8 -26 0 0 "9.9e-09" 0 "0.775" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.014" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B330>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B330_ 1 0 0 8 -26 0 0 "9.9e-09" 0 "0.775" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.014" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B330A>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B330A_ 1 0 0 8 -26 0 0 "9.9e-09" 0 "0.775" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.014" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B330B>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B330B_ 1 0 0 8 -26 0 0 "9.9e-09" 0 "0.775" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.014" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B340>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B340_ 1 0 0 8 -26 0 0 "9.9e-09" 0 "0.775" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.014" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B340B>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B340B_ 1 0 0 8 -26 0 0 "9.9e-09" 0 "0.775" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.014" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B340LA>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B340LA_ 1 0 0 8 -26 0 0 "0.00115" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0178" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component B340LB>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B340LB_ 1 0 0 8 -26 0 0 "0.00115" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0178" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component B350>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B350_ 1 0 0 8 -26 0 0 "9.9e-09" 0 "0.775" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.014" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "50" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B350A>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B350A_ 1 0 0 8 -26 0 0 "9.9e-09" 0 "0.775" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.014" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "50" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B350B>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B350B_ 1 0 0 8 -26 0 0 "9.9e-09" 0 "0.775" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.014" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "50" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B360>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B360_ 1 0 0 8 -26 0 0 "9.9e-09" 0 "0.775" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.014" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "60" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B360A>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B360A_ 1 0 0 8 -26 0 0 "9.9e-09" 0 "0.775" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.014" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "60" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B360B>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B360B_ 1 0 0 8 -26 0 0 "9.9e-09" 0 "0.775" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.014" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "60" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B370>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B370_ 1 0 0 8 -26 0 0 "0.000916" 0 "3.04" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0141" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "70" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B380>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B380_ 1 0 0 8 -26 0 0 "0.000916" 0 "3.04" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0141" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "80" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B390>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B390_ 1 0 0 8 -26 0 0 "0.000916" 0 "3.04" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0141" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "90" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B520C>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B520C_ 1 0 0 8 -26 0 0 "0.000617" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.01" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "20" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B530C>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B530C_ 1 0 0 8 -26 0 0 "0.000617" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.01" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B540C>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B540C_ 1 0 0 8 -26 0 0 "1.5672e-06" 0 "1.01362" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0209949" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "50" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component B550C>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B550C_ 1 0 0 8 -26 0 0 "6.67e-05" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0141" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "50" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component B560C>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode B560C_ 1 0 0 8 -26 0 0 "6.67e-05" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0141" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "60" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component BAS40-04T>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAS40_04T_ 1 0 0 8 -26 0 0 "6.12e-06" 0 "2.61" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.12" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "2e-07" 0>
+  </Model>
+</Component>
+
+<Component BAS40-05T>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAS40_05T_ 1 0 0 8 -26 0 0 "6.12e-06" 0 "2.61" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.12" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "2e-07" 0>
+  </Model>
+</Component>
+
+<Component BAS40-06T>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAS40_06T_ 1 0 0 8 -26 0 0 "6.12e-06" 0 "2.61" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.12" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "2e-07" 0>
+  </Model>
+</Component>
+
+<Component BAS40BRW>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAS40BRW_ 1 0 0 8 -26 0 0 "6.12e-06" 0 "2.61" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.12" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "2e-07" 0>
+  </Model>
+</Component>
+
+<Component BAS40DW-04>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAS40DW_04_ 1 0 0 8 -26 0 0 "6.12e-06" 0 "2.61" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.12" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "2e-07" 0>
+  </Model>
+</Component>
+
+<Component BAS40DW-05>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAS40DW_05_ 1 0 0 8 -26 0 0 "6.12e-06" 0 "2.61" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.12" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "2e-07" 0>
+  </Model>
+</Component>
+
+<Component BAS40DW-06>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAS40DW_06_ 1 0 0 8 -26 0 0 "6.12e-06" 0 "2.61" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.12" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "2e-07" 0>
+  </Model>
+</Component>
+
+<Component BAS40LP>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAS40LP_ 1 0 0 8 -26 0 0 "2.93e-06" 0 "2.39" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.29" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "2e-07" 0>
+  </Model>
+</Component>
+
+<Component BAS40T>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAS40T_ 1 0 0 8 -26 0 0 "6.12e-06" 0 "2.61" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.12" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "2e-07" 0>
+  </Model>
+</Component>
+
+<Component BAS40TW>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAS40TW_ 1 0 0 8 -26 0 0 "6.12e-06" 0 "2.61" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.12" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "2e-07" 0>
+  </Model>
+</Component>
+
+<Component BAS40W-04>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAS40W_04_ 1 0 0 8 -26 0 0 "6.12e-06" 0 "2.61" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.12" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "2e-07" 0>
+  </Model>
+</Component>
+
+<Component BAS40W-05>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAS40W_05_ 1 0 0 8 -26 0 0 "6.12e-06" 0 "2.61" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.12" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "2e-07" 0>
+  </Model>
+</Component>
+
+<Component BAS40W-06>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAS40W_06_ 1 0 0 8 -26 0 0 "6.12e-06" 0 "2.61" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.12" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "2e-07" 0>
+  </Model>
+</Component>
+
+<Component BAS70-04T>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAS70_04T_ 1 0 0 8 -26 0 0 "9.95e-11" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.6" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "70" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component BAS70-05T>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAS70_05T_ 1 0 0 8 -26 0 0 "9.95e-11" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.6" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "70" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component BAS70-06T>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAS70_06T_ 1 0 0 8 -26 0 0 "9.95e-11" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.6" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "70" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component BAS70BRW>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAS70BRW_ 1 0 0 8 -26 0 0 "9.95e-11" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.6" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "70" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component BAS70DW-04>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAS70DW_04_ 1 0 0 8 -26 0 0 "9.95e-11" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.6" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "70" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component BAS70DW-05>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAS70DW_05_ 1 0 0 8 -26 0 0 "9.95e-11" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.6" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "70" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component BAS70DW-06>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAS70DW_06_ 1 0 0 8 -26 0 0 "9.95e-11" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.6" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "70" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component BAS70JW>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAS70JW_ 1 0 0 8 -26 0 0 "9.95e-11" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.6" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "70" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component BAS70T>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAS70T_ 1 0 0 8 -26 0 0 "9.95e-11" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.6" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "70" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component BAS70TW>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAS70TW_ 1 0 0 8 -26 0 0 "9.95e-11" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.6" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "70" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component BAS70W-04>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAS70W_04_ 1 0 0 8 -26 0 0 "9.95e-11" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.6" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "70" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component BAS70W-05>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAS70W_05_ 1 0 0 8 -26 0 0 "9.95e-11" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.6" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "70" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component BAS70W-06>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAS70W_06_ 1 0 0 8 -26 0 0 "9.95e-11" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.6" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "70" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component BAT1000>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAT1000_ 1 0 0 8 -26 0 0 "8.74e-07" 0 "0.823" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0653" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component BAT14-098>
+  <Description>
+    Schottky diode
+    from infineon.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAT14_098_ 1 0 0 8 -26 0 0 "7.7e-11" 0 "1.027" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4" 0 "5e-06" 0>
+  </Model>
+</Component>
+
+<Component BAT15-03W>
+  <Description>
+    Schottky diode
+    from infineon.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAT15_03W_ 1 0 0 8 -26 0 0 "1.3e-07" 0 "1.08" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.5" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component BAT15-04>
+  <Description>
+    Schottky diode
+    from infineon.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAT15_04_ 1 0 0 8 -26 0 0 "1.3e-07" 0 "1.08" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.5" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component BAT15-098>
+  <Description>
+    Schottky diode
+    from infineon.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAT15_098_ 1 0 0 8 -26 0 0 "1.3e-07" 0 "1.08" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.5" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component BAT15-099>
+  <Description>
+    Schottky diode
+    from infineon.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAT15_099_ 1 0 0 8 -26 0 0 "1.3e-07" 0 "1.08" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.5" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component BAT15-099R>
+  <Description>
+    Schottky diode
+    from infineon.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAT15_099R_ 1 0 0 8 -26 0 0 "1.5e-07" 0 "1.04" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.6" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component BAT400D>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAT400D_ 1 0 0 8 -26 0 0 "1.8e-06" 0 "1.26" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.103" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "5e-05" 0>
+  </Model>
+</Component>
+
+<Component BAT40V>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAT40V_ 1 0 0 8 -26 0 0 "8.29e-08" 0 "1.14" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.373" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component BAT40VC>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAT40VC_ 1 0 0 8 -26 0 0 "8.29e-08" 0 "1.14" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.373" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component BAT42W>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAT42W_ 1 0 0 8 -26 0 0 "8.75e-05" 0 "3.51" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0181" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "5e-07" 0>
+  </Model>
+</Component>
+
+<Component BAT43W>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAT43W_ 1 0 0 8 -26 0 0 "8.75e-05" 0 "3.51" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0181" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "5e-07" 0>
+  </Model>
+</Component>
+
+<Component BAT46W>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAT46W_ 1 0 0 8 -26 0 0 "6.03e-07" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.28" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "100" 0 "5e-06" 0>
+  </Model>
+</Component>
+
+<Component BAT54ADW>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAT54ADW_ 1 0 0 8 -26 0 0 "3.49e-05" 0 "2.28" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.21" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component BAT54AT>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAT54AT_ 1 0 0 8 -26 0 0 "3.49e-05" 0 "2.28" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.21" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component BAT54BRW>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAT54BRW_ 1 0 0 8 -26 0 0 "3.49e-05" 0 "2.28" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.21" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component BAT54CDW>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAT54CDW_ 1 0 0 8 -26 0 0 "3.49e-05" 0 "2.28" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.21" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component BAT54CT>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAT54CT_ 1 0 0 8 -26 0 0 "3.49e-05" 0 "2.28" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.21" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component BAT54JW>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAT54JW_ 1 0 0 8 -26 0 0 "3.49e-05" 0 "2.28" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.21" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component BAT54LP>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAT54LP_ 1 0 0 8 -26 0 0 "1.38e-07" 0 "1.18" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.716" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component BAT54LPS>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAT54LPS_ 1 0 0 8 -26 0 0 "2.09e-08" 0 "1.07" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.895" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component BAT54SDW>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAT54SDW_ 1 0 0 8 -26 0 0 "3.49e-05" 0 "2.28" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.21" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component BAT54ST>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAT54ST_ 1 0 0 8 -26 0 0 "3.49e-05" 0 "2.28" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.21" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component BAT54TW>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAT54TW_ 1 0 0 8 -26 0 0 "3.49e-05" 0 "2.28" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.21" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component BAT54V>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAT54V_ 1 0 0 8 -26 0 0 "1.24e-07" 0 "1.19" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.21" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "29.6" 0 "2" 0>
+  </Model>
+</Component>
+
+<Component BAT54_ZX>
+  <Description>
+    Schottky diode
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAT54_ZX_ 1 0 0 8 -26 0 0 "6.49e-07" 0 "1.04" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.09" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "50" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component BAT62>
+  <Description>
+    Schottky diode
+    from infineon.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAT62_ 1 0 0 8 -26 0 0 "1.2e-07" 0 "1.04" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "200" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "5e-06" 0>
+  </Model>
+</Component>
+
+<Component BAT63>
+  <Description>
+    Schottky diode
+    from infineon.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAT63_ 1 0 0 8 -26 0 0 "6.56e-07" 0 "1.041" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4" 0 "5e-06" 0>
+  </Model>
+</Component>
+
+<Component BAT65>
+  <Description>
+    Schottky diode
+    from infineon.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAT65_ 1 0 0 8 -26 0 0 "8e-08" 0 "1.02" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2152" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component BAT66>
+  <Description>
+    Schottky diode
+    from infineon.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAT66_ 1 0 0 8 -26 0 0 "2.435e-07" 0 "1.001" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.1401" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component BAT68>
+  <Description>
+    Schottky diode
+    from infineon.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAT68_ 1 0 0 8 -26 0 0 "8e-09" 0 "1.05" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "8" 0 "1e-06" 0>
+  </Model>
+</Component>
+
+<Component BAT750>
+  <Description>
+    Schottky diode
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BAT750_ 1 0 0 8 -26 0 0 "7e-06" 0 "0.99" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.13" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "60" 0 "0.0003" 0>
+  </Model>
+</Component>
+
+<Component DFLS1100>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode DFLS1100_ 1 0 0 8 -26 0 0 "2.7e-07" 0 "1.5" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0283" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "100" 0 "1e-06" 0>
+  </Model>
+</Component>
+
+<Component DFLS1150>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode DFLS1150_ 1 0 0 8 -26 0 0 "1.02e-05" 0 "2.32" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.027" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "150" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component DFLS1200>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode DFLS1200_ 1 0 0 8 -26 0 0 "6.47e-05" 0 "3.25" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0103" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "200" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component DFLS120L>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode DFLS120L_ 1 0 0 8 -26 0 0 "2.1e-05" 0 "0.936" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0463" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "20" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component DFLS130>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode DFLS130_ 1 0 0 8 -26 0 0 "3.55e-05" 0 "1.09" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0545" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component DFLS130L>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode DFLS130L_ 1 0 0 8 -26 0 0 "7.74e-06" 0 "0.832" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0597" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component DFLS140>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode DFLS140_ 1 0 0 8 -26 0 0 "1.63e-07" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.103" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "2e-05" 0>
+  </Model>
+</Component>
+
+<Component DFLS140L>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode DFLS140L_ 1 0 0 8 -26 0 0 "8.17e-07" 0 "1.01" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0322" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component DFLS160>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode DFLS160_ 1 0 0 8 -26 0 0 "7.36e-07" 0 "1.01" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.063" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "60" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component DFLS220L>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode DFLS220L_ 1 0 0 8 -26 0 0 "2.03e-05" 0 "0.947" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0474" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "20" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component DFLS230>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode DFLS230_ 1 0 0 8 -26 0 0 "0.0001" 0 "1.27" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0522" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component DFLS230L>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode DFLS230L_ 1 0 0 8 -26 0 0 "0.000125" 0 "1.21" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0436" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component DFLS230LH>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode DFLS230LH_ 1 0 0 8 -26 0 0 "9.47e-07" 0 "0.957" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0324" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0.0002" 0>
+  </Model>
+</Component>
+
+<Component DFLS240L>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode DFLS240L_ 1 0 0 8 -26 0 0 "5.16e-07" 0 "0.911" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0314" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component HSMS-2800>
+  <Description>
+    Schottky diode
+    from hpdiode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode HSMS_2800_ 1 0 0 8 -26 0 0 "3e-08" 0 "1.08" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "75" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component HSMS-2802>
+  <Description>
+    Schottky diode
+    from hpdiode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode HSMS_2802_ 1 0 0 8 -26 0 0 "3e-08" 0 "1.08" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "75" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component HSMS-2803>
+  <Description>
+    Schottky diode
+    from hpdiode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode HSMS_2803_ 1 0 0 8 -26 0 0 "3e-08" 0 "1.08" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "75" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component HSMS-2804>
+  <Description>
+    Schottky diode
+    from hpdiode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode HSMS_2804_ 1 0 0 8 -26 0 0 "3e-08" 0 "1.08" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "75" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component HSMS-2805>
+  <Description>
+    Schottky diode
+    from hpdiode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode HSMS_2805_ 1 0 0 8 -26 0 0 "3e-08" 0 "1.08" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "75" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component HSMS-2807>
+  <Description>
+    Schottky diode
+    from hpdiode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode HSMS_2807_ 1 0 0 8 -26 0 0 "3e-08" 0 "1.08" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "75" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component HSMS-2808>
+  <Description>
+    Schottky diode
+    from hpdiode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode HSMS_2808_ 1 0 0 8 -26 0 0 "3e-08" 0 "1.08" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "75" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component HSMS-2810>
+  <Description>
+    Schottky diode
+    from hpdiode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode HSMS_2810_ 1 0 0 8 -26 0 0 "4.8e-09" 0 "1.08" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "10" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "25" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component HSMS-2812>
+  <Description>
+    Schottky diode
+    from hpdiode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode HSMS_2812_ 1 0 0 8 -26 0 0 "4.8e-09" 0 "1.08" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "10" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "25" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component HSMS-2813>
+  <Description>
+    Schottky diode
+    from hpdiode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode HSMS_2813_ 1 0 0 8 -26 0 0 "4.8e-09" 0 "1.08" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "10" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "25" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component HSMS-2814>
+  <Description>
+    Schottky diode
+    from hpdiode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode HSMS_2814_ 1 0 0 8 -26 0 0 "4.8e-09" 0 "1.08" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "10" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "25" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component HSMS-2815>
+  <Description>
+    Schottky diode
+    from hpdiode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode HSMS_2815_ 1 0 0 8 -26 0 0 "4.8e-09" 0 "1.08" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "10" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "25" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component HSMS-2817>
+  <Description>
+    Schottky diode
+    from hpdiode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode HSMS_2817_ 1 0 0 8 -26 0 0 "4.8e-09" 0 "1.08" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "10" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "25" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component HSMS-2818>
+  <Description>
+    Schottky diode
+    from hpdiode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode HSMS_2818_ 1 0 0 8 -26 0 0 "4.8e-09" 0 "1.08" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "10" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "25" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component HSMS-2820>
+  <Description>
+    Schottky diode
+    from hpdiode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode HSMS_2820_ 1 0 0 8 -26 0 0 "2.2e-08" 0 "1.08" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "15" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component HSMS-2822>
+  <Description>
+    Schottky diode
+    from hpdiode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode HSMS_2822_ 1 0 0 8 -26 0 0 "2.2e-08" 0 "1.08" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "15" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component HSMS-2823>
+  <Description>
+    Schottky diode
+    from hpdiode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode HSMS_2823_ 1 0 0 8 -26 0 0 "2.2e-08" 0 "1.08" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "15" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component HSMS-2824>
+  <Description>
+    Schottky diode
+    from hpdiode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode HSMS_2824_ 1 0 0 8 -26 0 0 "2.2e-08" 0 "1.08" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "15" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component HSMS-2825>
+  <Description>
+    Schottky diode
+    from hpdiode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode HSMS_2825_ 1 0 0 8 -26 0 0 "2.2e-08" 0 "1.08" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "15" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component HSMS-2827>
+  <Description>
+    Schottky diode
+    from hpdiode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode HSMS_2827_ 1 0 0 8 -26 0 0 "2.2e-08" 0 "1.08" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "15" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component HSMS-2828>
+  <Description>
+    Schottky diode
+    from hpdiode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode HSMS_2828_ 1 0 0 8 -26 0 0 "2.2e-08" 0 "1.08" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "15" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component HSMS-2829>
+  <Description>
+    Schottky diode
+    from hpdiode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode HSMS_2829_ 1 0 0 8 -26 0 0 "2.2e-08" 0 "1.08" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "15" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component HSMS-2860>
+  <Description>
+    Schottky diode
+    from hpdiode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode HSMS_2860_ 1 0 0 8 -26 0 0 "5e-08" 0 "1.08" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component HSMS-2862>
+  <Description>
+    Schottky diode
+    from hpdiode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode HSMS_2862_ 1 0 0 8 -26 0 0 "5e-08" 0 "1.08" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component HSMS-2863>
+  <Description>
+    Schottky diode
+    from hpdiode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode HSMS_2863_ 1 0 0 8 -26 0 0 "5e-08" 0 "1.08" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component HSMS-2864>
+  <Description>
+    Schottky diode
+    from hpdiode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode HSMS_2864_ 1 0 0 8 -26 0 0 "5e-08" 0 "1.08" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component HSMS-2865>
+  <Description>
+    Schottky diode
+    from hpdiode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode HSMS_2865_ 1 0 0 8 -26 0 0 "5e-08" 0 "1.08" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component MBR030>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR030_ 1 0 0 8 -26 0 0 "7.9963e-05" 0 "2.474" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.114374" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR040>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR040_ 1 0 0 8 -26 0 0 "7.99e-05" 0 "2.473" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.114389" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR1030>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR1030_ 1 0 0 8 -26 0 0 "0.00262" 0 "2.12" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0042" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component MBR1030CT>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR1030CT_ 1 0 0 8 -26 0 0 "4.25e-06" 0 "1.15" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.013" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component MBR1035>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR1035_ 1 0 0 8 -26 0 0 "1.4502e-05" 0 "1.409" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.010868" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "35" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR1040>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR1040_ 1 0 0 8 -26 0 0 "0.00262" 0 "2.12" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0042" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component MBR1040CT>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR1040CT_ 1 0 0 8 -26 0 0 "4.25e-06" 0 "1.15" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.013" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component MBR1045>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR1045_ 1 0 0 8 -26 0 0 "1.4496e-05" 0 "1.409" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.010868" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "45" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR1045CT>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR1045CT_ 1 0 0 8 -26 0 0 "4.25e-06" 0 "1.15" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.013" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "45" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component MBR1050>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR1050_ 1 0 0 8 -26 0 0 "0.000153" 0 "1.96" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.00317" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "50" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component MBR1050CT>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR1050CT_ 1 0 0 8 -26 0 0 "7.24e-06" 0 "1.29" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0145" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "50" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component MBR1060CT>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR1060CT_ 1 0 0 8 -26 0 0 "7.24e-06" 0 "1.29" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0145" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "60" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component MBR115P>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR115P_ 1 0 0 8 -26 0 0 "1.0963e-05" 0 "1.154" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.080955" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "15" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR12035CT>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR12035CT_ 1 0 0 8 -26 0 0 "1.8e-05" 0 "1.41" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001983" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "35" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR12045CT>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR12045CT_ 1 0 0 8 -26 0 0 "4e-05" 0 "1.506" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001903" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "45" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR12050CT>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR12050CT_ 1 0 0 8 -26 0 0 "4e-05" 0 "1.506" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001903" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "50" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR12060CT>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR12060CT_ 1 0 0 8 -26 0 0 "4e-05" 0 "1.506" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001903" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "60" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR120P>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR120P_ 1 0 0 8 -26 0 0 "9.172e-06" 0 "1.133" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.081528" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "20" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR130P>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR130P_ 1 0 0 8 -26 0 0 "7.081e-06" 0 "1.104" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.082173" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR140P>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR140P_ 1 0 0 8 -26 0 0 "7.19e-06" 0 "1.105" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.082158" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR150>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR150_ 1 0 0 8 -26 0 0 "0.000147477" 0 "2.203" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.12634" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "50" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR1530CT>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR1530CT_ 1 0 0 8 -26 0 0 "0.000344" 0 "2.28" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.00281" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "2.5e-05" 0>
+  </Model>
+</Component>
+
+<Component MBR1540CT>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR1540CT_ 1 0 0 8 -26 0 0 "0.000344" 0 "2.28" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.00281" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "2.5e-05" 0>
+  </Model>
+</Component>
+
+<Component MBR1550CT>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR1550CT_ 1 0 0 8 -26 0 0 "1.13e-05" 0 "1.87" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.00264" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "50" 0 "2.5e-05" 0>
+  </Model>
+</Component>
+
+<Component MBR1560CT>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR1560CT_ 1 0 0 8 -26 0 0 "1.13e-05" 0 "1.87" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.00264" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "60" 0 "2.5e-05" 0>
+  </Model>
+</Component>
+
+<Component MBR160>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR160_ 1 0 0 8 -26 0 0 "0.00012499" 0 "2.143" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.129967" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "60" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR1630>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR1630_ 1 0 0 8 -26 0 0 "0.000138" 0 "1.53" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.00262" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "3.1e-05" 0>
+  </Model>
+</Component>
+
+<Component MBR1640>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR1640_ 1 0 0 8 -26 0 0 "0.000138" 0 "1.53" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.00262" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "3.1e-05" 0>
+  </Model>
+</Component>
+
+<Component MBR1650>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR1650_ 1 0 0 8 -26 0 0 "0.000245" 0 "1.96" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.00199" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "50" 0 "3.1e-05" 0>
+  </Model>
+</Component>
+
+<Component MBR1660>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR1660_ 1 0 0 8 -26 0 0 "0.000245" 0 "1.96" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.00199" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "60" 0 "3.1e-05" 0>
+  </Model>
+</Component>
+
+<Component MBR20015CTL>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR20015CTL_ 1 0 0 8 -26 0 0 "7.3959e-05" 0 "1.025" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.000575731" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "15" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR20020CTL>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR20020CTL_ 1 0 0 8 -26 0 0 "6.4533e-05" 0 "1.014" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.000581369" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "20" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR20025CTL>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR20025CTL_ 1 0 0 8 -26 0 0 "4.9943e-05" 0 "0.993796" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.000591325" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "25" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR20030CTL>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR20030CTL_ 1 0 0 8 -26 0 0 "4.9943e-05" 0 "0.993796" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.000591325" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR20100>
+  <Description>
+    Schottky diode
+    from application.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR20100_ 1 0 0 8 -26 0 0 "0.000210108" 0 "2" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0123882" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1000" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component MBR20100CT>
+  <Description>
+    Schottky diode
+    from application.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR20100CT_ 1 0 0 8 -26 0 0 "0.000210108" 0 "2" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0123882" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1000" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component MBR2030CT>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR2030CT_ 1 0 0 8 -26 0 0 "9.9e-05" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0021" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "6e-05" 0>
+  </Model>
+</Component>
+
+<Component MBR2035CT>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR2035CT_ 1 0 0 8 -26 0 0 "2.156e-06" 0 "1.149" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.011571" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "35" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR2040CT>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR2040CT_ 1 0 0 8 -26 0 0 "9.89e-05" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.00211" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "6e-05" 0>
+  </Model>
+</Component>
+
+<Component MBR2045CT>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR2045CT_ 1 0 0 8 -26 0 0 "2.156e-06" 0 "1.149" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.011571" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "45" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR2050CT>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR2050CT_ 1 0 0 8 -26 0 0 "1.6e-05" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.00211" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "50" 0 "6e-05" 0>
+  </Model>
+</Component>
+
+<Component MBR2550CT>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR2550CT_ 1 0 0 8 -26 0 0 "0.00116" 0 "2.53" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.00141" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "50" 0 "5e-05" 0>
+  </Model>
+</Component>
+
+<Component MBR2560CT>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR2560CT_ 1 0 0 8 -26 0 0 "0.00116" 0 "2.53" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.00141" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "60" 0 "5e-05" 0>
+  </Model>
+</Component>
+
+<Component MBR30035CT>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR30035CT_ 1 0 0 8 -26 0 0 "3.7e-05" 0 "1.357" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.000817454" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "35" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR30045CT>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR30045CT_ 1 0 0 8 -26 0 0 "4.3056e-05" 0 "1.374" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.000806074" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "45" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR30050CT>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR30050CT_ 1 0 0 8 -26 0 0 "3.2779e-05" 0 "1.341" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.000844527" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "50" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR30060CT>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR30060CT_ 1 0 0 8 -26 0 0 "3.2767e-05" 0 "1.341" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.000844527" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "60" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR3020CT>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR3020CT_ 1 0 0 8 -26 0 0 "1.9561e-11" 0 "0.55623" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.008558" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "20" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR3035CT>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR3035CT_ 1 0 0 8 -26 0 0 "1.9561e-11" 0 "0.55623" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.008558" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "35" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR3035PT>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR3035PT_ 1 0 0 8 -26 0 0 "2.2679e-08" 0 "0.814222" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.007839" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "35" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR3045CT>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR3045CT_ 1 0 0 8 -26 0 0 "1.9561e-11" 0 "0.55623" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.008558" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "45" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR3045PT>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR3045PT_ 1 0 0 8 -26 0 0 "2.2679e-08" 0 "0.814222" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.007839" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "45" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR320>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR320_ 1 0 0 8 -26 0 0 "3e-06" 0 "1.152" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.022402" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "20" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR320P>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR320P_ 1 0 0 8 -26 0 0 "3.162e-06" 0 "0.882239" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.050696" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "20" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR330>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR330_ 1 0 0 8 -26 0 0 "3.8e-06" 0 "1.175" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.022255" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR330P>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR330P_ 1 0 0 8 -26 0 0 "3.164e-06" 0 "0.882269" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.050696" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR340>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR340_ 1 0 0 8 -26 0 0 "6.5e-06" 0 "1.23" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0219" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR340P>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR340P_ 1 0 0 8 -26 0 0 "3.164e-06" 0 "0.882269" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.050696" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR350>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR350_ 1 0 0 8 -26 0 0 "1.764e-06" 0 "1.104" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.053064" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "50" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR3520>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR3520_ 1 0 0 8 -26 0 0 "7.19494e-07" 0 "0.995206" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.004513" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "20" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR3535>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR3535_ 1 0 0 8 -26 0 0 "7.19535e-07" 0 "0.99521" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.004513" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "35" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR3545>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR3545_ 1 0 0 8 -26 0 0 "7.19538e-07" 0 "0.99521" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.004513" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "45" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR3545H>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR3545H_ 1 0 0 8 -26 0 0 "7.19552e-07" 0 "0.995212" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.004513" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "45" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR3545H1>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR3545H1_ 1 0 0 8 -26 0 0 "7.1954e-07" 0 "0.995211" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.004513" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "45" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR360>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR360_ 1 0 0 8 -26 0 0 "1.763e-06" 0 "1.104" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.053064" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "60" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR5825H>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR5825H_ 1 0 0 8 -26 0 0 "2.766e-05" 0 "0.977121" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.00425" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR5825H1>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR5825H1_ 1 0 0 8 -26 0 0 "2.7659e-05" 0 "0.97712" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.00425" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR5831H>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR5831H_ 1 0 0 8 -26 0 0 "2.9176e-05" 0 "0.924879" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.003862" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR5831H1>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR5831H1_ 1 0 0 8 -26 0 0 "2.8403e-05" 0 "0.922738" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.003864" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR6015L>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR6015L_ 1 0 0 8 -26 0 0 "1.51843e-07" 0 "0.805385" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001023" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "15" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR6020L>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR6020L_ 1 0 0 8 -26 0 0 "1.51843e-07" 0 "0.805385" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001023" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "20" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR6025L>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR6025L_ 1 0 0 8 -26 0 0 "1.52622e-07" 0 "0.805767" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001024" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "25" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR6030L>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR6030L_ 1 0 0 8 -26 0 0 "1.51843e-07" 0 "0.805385" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001023" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR6035>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR6035_ 1 0 0 8 -26 0 0 "2.095e-06" 0 "1.075" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.003545" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "35" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR6035B>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR6035B_ 1 0 0 8 -26 0 0 "2.094e-06" 0 "1.075" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.003545" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "35" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR6045>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR6045_ 1 0 0 8 -26 0 0 "2.086e-06" 0 "1.075" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.003545" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "45" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR6045B>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR6045B_ 1 0 0 8 -26 0 0 "2.086e-06" 0 "1.075" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.003545" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "45" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR6045H>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR6045H_ 1 0 0 8 -26 0 0 "2.085e-06" 0 "1.075" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.003545" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "45" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR6045H1>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR6045H1_ 1 0 0 8 -26 0 0 "2.086e-06" 0 "1.075" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.003545" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "45" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR6535>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR6535_ 1 0 0 8 -26 0 0 "3.752e-06" 0 "1.237" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.002994" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "35" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR6545>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR6545_ 1 0 0 8 -26 0 0 "3.699e-06" 0 "1.236" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.002996" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "45" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR7535>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR7535_ 1 0 0 8 -26 0 0 "2.0133e-05" 0 "1.13" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.002152" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "35" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR7540>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR7540_ 1 0 0 8 -26 0 0 "1.5937e-05" 0 "1.109" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.002164" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR7545>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR7545_ 1 0 0 8 -26 0 0 "2.526e-06" 0 "0.967097" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.002241" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "45" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR8035>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR8035_ 1 0 0 8 -26 0 0 "1.1e-05" 0 "1.199" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.002669" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "35" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR8045>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR8045_ 1 0 0 8 -26 0 0 "1.3555e-05" 0 "1.221" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.002637" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "45" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBR845>
+  <Description>
+    Schottky diode
+    from application.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBR845_ 1 0 0 8 -26 0 0 "6.50276e-05" 0 "1.33205" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0119924" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "45" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component MBRA210ET3>
+  <Description>
+    Schottky diode
+    from application.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBRA210ET3_ 1 0 0 8 -26 0 0 "1.58646e-09" 0 "0.797738" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.01" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "10" 0 "8e-07" 0>
+  </Model>
+</Component>
+
+<Component MBRB1530CT>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBRB1530CT_ 1 0 0 8 -26 0 0 "7.15e-05" 0 "1.61" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.00281" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component MBRB1535CT>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBRB1535CT_ 1 0 0 8 -26 0 0 "7.15e-05" 0 "1.61" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.00281" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "35" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component MBRB1540CT>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBRB1540CT_ 1 0 0 8 -26 0 0 "7.15e-05" 0 "1.61" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.00281" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component MBRD320>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBRD320_ 1 0 0 8 -26 0 0 "1.6749e-11" 0 "0.5" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.041327" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "20" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBRD330>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBRD330_ 1 0 0 8 -26 0 0 "1.6749e-11" 0 "0.5" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.041327" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBRD340>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBRD340_ 1 0 0 8 -26 0 0 "1.6749e-11" 0 "0.5" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.041327" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBRD350>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBRD350_ 1 0 0 8 -26 0 0 "1.6749e-11" 0 "0.5" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.041327" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "50" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBRD360>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBRD360_ 1 0 0 8 -26 0 0 "1.6748e-11" 0 "0.5" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.041327" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "60" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBRD620CT>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBRD620CT_ 1 0 0 8 -26 0 0 "8.4619e-05" 0 "1.72" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.051051" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "20" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBRD630CT>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBRD630CT_ 1 0 0 8 -26 0 0 "8.4668e-05" 0 "1.72" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.05105" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBRD640CT>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBRD640CT_ 1 0 0 8 -26 0 0 "8.4668e-05" 0 "1.72" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.05105" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBRD650CT>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBRD650CT_ 1 0 0 8 -26 0 0 "8.4619e-05" 0 "1.72" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.051051" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "50" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBRD660CT>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBRD660CT_ 1 0 0 8 -26 0 0 "8.4619e-05" 0 "1.72" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.051051" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "60" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBRF2060CT>
+  <Description>
+    Schottky diode
+    from application.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBRF2060CT_ 1 0 0 8 -26 0 0 "1e-15" 0 "0.510622" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0238648" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "60" 0 "0.00015" 0>
+  </Model>
+</Component>
+
+<Component MBRL120>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBRL120_ 1 0 0 8 -26 0 0 "0.000589913" 0 "2.947" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.046299" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "20" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBRL130>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBRL130_ 1 0 0 8 -26 0 0 "0.000589909" 0 "2.947" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.046299" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBRL140>
+  <Description>
+    Schottky diode
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBRL140_ 1 0 0 8 -26 0 0 "0.000488468" 0 "2.862" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.047058" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component MBRM360>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBRM360_ 1 0 0 8 -26 0 0 "5.99e-06" 0 "1.27" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0165" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "60" 0 "0.0002" 0>
+  </Model>
+</Component>
+
+<Component MBRM560>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBRM560_ 1 0 0 8 -26 0 0 "2.01e-05" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0084" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "60" 0 "0.0002" 0>
+  </Model>
+</Component>
+
+<Component MBRP30045CT>
+  <Description>
+    Schottky diode
+    from application.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MBRP30045CT_ 1 0 0 8 -26 0 0 "0.001" 0 "1.97975" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.000431628" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "45" 0 "0.0008" 0>
+  </Model>
+</Component>
+
+<Component SB1100>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode SB1100_ 1 0 0 8 -26 0 0 "6.63e-06" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0623" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "100" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component SB120>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode SB120_ 1 0 0 8 -26 0 0 "3.15e-05" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0492" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "20" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component SB130>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode SB130_ 1 0 0 8 -26 0 0 "3.15e-05" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0492" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component SB150>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode SB150_ 1 0 0 8 -26 0 0 "1.17e-06" 0 "1.28" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.042" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "50" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component SB170>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode SB170_ 1 0 0 8 -26 0 0 "6.63e-06" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0623" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "70" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component SB180>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode SB180_ 1 0 0 8 -26 0 0 "6.63e-06" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0623" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "80" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component SB190>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode SB190_ 1 0 0 8 -26 0 0 "6.63e-06" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0623" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "90" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component SB340>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode SB340_ 1 0 0 8 -26 0 0 "8.59e-08" 0 "0.754" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0185" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "7e-05" 0>
+  </Model>
+</Component>
+
+<Component SD101B>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode SD101B_ 1 0 0 8 -26 0 0 "1.82e-06" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.8" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "50" 0 "2e-07" 0>
+  </Model>
+</Component>
+
+<Component SD101BWS>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode SD101BWS_ 1 0 0 8 -26 0 0 "1.82e-06" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.8" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "50" 0 "2e-07" 0>
+  </Model>
+</Component>
+
+<Component SD101C>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode SD101C_ 1 0 0 8 -26 0 0 "1.82e-06" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.8" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "2e-07" 0>
+  </Model>
+</Component>
+
+<Component SD101CWS>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode SD101CWS_ 1 0 0 8 -26 0 0 "1.82e-06" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.8" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "2e-07" 0>
+  </Model>
+</Component>
+
+<Component SD103BW>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode SD103BW_ 1 0 0 8 -26 0 0 "8.65e-06" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.12" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "5e-06" 0>
+  </Model>
+</Component>
+
+<Component SDM100K30L>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode SDM100K30L_ 1 0 0 8 -26 0 0 "2.55e-07" 0 "0.927" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.108" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component SDM10U45LP>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode SDM10U45LP_ 1 0 0 8 -26 0 0 "2.68e-05" 0 "2.45" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.14" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "1e-06" 0>
+  </Model>
+</Component>
+
+<Component SDM20N40A>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode SDM20N40A_ 1 0 0 8 -26 0 0 "3.4e-11" 0 "1.73" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.211" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "1.5e-05" 0>
+  </Model>
+</Component>
+
+<Component SDM20U30LP>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode SDM20U30LP_ 1 0 0 8 -26 0 0 "5.94e-08" 0 "0.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.21" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0.00015" 0>
+  </Model>
+</Component>
+
+<Component SDM40E20LC>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode SDM40E20LC_ 1 0 0 8 -26 0 0 "0.00283" 0 "2.17" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.023" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "20" 0 "0.00025" 0>
+  </Model>
+</Component>
+
+<Component SDMG0340L>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode SDMG0340L_ 1 0 0 8 -26 0 0 "1.39e-05" 0 "2.82" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.57" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component SDMG0340LA>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode SDMG0340LA_ 1 0 0 8 -26 0 0 "1.39e-05" 0 "2.82" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.57" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component SDMG0340LC>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode SDMG0340LC_ 1 0 0 8 -26 0 0 "1.39e-05" 0 "2.82" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.57" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component SDMG0340LS>
+  <Description>
+    Schottky diode
+    from DiodesInc.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode SDMG0340LS_ 1 0 0 8 -26 0 0 "1.39e-05" 0 "2.82" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.57" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component ZHCS1000>
+  <Description>
+    Schottky diode
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode ZHCS1000_ 1 0 0 8 -26 0 0 "1.6e-07" 0 "0.59" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.137" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "60" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component ZHCS1006>
+  <Description>
+    Schottky diode
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode ZHCS1006_ 1 0 0 8 -26 0 0 "1e-05" 0 "1.04" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.22" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "77" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component ZHCS2000>
+  <Description>
+    Schottky diode
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode ZHCS2000_ 1 0 0 8 -26 0 0 "5e-07" 0 "0.59" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.088" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "60" 0 "0.0003" 0>
+  </Model>
+</Component>
+
+<Component ZHCS350>
+  <Description>
+    Schottky diode
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode ZHCS350_ 1 0 0 8 -26 0 0 "1.35e-07" 0 "1.06" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.9" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "65" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component ZHCS400>
+  <Description>
+    Schottky diode
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode ZHCS400_ 1 0 0 8 -26 0 0 "9.1e-08" 0 "0.59" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.25" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "60" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component ZHCS500>
+  <Description>
+    Schottky diode
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode ZHCS500_ 1 0 0 8 -26 0 0 "9.1e-08" 0 "0.59" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.25" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "60" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component ZHCS750>
+  <Description>
+    Schottky diode
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode ZHCS750_ 1 0 0 8 -26 0 0 "7e-06" 0 "0.99" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.13" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "60" 0 "0.0003" 0>
+  </Model>
+</Component>
+
+<Component ZLLS1000>
+  <Description>
+    Schottky diode
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode ZLLS1000_ 1 0 0 8 -26 0 0 "1.35e-06" 0 "1.03" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.14" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "56" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component ZLLS2000>
+  <Description>
+    Schottky diode
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode ZLLS2000_ 1 0 0 8 -26 0 0 "2.7e-06" 0 "1.03" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.07" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "56" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component ZLLS350>
+  <Description>
+    Schottky diode
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode ZLLS350_ 1 0 0 8 -26 0 0 "1.4e-07" 0 "1.03" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.2" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "56" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component ZLLS400>
+  <Description>
+    Schottky diode
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode ZLLS400_ 1 0 0 8 -26 0 0 "6.1e-07" 0 "1.03" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.27" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "42" 0 "0.0002" 0>
+  </Model>
+</Component>
+
+<Component ZLLS410>
+  <Description>
+    Schottky diode
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode ZLLS410_ 1 0 0 8 -26 0 0 "1.3e-06" 0 "1.03" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "36" 0 "0.0002" 0>
+  </Model>
+</Component>
+
+<Component ZLLS500>
+  <Description>
+    Schottky diode
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode ZLLS500_ 1 0 0 8 -26 0 0 "6.1e-07" 0 "1.03" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.27" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "42" 0 "0.0002" 0>
+  </Model>
+</Component>
+

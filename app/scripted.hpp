@@ -29,6 +29,11 @@ void editCode(App& app);
 // capacitor, and reports what the scope measures. Leaves the scope open.
 void useScope(App& app);
 
+// Works through the editing tools on the blinker: undo and redo, a typed value, a copy,
+// a flipped LED, wire colours, pause, single step and slow motion, clicking the
+// toolbar where it has a button. Prints what each did. Leaves the voltage view on.
+void useTools(App& app);
+
 // The settled circuit's figures, printed after some frames have run.
 void report(const App& app, const Outcome& outcome);
 

@@ -70,3 +70,34 @@ std::vector<HoleRef> BoardGeometry::dipPins(const HoleRef& pin1, int count, char
 }
 
 }  // namespace bsim
+
+namespace bsim {
+
+std::vector<HoleRef> BoardGeometry::connected(const HoleRef& h) const {
+  std::vector<HoleRef> out;
+  if (h.onRail) {
+    for (int row = 1; row <= rows_; ++row)
+      if (exists(HoleRef::power(h.rail, row))) out.push_back(HoleRef::power(h.rail, row));
+  } else {
+    const char first = h.column <= 'e' ? 'a' : 'f';
+    for (char col = first; col < first + 5; ++col)
+      if (exists(HoleRef::strip(col, h.row))) out.push_back(HoleRef::strip(col, h.row));
+  }
+  return out;
+}
+
+std::vector<HoleRef> BoardGeometry::strips() const {
+  std::vector<HoleRef> out;
+  using Rail = Breadboard::Rail;
+  for (Rail rail : {Rail::TopPlus, Rail::TopMinus, Rail::BottomPlus, Rail::BottomMinus})
+    for (int row = 1; row <= rows_; ++row)
+      if (exists(HoleRef::power(rail, row))) {
+        out.push_back(HoleRef::power(rail, row));
+        break;
+      }
+  for (int row = 1; row <= rows_; ++row)
+    for (char col : {'a', 'f'}) out.push_back(HoleRef::strip(col, row));
+  return out;
+}
+
+}  // namespace bsim

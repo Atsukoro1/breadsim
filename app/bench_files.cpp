@@ -15,8 +15,14 @@ using ui::kGood;
 using ui::kWarn;
 
 namespace {
-const char* const kLibraryFiles[] = {"Diodes", "Diodes_Extended", "DiodesSchottky", "Z-Diodes", "GeDiodes", "LEDs",
-                                     "Transistors", "BJT_Extended", "MOSFETs", "NMOSFETs", "PMOSFETs", "JFETs"};
+// The Qucs-S libraries, then the collections converted by tools/import_models.py (which hold no name twice).
+const char* const kLibraryFiles[] = {
+    "Diodes", "Diodes_Extended", "DiodesSchottky", "Z-Diodes", "GeDiodes", "LEDs", "Transistors",
+    "BJT_Extended", "MOSFETs", "NMOSFETs", "PMOSFETs", "JFETs", "Varactor", "MicroCap_diodes",
+    "MicroCap_jfets", "MicroCap_nmos", "MicroCap_npn", "MicroCap_pmos", "MicroCap_pnp",
+    "MicroCap_schottky", "MicroCap_zener", "QucsVDMOS_nmos", "QucsVDMOS_pmos", "UGR_diodes",
+    "UGR_jfets", "UGR_leds", "UGR_nmos", "UGR_npn", "UGR_pmos", "UGR_pnp", "UGR_schottky", "UGR_zener",
+};
 }
 
 int BenchFiles::loadLibraries(const std::string& directory) {

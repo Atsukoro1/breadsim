@@ -15,12 +15,14 @@
 #include "editor.hpp"
 #include "flow.hpp"
 #include "gfx.hpp"
+#include "history.hpp"
 #include "hud.hpp"
+#include "inspector.hpp"
 #include "inventory.hpp"
 #include "part_pictures.hpp"
-#include "pause_menu.hpp"
 #include "scope.hpp"
 #include "style.hpp"
+#include "toolbar.hpp"
 
 struct App {
   static constexpr int kBoardRows = 30;
@@ -35,13 +37,27 @@ struct App {
   PartPictures pictures{g};
   FlowBeads flow;
   bool showCurrent = true;
+  bool showVoltage = false;  // V: strips and wires coloured by voltage
+
+  // ---- the simulation's clock ----
+  bool paused = false;       // P
+  int speed = 0;             // an index into the speeds: full, a tenth, a hundredth
+  const char* speedLabel() const;
+  void setSpeed(int index);
+  void stepOnce() { stepOnce_ = paused; }  // N, while paused: one millisecond
+
+  // ---- undo ----
+  History history{model};
+  void undo();
+  void redo();
   AudioOut audio;  // call audio.start() for it to be heard
 
   // ---- the interface ----
   ui::Toast toast;
-  Hud hud{g, model, editor, pictures};
-  Inventory inventory{g, model.catalog()};
-  PauseMenu menu{g};
+  Toolbar toolbar{g};                       // the menu bar across the top
+  Inventory inventory{g, model.catalog()};  // the parts, docked left
+  Hud hud{g, model, editor};                // status bar, notices, floating tags
+  Inspector inspector{g, model, editor, hud, pictures};  // the selected part, docked right
   Scope scope{g, model};      // O: probes on holes, traces and voltages
   CodeEditor code{g, model};  // E on a selected microcontroller
   BenchFiles files{model, toast};
@@ -61,16 +77,21 @@ struct App {
 
   // True where a click belongs to the interface, not the bench.
   bool mouseOverHud(Vector2 mouse) const;
-  // A click on the hotbar, the inventory or the menu.
+  // A click on the menu bar or the parts panel.
   void clickHud(Vector2 mouse);
+  // What a menu item or a toolbar button asks for.
+  void act(Toolbar::Choice choice);
 
  private:
   void handleKeys();
   void handleMouse();
-  void act(PauseMenu::Choice choice);
+  void act(Inspector::Choice choice);
+  void takeInHand(const std::string& part);
   void draw(const char* capture);
 
   float dragged_ = 0.0f;     // how far the mouse has moved since the button went down, in pixels
   bool pressOnHud_ = false;  // that press started on the interface
+  bool stepOnce_ = false;
+  double stepCarry_ = 0.0;   // the fraction of a solver step left over, in slow motion
   float frameSeconds_ = 1.0f / 60.0f;
 };

@@ -161,11 +161,16 @@ BinaryCounter buildBinaryCounter(BoardModel& m) {
   wire(m, H('a', 14), P(Rail::TopPlus, 14));      // 10 ENT high
   wire(m, H('a', 15), P(Rail::TopPlus, 15));      // 9 LOAD' high: not loading
 
-  // Outputs QA-QD are on the left of rows 10-13. Each goes through a resistor to an LED.
+  // Outputs QA-QD are on the left of rows 10-13. Each goes through a resistor to an LED; the LEDs stand
+  // two rows apart, the highest bit on the left as a number is written. Three resistors lie side by
+  // side in columns b, c and d; QA's is reached by a wire and lies further along, in column e.
   const char* const colours[4] = {"LED_RED", "LED_YELLOW", "LED_GREEN", "LED_BLUE"};
+  const char lanes[4] = {'e', 'b', 'c', 'd'};
+  wire(m, H('a', 10), H('a', 16));  // QA
   for (int bit = 0; bit < 4; ++bit) {
-    m.place(PartKind::Resistor, H('c', 10 + bit), H('c', 19 + bit), 470.0);
-    c.leds[bit] = m.place(colours[bit], H('a', 19 + bit), P(Rail::TopMinus, 19 + bit));
+    const int row = 23 - 2 * bit;
+    m.place(PartKind::Resistor, H(lanes[bit], bit == 0 ? 16 : 10 + bit), H(lanes[bit], row), 470.0);
+    c.leds[bit] = m.place(colours[bit], H('a', row), P(Rail::TopMinus, row));
   }
   return c;
 }
@@ -205,8 +210,8 @@ Theremin buildTheremin(BoardModel& m) {
 
   // Output -> push button -> speaker -> ground.
   t.button = m.place("Push button", H('h', 4), H('h', 7));
-  t.speaker = m.place("Speaker", H('i', 7), H('i', 10));
-  wire(m, H('j', 10), P(Rail::BottomMinus, 10));
+  t.speaker = m.place("Speaker", H('j', 7), H('j', 10));  // in the outer column, clear of the button
+  wire(m, H('i', 10), P(Rail::BottomMinus, 10));
   return t;
 }
 
@@ -277,9 +282,108 @@ RelayDemo buildRelayDemo(BoardModel& m) {
   r.motor = m.place("Motor", H('a', 13), H('a', 16));
   wire(m, H('b', 16), P(Rail::TopMinus, 16));
   // Normally closed (pin 6) lights an LED while the motor is off.
-  m.place(PartKind::Resistor, H('c', 12), H('c', 20), 470.0);
+  m.place(PartKind::Resistor, H('d', 12), H('d', 20), 470.0);  // column d: clear of the motor's can
   r.led = m.place("LED_GREEN", H('a', 20), P(Rail::TopMinus, 20));
   return r;
+}
+
+const char* const kServoProgram =
+    "-- The servo follows the knob.\n"
+    "local SERVO, KNOB = 9, A0\n"
+    "\n"
+    "function loop()\n"
+    "  local turned = analogRead(KNOB)        -- 0 to 1023\n"
+    "  servoWrite(SERVO, (turned * 180 + 511) // 1023)  -- 0 to 180 degrees, to the nearest\n"
+    "  delay(20)\n"
+    "end\n";
+
+ServoDemo buildServoDemo(BoardModel& m) {
+  m.clear();
+  ServoDemo d;
+  // Nano on rows 2-16. Along column c: VIN, GND, RST, 5V, A7 ... A0, AREF, 3V3, D13. Along column g: TX1, RX0, RST, GND, D2 ... D12.
+  d.nano = m.place("Nano", H('g', 2), H('c', 2));
+  m.setCode(d.nano, kServoProgram);
+  wire(m, P(Rail::TopPlus, 2), H('a', 2));      // 9 V to VIN
+  wire(m, H('j', 5), P(Rail::BottomMinus, 5));  // GND
+
+  // The knob, across the Nano's 5 V: its wiper goes to A0.
+  d.pot = m.place("Potentiometer", H('h', 19), H('h', 21));
+  wire(m, H('j', 19), P(Rail::BottomMinus, 19));
+  wire(m, H('b', 5), H('i', 21));   // 5V
+  wire(m, H('i', 20), H('b', 13));  // wiper to A0
+
+  // The servo: legs GND, V+, signal. Power from the 5V pin, signal from D9.
+  d.servo = m.place("Servo SG90", H('h', 24), H('h', 26));
+  wire(m, H('j', 24), P(Rail::BottomMinus, 25));
+  wire(m, H('a', 5), H('i', 25));   // 5V
+  wire(m, H('h', 13), H('i', 26));  // D9
+  return d;
+}
+
+const char* const kParkingProgram =
+    "-- Parking sensor: the display shows how far away the wall is,\n"
+    "-- and the buzzer sounds when it is closer than 20 cm.\n"
+    "local TRIG, ECHO, BUZZER, BACKLIGHT = A0, A1, 8, 1\n"
+    "local lcd = LiquidCrystal(12, 11, 5, 4, 3, 2)  -- RS, E, D4, D5, D6, D7\n"
+    "\n"
+    "function setup()\n"
+    "  pinMode(TRIG, OUTPUT)\n"
+    "  pinMode(BUZZER, OUTPUT)\n"
+    "  pinMode(BACKLIGHT, OUTPUT)\n"
+    "  digitalWrite(BACKLIGHT, LOW)  -- the backlight's minus leg is on pin 1\n"
+    "  lcd:begin(16, 2)\n"
+    "  lcd:print(\"Distance\")\n"
+    "end\n"
+    "\n"
+    "function loop()\n"
+    "  digitalWrite(TRIG, HIGH)\n"
+    "  delayMicroseconds(10)\n"
+    "  digitalWrite(TRIG, LOW)\n"
+    "  local echo = pulseIn(ECHO, HIGH)  -- microseconds: 58 for each centimetre\n"
+    "  local cm = (echo + 29) // 58\n"
+    "  lcd:setCursor(0, 1)\n"
+    "  lcd:print(cm .. \" cm   \")\n"
+    "  digitalWrite(BUZZER, cm < 20)\n"
+    "  delay(100)\n"
+    "end\n";
+
+ParkingSensor buildParkingSensor(BoardModel& m) {
+  m.clear();
+  ParkingSensor p;
+  // Nano on rows 16-30. Along column c: VIN (row 16), GND, RST, 5V (row 19), A7 ... A0 (row 27), AREF, 3V3, D13.
+  // Along column g: TX1 (row 16), RX0, RST, GND (row 19), D2 (row 20) ... D12 (row 30).
+  p.nano = m.place("Nano", H('g', 16), H('c', 16));
+  m.setCode(p.nano, kParkingProgram);
+  wire(m, P(Rail::TopPlus, 16), H('a', 16));      // 9 V to VIN
+  wire(m, H('j', 19), P(Rail::BottomMinus, 19));  // GND
+  wire(m, H('a', 19), P(Rail::BottomPlus, 19));   // the bottom plus rail carries the Nano's 5 V
+
+  // The display stands along the front, legs in rows 1-16: VSS VDD V0 RS RW E D0-D7 A K. The board is one row
+  // short of holding both, so the display's last leg (K, the backlight's minus) shares its row with the Nano's
+  // pin 1, and the program switches the backlight on by holding that pin low.
+  p.lcd = m.place("LCD 16x2", H('h', 1), H('h', 16));
+  wire(m, H('j', 1), P(Rail::BottomMinus, 2));   // VSS
+  wire(m, P(Rail::BottomPlus, 2), H('j', 2));    // VDD
+  wire(m, H('i', 3), P(Rail::BottomMinus, 3));   // V0: full contrast
+  wire(m, H('j', 5), P(Rail::BottomMinus, 5));   // RW low: always writing
+  wire(m, P(Rail::BottomPlus, 15), H('j', 15));  // A: backlight plus
+  wire(m, H('i', 4), H('i', 30));                // RS to D12
+  wire(m, H('i', 6), H('i', 29));                // E to D11
+  wire(m, H('i', 11), H('i', 23));               // D4 to D5
+  wire(m, H('i', 12), H('i', 22));               // D5 to D4
+  wire(m, H('i', 13), H('i', 21));               // D6 to D3
+  wire(m, H('i', 14), H('i', 20));               // D7 to D2
+
+  // The sensor stands at the back, looking forward: VCC TRIG ECHO GND in rows 6-9.
+  p.sonar = m.place("HC-SR04", H('b', 6), H('b', 9));
+  wire(m, H('a', 6), H('b', 19));   // VCC from 5V
+  wire(m, H('a', 7), H('a', 27));   // TRIG from A0
+  wire(m, H('a', 8), H('a', 26));   // ECHO to A1
+  wire(m, H('a', 9), H('a', 17));   // GND
+
+  // The buzzer, on D8.
+  p.buzzer = m.place("Buzzer", H('j', 26), P(Rail::BottomMinus, 26));
+  return p;
 }
 
 const std::vector<Example>& examples() {
@@ -298,6 +402,10 @@ const std::vector<Example>& examples() {
        [](BoardModel& m) { buildDimmer(m); }},
       {"blinker", "Two-transistor blinker", "Two transistors take turns lighting an LED each",
        [](BoardModel& m) { buildBlinker(m); }},
+      {"servo", "Servo and knob", "An Arduino Nano turns a servo to follow a knob: select the knob and press [ ]",
+       [](BoardModel& m) { buildServoDemo(m); }},
+      {"parking", "Parking sensor", "A Nano measures distance and shows it on a display: select the sensor and press [ ]; it beeps below 20 cm",
+       [](BoardModel& m) { buildParkingSensor(m); }},
       {"switch", "Switch and LED", "The simplest circuit, with a capacitor that makes the LED fade out",
        [](BoardModel& m) { buildSwitchDemo(m); }},
   };

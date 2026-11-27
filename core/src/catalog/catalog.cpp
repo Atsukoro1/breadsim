@@ -40,11 +40,17 @@ double celsius(double level) { return kColdest + (kHottest - kColdest) * level; 
 constexpr double kDryOhms = 10e6, kWetOhms = 10e3;
 }  // namespace
 
+// An ultrasonic sensor sees from 2 cm to 4 m: equal steps of the level are equal ratios of distance.
+double CatalogEntry::distanceCm(double level) { return 2.0 * std::pow(200.0, std::clamp(level, 0.0, 1.0)); }
+// A TMP36 on a bench: -10 C to 60 C.
+double CatalogEntry::temperatureC(double level) { return -10.0 + 70.0 * std::clamp(level, 0.0, 1.0); }
+
 double CatalogEntry::sensorOhms(double level) const {
   level = std::clamp(level, 0.0, 1.0);
   if (sensor == Sensor::Light) return kDarkOhms * std::pow(kBrightOhms / kDarkOhms, level);
   if (sensor == Sensor::Heat) return kNominalOhms * std::exp(kBeta * (1.0 / (celsius(level) + 273.15) - 1.0 / 298.15));
   if (sensor == Sensor::Water) return kDryOhms * std::pow(kWetOhms / kDryOhms, level);
+  if (isModule()) return 0.0;  // not a resistor at all
   return value;
 }
 
@@ -53,6 +59,9 @@ std::string CatalogEntry::sensorReading(double level) const {
   if (sensor == Sensor::Light) return "light " + std::to_string(int(std::lround(level * 100))) + " %";
   if (sensor == Sensor::Heat) return std::to_string(int(std::lround(celsius(level)))) + " C";
   if (sensor == Sensor::Water) return level < 0.025 ? "dry" : "wet " + std::to_string(int(std::lround(level * 100))) + " %";
+  if (sensor == Sensor::Distance) return std::to_string(int(std::lround(distanceCm(level)))) + " cm";
+  if (sensor == Sensor::Temperature) return std::to_string(int(std::lround(temperatureC(level)))) + " C";
+  if (sensor == Sensor::Joystick) return "X " + std::to_string(int(std::lround(level * 100))) + " %";
   return "";
 }
 

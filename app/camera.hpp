@@ -10,10 +10,14 @@
 struct OrbitCamera {
   float yaw = -0.5f, pitch = 0.8f, distance = 50.0f;
   Vector3 target = {13.0f, 0.0f, 2.5f};
+  // Moves the picture up the screen, as a fraction of the distance: makes room for a panel docked below.
+  float raise = 0.0f;
 
   Camera3D view() const {
     const Vector3 offset = {std::cos(pitch) * std::sin(yaw), std::sin(pitch), std::cos(pitch) * std::cos(yaw)};
-    return {Vector3Add(target, Vector3Scale(offset, distance)), target, {0, 1, 0}, 40.0f, CAMERA_PERSPECTIVE};
+    // Looking at a point nearer the camera puts the bench higher in the frame.
+    const Vector3 at = Vector3Add(target, Vector3Scale({std::sin(yaw), 0.0f, std::cos(yaw)}, raise * distance));
+    return {Vector3Add(at, Vector3Scale(offset, distance)), at, {0, 1, 0}, 40.0f, CAMERA_PERSPECTIVE};
   }
 
   void orbit(Vector2 mouseDelta) {

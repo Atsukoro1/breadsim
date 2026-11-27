@@ -1,0 +1,282 @@
+<Qucs Library 0.0.10 "P-MOSFETs">
+
+<Component BSS84DW>
+  <Description>
+    p-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET BSS84DW_ 1 0 0 8 -26 0 0 "pfet" 0 "-1.6" 0 "0.025" 0 "0" 0 "0" 0 "0.000108" 0 "0.84" 0 "0.84" 0 "0" 0 "6.5e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component BSS84V>
+  <Description>
+    p-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET BSS84V_ 1 0 0 8 -26 0 0 "pfet" 0 "-1.6" 0 "0.00487" 0 "0" 0 "0" 0 "0.00125" 0 "0.84" 0 "0.84" 0 "0" 0 "6.5e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DMP2004DMK>
+  <Description>
+    p-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DMP2004DMK_ 1 0 0 8 -26 0 0 "pfet" 0 "-1" 0 "0.2" 0 "0" 0 "0" 0 "0.000208" 0 "0.126" 0 "0.126" 0 "0" 0 "2.75e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DMP2004DWK>
+  <Description>
+    p-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DMP2004DWK_ 1 0 0 8 -26 0 0 "pfet" 0 "-1" 0 "0.2" 0 "0" 0 "0" 0 "0.000208" 0 "0.126" 0 "0.126" 0 "0" 0 "2.15e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DMP2004K>
+  <Description>
+    p-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DMP2004K_ 1 0 0 8 -26 0 0 "pfet" 0 "-1" 0 "0.2" 0 "0" 0 "0" 0 "0.000208" 0 "0.126" 0 "0.126" 0 "0" 0 "3e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DMP2004TK>
+  <Description>
+    p-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DMP2004TK_ 1 0 0 8 -26 0 0 "pfet" 0 "-1" 0 "0.2" 0 "0" 0 "0" 0 "0.000447" 0 "0.336" 0 "0.336" 0 "0" 0 "2.15e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DMP2004WK>
+  <Description>
+    p-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DMP2004WK_ 1 0 0 8 -26 0 0 "pfet" 0 "-1" 0 "0.2" 0 "0" 0 "0" 0 "0.000208" 0 "0.126" 0 "0.126" 0 "0" 0 "2e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DMP2104LP>
+  <Description>
+    p-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DMP2104LP_ 1 0 0 8 -26 0 0 "pfet" 0 "-1" 0 "11.9" 0 "0" 0 "0" 0 "0.000386" 0 "0.021" 0 "0.021" 0 "0" 0 "7.5e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DMP57D5UFB>
+  <Description>
+    p-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DMP57D5UFB_ 1 0 0 8 -26 0 0 "pfet" 0 "-1" 0 "0.1" 0 "0" 0 "0" 0 "0.00025" 0 "0.84" 0 "0.84" 0 "0" 0 "1e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DMP57D5UV>
+  <Description>
+    p-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DMP57D5UV_ 1 0 0 8 -26 0 0 "pfet" 0 "-1" 0 "0.1" 0 "0" 0 "0" 0 "0.00025" 0 "0.84" 0 "0.84" 0 "0" 0 "1e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DMP58D0SV>
+  <Description>
+    p-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DMP58D0SV_ 1 0 0 8 -26 0 0 "pfet" 0 "-2.1" 0 "0.025" 0 "0" 0 "0" 0 "0.000133" 0 "1.12" 0 "1.12" 0 "0" 0 "8e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component IXTH10P50>
+  <Description>
+    p-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTH10P50_ 1 0 0 8 -26 0 0 "pfet" 0 "-5.1807" 0 "5.2245e-07" 0 "0" 0 "0" 0 "0" 0 "0.88276" 0 "0.01" 0 "0" 0 "1.7028e-07" 0 "5" 0 "35" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTH11P50>
+  <Description>
+    p-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTH11P50_ 1 0 0 8 -26 0 0 "pfet" 0 "-5.1807" 0 "5.2245e-07" 0 "0" 0 "0" 0 "0" 0 "0.73276" 0 "0.01" 0 "0" 0 "1.7028e-07" 0 "5" 0 "35" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTH24P20>
+  <Description>
+    p-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTH24P20_ 1 0 0 8 -26 0 0 "pfet" 0 "-5.3135" 0 "5.1904e-07" 0 "0" 0 "0" 0 "0" 0 "0.11655" 0 "0.005" 0 "0" 0 "0.0087228" 0 "5" 0 "39" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTH50P10>
+  <Description>
+    p-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTH50P10_ 1 0 0 8 -26 0 0 "pfet" 0 "-4.2163" 0 "5.1931e-07" 0 "0" 0 "0" 0 "0" 0 "0.039567" 0 "0.01" 0 "0" 0 "1.4759e-08" 0 "5" 0 "51" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component LP0701>
+  <Description>
+    p-channel MOSFET
+    from mc_mosfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET LP0701_ 1 0 0 8 -26 0 0 "pfet" 0 "-0.5" 0 "2.6e-06" 0 "0" 0 "0" 0 "0" 0 "0.35" 0 "0.1" 0 "0" 0 "1e-14" 0 "1" 0 "0.382" 0 "3e-06" 0>
+  </Model>
+</Component>
+
+<Component TP2502>
+  <Description>
+    p-channel MOSFET
+    from mc_mosfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET TP2502_ 1 0 0 8 -26 0 0 "pfet" 0 "-2" 0 "4.3e-06" 0 "0" 0 "0" 0 "0" 0 "0.25" 0 "0.03" 0 "0" 0 "1e-14" 0 "1" 0 "0.06" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component TP2504>
+  <Description>
+    p-channel MOSFET
+    from mc_mosfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET TP2504_ 1 0 0 8 -26 0 0 "pfet" 0 "-2" 0 "4.3e-06" 0 "0" 0 "0" 0 "0" 0 "0.25" 0 "0.03" 0 "0" 0 "1e-14" 0 "1" 0 "0.06" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component TP2506>
+  <Description>
+    p-channel MOSFET
+    from mc_mosfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET TP2506_ 1 0 0 8 -26 0 0 "pfet" 0 "-2.1" 0 "2.5e-06" 0 "0" 0 "0" 0 "0" 0 "0.9" 0 "0.05" 0 "0" 0 "1e-14" 0 "1" 0 "0.059" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component TP2510>
+  <Description>
+    p-channel MOSFET
+    from mc_mosfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET TP2510_ 1 0 0 8 -26 0 0 "pfet" 0 "-2.1" 0 "2.5e-06" 0 "0" 0 "0" 0 "0" 0 "0.9" 0 "0.05" 0 "0" 0 "1e-14" 0 "1" 0 "0.059" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component TP2516>
+  <Description>
+    p-channel MOSFET
+    from mc_mosfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET TP2516_ 1 0 0 8 -26 0 0 "pfet" 0 "-2.1" 0 "2.5e-06" 0 "0" 0 "0" 0 "0" 0 "5.5" 0 "0.2" 0 "0" 0 "1e-14" 0 "1" 0 "0.059" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component TP2520>
+  <Description>
+    p-channel MOSFET
+    from mc_mosfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET TP2520_ 1 0 0 8 -26 0 0 "pfet" 0 "-2.1" 0 "2.5e-06" 0 "0" 0 "0" 0 "0" 0 "5.5" 0 "0.2" 0 "0" 0 "1e-14" 0 "1" 0 "0.059" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component TP2522>
+  <Description>
+    p-channel MOSFET
+    from supertex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET TP2522_ 1 0 0 8 -26 0 0 "pfet" 0 "-2.1" 0 "2.5e-06" 0 "0" 0 "0" 0 "0" 0 "5.5" 0 "0.2" 0 "0" 0 "1e-14" 0 "1" 0 "0.059" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component TP2535>
+  <Description>
+    p-channel MOSFET
+    from mc_mosfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET TP2535_ 1 0 0 8 -26 0 0 "pfet" 0 "-2.1" 0 "2.5e-06" 0 "0" 0 "0" 0 "0" 0 "17" 0 "0.25" 0 "0" 0 "1e-14" 0 "1" 0 "0.059" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component TP2540>
+  <Description>
+    p-channel MOSFET
+    from mc_mosfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET TP2540_ 1 0 0 8 -26 0 0 "pfet" 0 "-2.1" 0 "2.5e-06" 0 "0" 0 "0" 0 "0" 0 "17" 0 "0.25" 0 "0" 0 "1e-14" 0 "1" 0 "0.059" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component TP2635>
+  <Description>
+    p-channel MOSFET
+    from mc_mosfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET TP2635_ 1 0 0 8 -26 0 0 "pfet" 0 "-1.1" 0 "2.5e-06" 0 "0" 0 "0" 0 "0" 0 "9.5" 0 "0.2" 0 "0" 0 "1e-14" 0 "1" 0 "0.1" 0 "2.5e-06" 0>
+  </Model>
+</Component>
+
+<Component TP2640>
+  <Description>
+    p-channel MOSFET
+    from mc_mosfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET TP2640_ 1 0 0 8 -26 0 0 "pfet" 0 "-1.1" 0 "2.5e-06" 0 "0" 0 "0" 0 "0" 0 "9.5" 0 "0.2" 0 "0" 0 "1e-14" 0 "1" 0 "0.1" 0 "2.5e-06" 0>
+  </Model>
+</Component>
+
+<Component VP0808L>
+  <Description>
+    p-channel MOSFET
+    from supertex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET VP0808L_ 1 0 0 8 -26 0 0 "pfet" 0 "-2.1" 0 "2.5e-06" 0 "0" 0 "0" 0 "0" 0 "0.9" 0 "0.05" 0 "0" 0 "1e-14" 0 "1" 0 "0.059" 0 "2e-06" 0>
+  </Model>
+</Component>
+

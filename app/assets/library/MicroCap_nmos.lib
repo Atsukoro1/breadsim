@@ -1,0 +1,2152 @@
+<Qucs Library 0.0.10 "N-MOSFETs">
+
+<Component 2N7002A>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET 2N7002A_ 1 0 0 8 -26 0 0 "nfet" 0 "2" 0 "0.0557" 0 "0" 0 "0" 0 "6.96e-05" 0 "0.7" 0 "0.7" 0 "0" 0 "5.75e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N7002DW>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET 2N7002DW_ 1 0 0 8 -26 0 0 "nfet" 0 "1.5" 0 "0.032" 0 "0" 0 "0" 0 "3.42e-05" 0 "0.448" 0 "0.448" 0 "0" 0 "5.75e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N7002T>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET 2N7002T_ 1 0 0 8 -26 0 0 "nfet" 0 "1.5" 0 "0.032" 0 "0" 0 "0" 0 "4e-05" 0 "0.28" 0 "0.28" 0 "0" 0 "5.75e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N7002W>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET 2N7002W_ 1 0 0 8 -26 0 0 "nfet" 0 "1.5" 0 "0.032" 0 "0" 0 "0" 0 "4e-05" 0 "0.448" 0 "0.448" 0 "0" 0 "5.75e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component BS870>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET BS870_ 1 0 0 8 -26 0 0 "nfet" 0 "2" 0 "0.032" 0 "0" 0 "0" 0 "8.68e-05" 0 "0.49" 0 "0.49" 0 "0" 0 "1.25e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component BSS138DW>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET BSS138DW_ 1 0 0 8 -26 0 0 "nfet" 0 "1.2" 0 "0.05" 0 "0" 0 "0" 0 "8.32e-05" 0 "0.224" 0 "0.224" 0 "0" 0 "1e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component BSS138W>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET BSS138W_ 1 0 0 8 -26 0 0 "nfet" 0 "1.2" 0 "0.05" 0 "0" 0 "0" 0 "8.32e-05" 0 "0.224" 0 "0.224" 0 "0" 0 "1e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DI_DMN100>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_MOSFET.LIB (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DI_DMN100_ 1 0 0 8 -26 0 0 "nfet" 0 "2" 0 "11.5" 0 "0" 0 "0" 0 "0.000306" 0 "0.021" 0 "0.021" 0 "0" 0 "5.5e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DI_DMN2112SN>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_MOSFET.LIB (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DI_DMN2112SN_ 1 0 0 8 -26 0 0 "nfet" 0 "1.2" 0 "35.3" 0 "0" 0 "0" 0 "8.33e-05" 0 "0.014" 0 "0.014" 0 "0" 0 "6e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DI_DMN2114SN>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_MOSFET.LIB (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DI_DMN2114SN_ 1 0 0 8 -26 0 0 "nfet" 0 "1.4" 0 "21.8" 0 "0" 0 "0" 0 "8.33e-05" 0 "0.014" 0 "0.014" 0 "0" 0 "6e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DI_DMN2230U>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_MOSFET.LIB (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DI_DMN2230U_ 1 0 0 8 -26 0 0 "nfet" 0 "1" 0 "10.4" 0 "0" 0 "0" 0 "0.000127" 0 "0.0154" 0 "0.0154" 0 "0" 0 "1e-12" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DI_DMN3115UDM>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_MOSFET.LIB (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DI_DMN3115UDM_ 1 0 0 8 -26 0 0 "nfet" 0 "1" 0 "10.7" 0 "0" 0 "0" 0 "5.09e-05" 0 "0.0084" 0 "0.0084" 0 "0" 0 "1.6e-12" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DI_DMN3200U>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_MOSFET.LIB (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DI_DMN3200U_ 1 0 0 8 -26 0 0 "nfet" 0 "1" 0 "11.4" 0 "0" 0 "0" 0 "0.000139" 0 "0.0126" 0 "0.0126" 0 "0" 0 "1.1e-12" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DI_DMN32D2LDF>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_MOSFET.LIB (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DI_DMN32D2LDF_ 1 0 0 8 -26 0 0 "nfet" 0 "1.2" 0 "0.1" 0 "0" 0 "0" 0 "0.000555" 0 "0.168" 0 "0.168" 0 "0" 0 "2e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DMN100>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DMN100_ 1 0 0 8 -26 0 0 "nfet" 0 "2" 0 "11.5" 0 "0" 0 "0" 0 "0.000306" 0 "0.021" 0 "0.021" 0 "0" 0 "5.5e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DMN2005DLP4K>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DMN2005DLP4K_ 1 0 0 8 -26 0 0 "nfet" 0 "0.9" 0 "0.16" 0 "0" 0 "0" 0 "0.0052" 0 "0.21" 0 "0.21" 0 "0" 0 "1.25e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DMN2005K>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DMN2005K_ 1 0 0 8 -26 0 0 "nfet" 0 "0.9" 0 "0.00016" 0 "0" 0 "0" 0 "6.25e-06" 0 "0.238" 0 "0.238" 0 "0" 0 "1.5e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DMN2005LP4K>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DMN2005LP4K_ 1 0 0 8 -26 0 0 "nfet" 0 "0.9" 0 "0.16" 0 "0" 0 "0" 0 "0.0052" 0 "0.21" 0 "0.21" 0 "0" 0 "1.25e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DMN2005LPK>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DMN2005LPK_ 1 0 0 8 -26 0 0 "nfet" 0 "0.9" 0 "0.16" 0 "0" 0 "0" 0 "0.00416" 0 "0.21" 0 "0.21" 0 "0" 0 "1e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DMN2100UDM>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DMN2100UDM_ 1 0 0 8 -26 0 0 "nfet" 0 "1" 0 "10.7" 0 "0" 0 "0" 0 "5.09e-05" 0 "0.0077" 0 "0.0077" 0 "0" 0 "1.65e-12" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DMN2112SN>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DMN2112SN_ 1 0 0 8 -26 0 0 "nfet" 0 "1.2" 0 "35.3" 0 "0" 0 "0" 0 "8.33e-05" 0 "0.014" 0 "0.014" 0 "0" 0 "6e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DMN2114SN>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DMN2114SN_ 1 0 0 8 -26 0 0 "nfet" 0 "1.4" 0 "21.8" 0 "0" 0 "0" 0 "8.33e-05" 0 "0.014" 0 "0.014" 0 "0" 0 "6e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DMN2230U>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DMN2230U_ 1 0 0 8 -26 0 0 "nfet" 0 "1" 0 "10.4" 0 "0" 0 "0" 0 "0.000127" 0 "0.0154" 0 "0.0154" 0 "0" 0 "1e-12" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DMN3115UDM>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DMN3115UDM_ 1 0 0 8 -26 0 0 "nfet" 0 "1" 0 "10.7" 0 "0" 0 "0" 0 "5.09e-05" 0 "0.0084" 0 "0.0084" 0 "0" 0 "1.6e-12" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DMN3200U>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DMN3200U_ 1 0 0 8 -26 0 0 "nfet" 0 "1" 0 "11.4" 0 "0" 0 "0" 0 "0.000139" 0 "0.0126" 0 "0.0126" 0 "0" 0 "1.1e-12" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DMN32D2LDF>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DMN32D2LDF_ 1 0 0 8 -26 0 0 "nfet" 0 "1.2" 0 "0.1" 0 "0" 0 "0" 0 "0.000555" 0 "0.168" 0 "0.168" 0 "0" 0 "2e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DMN32D2LFB4>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DMN32D2LFB4_ 1 0 0 8 -26 0 0 "nfet" 0 "1.2" 0 "0.1" 0 "0" 0 "0" 0 "0.000416" 0 "0.308" 0 "0.308" 0 "0" 0 "1.5e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DMN32D2LV>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DMN32D2LV_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.2" 0 "0.1" 0 "0" 0 "0" 0 "0.000556" 0 "0.168" 0 "0.168" 0 "0" 0 "2e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DMN5010VAK>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DMN5010VAK_ 1 0 0 8 -26 0 0 "nfet" 0 "1" 0 "0.2" 0 "0" 0 "0" 0 "0.000117" 0 "0.28" 0 "0.28" 0 "0" 0 "1.4e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DMN55D0UT>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DMN55D0UT_ 1 0 0 8 -26 0 0 "nfet" 0 "1" 0 "0.324" 0 "0" 0 "0" 0 "0.000133" 0 "0.56" 0 "0.56" 0 "0" 0 "8e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DMN5L06DMK>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DMN5L06DMK_ 1 0 0 8 -26 0 0 "nfet" 0 "1.2" 0 "0.2" 0 "0" 0 "0" 0 "0.000117" 0 "0.28" 0 "0.28" 0 "0" 0 "1.4e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DMN5L06DWK>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DMN5L06DWK_ 1 0 0 8 -26 0 0 "nfet" 0 "1.2" 0 "0.2" 0 "0" 0 "0" 0 "0.000117" 0 "0.28" 0 "0.28" 0 "0" 0 "1.4e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DMN5L06TK>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DMN5L06TK_ 1 0 0 8 -26 0 0 "nfet" 0 "1.2" 0 "0.2" 0 "0" 0 "0" 0 "0.000625" 0 "0.28" 0 "0.28" 0 "0" 0 "1.4e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DMN5L06VK>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DMN5L06VK_ 1 0 0 8 -26 0 0 "nfet" 0 "1" 0 "0.2" 0 "0" 0 "0" 0 "0.000117" 0 "0.28" 0 "0.28" 0 "0" 0 "1.4e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DMN5L06WK>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DMN5L06WK_ 1 0 0 8 -26 0 0 "nfet" 0 "1.2" 0 "0.2" 0 "0" 0 "0" 0 "0.000117" 0 "0.28" 0 "0.28" 0 "0" 0 "1.4e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DMN601DMK>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DMN601DMK_ 1 0 0 8 -26 0 0 "nfet" 0 "2.5" 0 "0.032" 0 "0" 0 "0" 0 "0.000104" 0 "0.28" 0 "0.28" 0 "0" 0 "1.5e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DMN601DWK>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DMN601DWK_ 1 0 0 8 -26 0 0 "nfet" 0 "2.5" 0 "0.032" 0 "0" 0 "0" 0 "0.000104" 0 "0.28" 0 "0.28" 0 "0" 0 "1.5e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DMN601K>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DMN601K_ 1 0 0 8 -26 0 0 "nfet" 0 "2.5" 0 "0.032" 0 "0" 0 "0" 0 "0.000104" 0 "0.28" 0 "0.28" 0 "0" 0 "1.5e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DMN601TK>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DMN601TK_ 1 0 0 8 -26 0 0 "nfet" 0 "2.5" 0 "0.032" 0 "0" 0 "0" 0 "0.000104" 0 "0.28" 0 "0.28" 0 "0" 0 "1.5e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DMN601VK>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DMN601VK_ 1 0 0 8 -26 0 0 "nfet" 0 "2.5" 0 "0.032" 0 "0" 0 "0" 0 "0.000104" 0 "0.28" 0 "0.28" 0 "0" 0 "1.5e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DMN601WK>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DMN601WK_ 1 0 0 8 -26 0 0 "nfet" 0 "2.5" 0 "0.032" 0 "0" 0 "0" 0 "0.000104" 0 "0.28" 0 "0.28" 0 "0" 0 "1.5e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DMN66D0LDW>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DMN66D0LDW_ 1 0 0 8 -26 0 0 "nfet" 0 "2" 0 "0.0557" 0 "0" 0 "0" 0 "6.96e-05" 0 "0.7" 0 "0.7" 0 "0" 0 "5.75e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DMN66D0LW>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DMN66D0LW_ 1 0 0 8 -26 0 0 "nfet" 0 "2" 0 "0.0557" 0 "0" 0 "0" 0 "6.96e-05" 0 "0.7" 0 "0.7" 0 "0" 0 "5.75e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component DN2530>
+  <Description>
+    n-channel MOSFET
+    from mc_mosfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET DN2530_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.2" 0 "1.2e-05" 0 "0" 0 "0" 0 "0" 0 "7" 0 "0.25" 0 "0" 0 "1e-14" 0 "1" 0 "0.059" 0 "3e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFB38N100Q2>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFB38N100Q2_ 1 0 0 8 -26 0 0 "nfet" 0 "4.2268" 0 "1.049e-06" 0 "0" 0 "0" 0 "0" 0 "0.22637" 0 "0.01" 0 "0" 0 "5.2458e-05" 0 "2.8506" 0 "210" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFB50N80Q2>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFB50N80Q2_ 1 0 0 8 -26 0 0 "nfet" 0 "4.4266" 0 "1.0296e-06" 0 "0" 0 "0" 0 "0" 0 "0.13696" 0 "0.01" 0 "0" 0 "4.1392e-05" 0 "2.7498" 0 "370" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFB70N60Q2>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFB70N60Q2_ 1 0 0 8 -26 0 0 "nfet" 0 "4.175" 0 "1.044e-06" 0 "0" 0 "0" 0 "0" 0 "0.070852" 0 "0.01" 0 "0" 0 "5.2982e-06" 0 "2.2894" 0 "310" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFB72N55Q2>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFB72N55Q2_ 1 0 0 8 -26 0 0 "nfet" 0 "4.7504" 0 "1.0445e-06" 0 "0" 0 "0" 0 "0" 0 "0.67747" 0 "0.01" 0 "0" 0 "1.1365e-05" 0 "1.9927" 0 "280" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFB80N50Q2>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFB80N50Q2_ 1 0 0 8 -26 0 0 "nfet" 0 "4.8591" 0 "1.0322e-06" 0 "0" 0 "0" 0 "0" 0 "0.048999" 0 "0.01" 0 "0" 0 "8.126e-05" 0 "2.7566" 0 "410" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFE36N100>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFE36N100_ 1 0 0 8 -26 0 0 "nfet" 0 "4.7737" 0 "1.0353e-06" 0 "0" 0 "0" 0 "0" 0 "0.22254" 0 "0.01" 0 "0" 0 "8.815e-06" 0 "2.2584" 0 "52" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFH14N100Q2>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFH14N100Q2_ 1 0 0 8 -26 0 0 "nfet" 0 "5.0689" 0 "1.0408e-06" 0 "0" 0 "0" 0 "0" 0 "0.72253" 0 "0.01" 0 "0" 0 "1.0215e-06" 0 "4.1108" 0 "32" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFH17N80Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFH17N80Q_ 1 0 0 8 -26 0 0 "nfet" 0 "3.8688" 0 "1.0392e-06" 0 "0" 0 "0" 0 "0" 0 "0.48861" 0 "0.01" 0 "0" 0 "5.65e-06" 0 "3.6831" 0 "50" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFH20N60Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFH20N60Q_ 1 0 0 8 -26 0 0 "nfet" 0 "4.5845" 0 "1.0403e-06" 0 "0" 0 "0" 0 "0" 0 "0.28415" 0 "0.01" 0 "0" 0 "3.47e-06" 0 "3.2641" 0 "43" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFH21N50Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFH21N50Q_ 1 0 0 8 -26 0 0 "nfet" 0 "4.49" 0 "1.0374e-06" 0 "0" 0 "0" 0 "0" 0 "0.21715" 0 "0.01" 0 "0" 0 "3.1503e-05" 0 "2.5305" 0 "64" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFH23N60Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFH23N60Q_ 1 0 0 8 -26 0 0 "nfet" 0 "4.4478" 0 "1.0436e-06" 0 "0" 0 "0" 0 "0" 0 "0.2743" 0 "0.01" 0 "0" 0 "5.75e-06" 0 "3.3032" 0 "64" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFH23N80Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFH23N80Q_ 1 0 0 8 -26 0 0 "nfet" 0 "4.7071" 0 "1.0349e-06" 0 "0" 0 "0" 0 "0" 0 "0.39916" 0 "0.01" 0 "0" 0 "1.8911e-05" 0 "2.5997" 0 "220" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFH26N60Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFH26N60Q_ 1 0 0 8 -26 0 0 "nfet" 0 "4.0236" 0 "1.0391e-06" 0 "0" 0 "0" 0 "0" 0 "0.21306" 0 "0.01" 0 "0" 0 "1.4433e-05" 0 "2.58" 0 "69" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFH28N50Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFH28N50Q_ 1 0 0 8 -26 0 0 "nfet" 0 "4.5007" 0 "1.0389e-06" 0 "0" 0 "0" 0 "0" 0 "0.18876" 0 "0.01" 0 "0" 0 "1.8319e-05" 0 "2.6175" 0 "88" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFH32N50Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFH32N50Q_ 1 0 0 8 -26 0 0 "nfet" 0 "3.7516" 0 "1.0301e-06" 0 "0" 0 "0" 0 "0" 0 "0.14614" 0 "0.01" 0 "0" 0 "1.2646e-05" 0 "2.5145" 0 "83" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFH36N55Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFH36N55Q_ 1 0 0 8 -26 0 0 "nfet" 0 "4.5083" 0 "1.0632e-06" 0 "0" 0 "0" 0 "0" 0 "0.15469" 0 "0.01" 0 "0" 0 "7.46e-06" 0 "3.3396" 0 "160" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFH40N50Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFH40N50Q_ 1 0 0 8 -26 0 0 "nfet" 0 "4.2788" 0 "1.0358e-06" 0 "0" 0 "0" 0 "0" 0 "0.13694" 0 "0.01" 0 "0" 0 "1.3423e-05" 0 "2.3871" 0 "120" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFH42N20>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFH42N20_ 1 0 0 8 -26 0 0 "nfet" 0 "3.2991" 0 "1.0336e-06" 0 "0" 0 "0" 0 "0" 0 "0.042988" 0 "0.01" 0 "0" 0 "1.1429e-05" 0 "2.3157" 0 "43" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFH50N20>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFH50N20_ 1 0 0 8 -26 0 0 "nfet" 0 "3.4167" 0 "1.0287e-06" 0 "0" 0 "0" 0 "0" 0 "0.028522" 0 "0.01" 0 "0" 0 "1.1429e-05" 0 "2.3157" 0 "48" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFH58N20>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFH58N20_ 1 0 0 8 -26 0 0 "nfet" 0 "3.6288" 0 "1.043e-06" 0 "0" 0 "0" 0 "0" 0 "0.024491" 0 "0.01" 0 "0" 0 "1.1429e-05" 0 "2.3157" 0 "58" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFH60N20F>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFH60N20F_ 1 0 0 8 -26 0 0 "nfet" 0 "3.8421" 0 "1.0318e-06" 0 "0" 0 "0" 0 "0" 0 "0.021089" 0 "0.01" 0 "0" 0 "1.988e-05" 0 "2.5753" 0 "51" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFH66N20Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFH66N20Q_ 1 0 0 8 -26 0 0 "nfet" 0 "3.7288" 0 "1.052e-06" 0 "0" 0 "0" 0 "0" 0 "0.023198" 0 "0.01" 0 "0" 0 "1.0876e-05" 0 "2.5407" 0 "190" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFH6N100F>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFH6N100F_ 1 0 0 8 -26 0 0 "nfet" 0 "4.4264" 0 "1.0339e-06" 0 "0" 0 "0" 0 "0" 0 "1.8607" 0 "0.01" 0 "0" 0 "3.619e-05" 0 "3.2937" 0 "12" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFH6N100Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFH6N100Q_ 1 0 0 8 -26 0 0 "nfet" 0 "4.518" 0 "1.0348e-06" 0 "0" 0 "0" 0 "0" 0 "1.5001" 0 "0.01" 0 "0" 0 "2.5026e-05" 0 "2.8001" 0 "6.9" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFJ32N50Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFJ32N50Q_ 1 0 0 8 -26 0 0 "nfet" 0 "3.7516" 0 "1.0301e-06" 0 "0" 0 "0" 0 "0" 0 "0.13614" 0 "0.01" 0 "0" 0 "1.2646e-05" 0 "2.5145" 0 "83" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFK120N20>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFK120N20_ 1 0 0 8 -26 0 0 "nfet" 0 "3.9426" 0 "1.034e-06" 0 "0" 0 "0" 0 "0" 0 "0.0036882" 0 "0.01" 0 "0" 0 "7.8723e-05" 0 "2.6043" 0 "380" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFK26N60Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFK26N60Q_ 1 0 0 8 -26 0 0 "nfet" 0 "4.0236" 0 "1.0391e-06" 0 "0" 0 "0" 0 "0" 0 "0.21306" 0 "0.01" 0 "0" 0 "1.4433e-05" 0 "2.58" 0 "69" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFK27N80Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFK27N80Q_ 1 0 0 8 -26 0 0 "nfet" 0 "3.9791" 0 "1.0568e-06" 0 "0" 0 "0" 0 "0" 0 "0.27785" 0 "0.01" 0 "0" 0 "5.0324e-05" 0 "2.4742" 0 "150" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFK30N100Q2>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFK30N100Q2_ 1 0 0 8 -26 0 0 "nfet" 0 "4.8219" 0 "1.0499e-06" 0 "0" 0 "0" 0 "0" 0 "0.32589" 0 "0.01" 0 "0" 0 "1.3751e-05" 0 "2.553" 0 "140" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFK32N50Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFK32N50Q_ 1 0 0 8 -26 0 0 "nfet" 0 "3.7516" 0 "1.0301e-06" 0 "0" 0 "0" 0 "0" 0 "0.14614" 0 "0.01" 0 "0" 0 "1.2646e-05" 0 "2.5145" 0 "83" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFK44N50>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFK44N50_ 1 0 0 8 -26 0 0 "nfet" 0 "3.7747" 0 "1.0672e-06" 0 "0" 0 "0" 0 "0" 0 "0.10804" 0 "0.01" 0 "0" 0 "3.3764e-05" 0 "2.7387" 0 "160" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFK44N50Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFK44N50Q_ 1 0 0 8 -26 0 0 "nfet" 0 "4.3914" 0 "1.0486e-06" 0 "0" 0 "0" 0 "0" 0 "0.10703" 0 "0.01" 0 "0" 0 "2.5886e-05" 0 "2.4649" 0 "120" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFK48N50>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFK48N50_ 1 0 0 8 -26 0 0 "nfet" 0 "3.7732" 0 "1.0645e-06" 0 "0" 0 "0" 0 "0" 0 "0.088031" 0 "0.01" 0 "0" 0 "3.3764e-05" 0 "2.7387" 0 "160" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFK48N50Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFK48N50Q_ 1 0 0 8 -26 0 0 "nfet" 0 "4.3914" 0 "1.0486e-06" 0 "0" 0 "0" 0 "0" 0 "0.087083" 0 "0.01" 0 "0" 0 "2.5886e-05" 0 "2.4649" 0 "120" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFK60N55Q2>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFK60N55Q2_ 1 0 0 8 -26 0 0 "nfet" 0 "4.3656" 0 "1.0663e-06" 0 "0" 0 "0" 0 "0" 0 "0.06447" 0 "0.01" 0 "0" 0 "1.0775e-05" 0 "5" 0 "140" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFK62N50F>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFK62N50F_ 1 0 0 8 -26 0 0 "nfet" 0 "4.1537" 0 "1.0303e-06" 0 "0" 0 "0" 0 "0" 0 "0.065212" 0 "0.01" 0 "0" 0 "1.213e-05" 0 "2.339" 0 "210" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFK73N30Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFK73N30Q_ 1 0 0 8 -26 0 0 "nfet" 0 "4.2979" 0 "1.0532e-06" 0 "0" 0 "0" 0 "0" 0 "0.024676" 0 "0.01" 0 "0" 0 "1.9617e-05" 0 "5" 0 "270" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFK90N20Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFK90N20Q_ 1 0 0 8 -26 0 0 "nfet" 0 "4.1131" 0 "1.0445e-06" 0 "0" 0 "0" 0 "0" 0 "0.01078" 0 "0.01" 0 "0" 0 "1.2952e-05" 0 "4.3907" 0 "380" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFM42N20>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFM42N20_ 1 0 0 8 -26 0 0 "nfet" 0 "3.2991" 0 "1.0336e-06" 0 "0" 0 "0" 0 "0" 0 "0.042988" 0 "0.01" 0 "0" 0 "1.1429e-05" 0 "2.3157" 0 "43" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFM50N20>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFM50N20_ 1 0 0 8 -26 0 0 "nfet" 0 "3.4167" 0 "1.0287e-06" 0 "0" 0 "0" 0 "0" 0 "0.028522" 0 "0.01" 0 "0" 0 "1.1429e-05" 0 "2.3157" 0 "48" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFN120N20>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFN120N20_ 1 0 0 8 -26 0 0 "nfet" 0 "3.9426" 0 "1.034e-06" 0 "0" 0 "0" 0 "0" 0 "0.0059382" 0 "0.01" 0 "0" 0 "7.8723e-05" 0 "2.6043" 0 "380" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFN120N25>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFN120N25_ 1 0 0 8 -26 0 0 "nfet" 0 "3.4091" 0 "1.0256e-06" 0 "0" 0 "0" 0 "0" 0 "0.0055901" 0 "0.01" 0 "0" 0 "6.8194e-05" 0 "2.7301" 0 "330" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFN32N120>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFN32N120_ 1 0 0 8 -26 0 0 "nfet" 0 "4.0141" 0 "1.0177e-06" 0 "0" 0 "0" 0 "0" 0 "0.32414" 0 "0.01" 0 "0" 0 "2.7149e-06" 0 "5" 0 "160" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFN36N100>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFN36N100_ 1 0 0 8 -26 0 0 "nfet" 0 "4.7737" 0 "1.0353e-06" 0 "0" 0 "0" 0 "0" 0 "0.22254" 0 "0.01" 0 "0" 0 "8.815e-06" 0 "2.2584" 0 "52" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFN38N100Q2>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFN38N100Q2_ 1 0 0 8 -26 0 0 "nfet" 0 "4.2268" 0 "1.049e-06" 0 "0" 0 "0" 0 "0" 0 "0.22637" 0 "0.01" 0 "0" 0 "5.2458e-05" 0 "2.8506" 0 "210" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFN44N50>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFN44N50_ 1 0 0 8 -26 0 0 "nfet" 0 "3.7747" 0 "1.0672e-06" 0 "0" 0 "0" 0 "0" 0 "0.10804" 0 "0.01" 0 "0" 0 "3.3764e-05" 0 "2.7387" 0 "160" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFN48N50>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFN48N50_ 1 0 0 8 -26 0 0 "nfet" 0 "3.7747" 0 "1.0672e-06" 0 "0" 0 "0" 0 "0" 0 "0.10804" 0 "0.01" 0 "0" 0 "3.3764e-05" 0 "2.7387" 0 "160" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFN50N80Q2>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFN50N80Q2_ 1 0 0 8 -26 0 0 "nfet" 0 "4.4266" 0 "1.0296e-06" 0 "0" 0 "0" 0 "0" 0 "0.13696" 0 "0.01" 0 "0" 0 "4.1392e-05" 0 "2.7498" 0 "370" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFN70N60Q2>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFN70N60Q2_ 1 0 0 8 -26 0 0 "nfet" 0 "4.175" 0 "1.044e-06" 0 "0" 0 "0" 0 "0" 0 "0.070852" 0 "0.01" 0 "0" 0 "5.2982e-06" 0 "2.2894" 0 "310" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFN72N55Q2>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFN72N55Q2_ 1 0 0 8 -26 0 0 "nfet" 0 "4.7504" 0 "1.0445e-06" 0 "0" 0 "0" 0 "0" 0 "0.67747" 0 "0.01" 0 "0" 0 "1.1365e-05" 0 "1.9927" 0 "280" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFN80N50Q2>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFN80N50Q2_ 1 0 0 8 -26 0 0 "nfet" 0 "4.8591" 0 "1.0322e-06" 0 "0" 0 "0" 0 "0" 0 "0.048999" 0 "0.01" 0 "0" 0 "8.126e-05" 0 "2.7566" 0 "410" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFQ38N80Q2>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFQ38N80Q2_ 1 0 0 8 -26 0 0 "nfet" 0 "4.9153" 0 "1.0509e-06" 0 "0" 0 "0" 0 "0" 0 "0.174" 0 "0.01" 0 "0" 0 "2.604e-07" 0 "1.6888" 0 "300" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFT17N80Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFT17N80Q_ 1 0 0 8 -26 0 0 "nfet" 0 "3.8688" 0 "1.0392e-06" 0 "0" 0 "0" 0 "0" 0 "0.48861" 0 "0.01" 0 "0" 0 "3.65e-06" 0 "3.6831" 0 "50" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFT20N60Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFT20N60Q_ 1 0 0 8 -26 0 0 "nfet" 0 "4.5845" 0 "1.0403e-06" 0 "0" 0 "0" 0 "0" 0 "0.28415" 0 "0.01" 0 "0" 0 "2.47e-06" 0 "3.2641" 0 "43" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFT21N50Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFT21N50Q_ 1 0 0 8 -26 0 0 "nfet" 0 "4.49" 0 "1.0374e-06" 0 "0" 0 "0" 0 "0" 0 "0.21715" 0 "0.01" 0 "0" 0 "3.1503e-05" 0 "2.5305" 0 "64" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFT23N60Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFT23N60Q_ 1 0 0 8 -26 0 0 "nfet" 0 "4.4478" 0 "1.0436e-06" 0 "0" 0 "0" 0 "0" 0 "0.2743" 0 "0.01" 0 "0" 0 "4.75e-06" 0 "3.3032" 0 "64" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFT23N80Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFT23N80Q_ 1 0 0 8 -26 0 0 "nfet" 0 "4.7071" 0 "1.0349e-06" 0 "0" 0 "0" 0 "0" 0 "0.39916" 0 "0.01" 0 "0" 0 "1.8911e-05" 0 "2.5997" 0 "220" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFT26N60Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFT26N60Q_ 1 0 0 8 -26 0 0 "nfet" 0 "4.0236" 0 "1.0391e-06" 0 "0" 0 "0" 0 "0" 0 "0.21306" 0 "0.01" 0 "0" 0 "1.4433e-05" 0 "2.58" 0 "69" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFT28N50Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFT28N50Q_ 1 0 0 8 -26 0 0 "nfet" 0 "4.5007" 0 "1.0389e-06" 0 "0" 0 "0" 0 "0" 0 "0.18876" 0 "0.01" 0 "0" 0 "1.8319e-05" 0 "2.6175" 0 "88" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFT32N50Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFT32N50Q_ 1 0 0 8 -26 0 0 "nfet" 0 "3.7516" 0 "1.0301e-06" 0 "0" 0 "0" 0 "0" 0 "0.14614" 0 "0.01" 0 "0" 0 "1.2646e-05" 0 "2.5145" 0 "83" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFT36N55Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFT36N55Q_ 1 0 0 8 -26 0 0 "nfet" 0 "4.4094" 0 "1.0707e-06" 0 "0" 0 "0" 0 "0" 0 "0.15399" 0 "0.01" 0 "0" 0 "7.21e-06" 0 "2.807" 0 "120" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFT40N50Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFT40N50Q_ 1 0 0 8 -26 0 0 "nfet" 0 "4.2788" 0 "1.0358e-06" 0 "0" 0 "0" 0 "0" 0 "0.13694" 0 "0.01" 0 "0" 0 "1.3423e-05" 0 "2.3871" 0 "120" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFT50N20>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFT50N20_ 1 0 0 8 -26 0 0 "nfet" 0 "3.5263" 0 "1.0324e-06" 0 "0" 0 "0" 0 "0" 0 "0.029056" 0 "0.01" 0 "0" 0 "1.1429e-05" 0 "2.3157" 0 "53" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFT58N20>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFT58N20_ 1 0 0 8 -26 0 0 "nfet" 0 "3.6288" 0 "1.043e-06" 0 "0" 0 "0" 0 "0" 0 "0.024491" 0 "0.01" 0 "0" 0 "1.1429e-05" 0 "2.3157" 0 "58" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFT60N20F>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFT60N20F_ 1 0 0 8 -26 0 0 "nfet" 0 "3.8421" 0 "1.0318e-06" 0 "0" 0 "0" 0 "0" 0 "0.021089" 0 "0.01" 0 "0" 0 "1.988e-05" 0 "2.5753" 0 "51" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFT66N20Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFT66N20Q_ 1 0 0 8 -26 0 0 "nfet" 0 "3.7288" 0 "1.052e-06" 0 "0" 0 "0" 0 "0" 0 "0.023198" 0 "0.01" 0 "0" 0 "1.0876e-05" 0 "2.5407" 0 "190" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFT6N100F>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFT6N100F_ 1 0 0 8 -26 0 0 "nfet" 0 "4.4264" 0 "1.0339e-06" 0 "0" 0 "0" 0 "0" 0 "1.8607" 0 "0.01" 0 "0" 0 "3.619e-05" 0 "3.2937" 0 "12" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFT6N100Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFT6N100Q_ 1 0 0 8 -26 0 0 "nfet" 0 "4.518" 0 "1.0348e-06" 0 "0" 0 "0" 0 "0" 0 "1.5001" 0 "0.01" 0 "0" 0 "2.5026e-05" 0 "2.8001" 0 "6.9" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFX120N20>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFX120N20_ 1 0 0 8 -26 0 0 "nfet" 0 "3.9426" 0 "1.034e-06" 0 "0" 0 "0" 0 "0" 0 "0.0036882" 0 "0.01" 0 "0" 0 "7.8723e-05" 0 "2.6043" 0 "380" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFX26N60Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFX26N60Q_ 1 0 0 8 -26 0 0 "nfet" 0 "4.0236" 0 "1.0391e-06" 0 "0" 0 "0" 0 "0" 0 "0.21306" 0 "0.01" 0 "0" 0 "1.4433e-05" 0 "2.58" 0 "69" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFX27N80Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFX27N80Q_ 1 0 0 8 -26 0 0 "nfet" 0 "3.9791" 0 "1.0568e-06" 0 "0" 0 "0" 0 "0" 0 "0.27785" 0 "0.01" 0 "0" 0 "5.0324e-05" 0 "2.4742" 0 "150" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFX32N50Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFX32N50Q_ 1 0 0 8 -26 0 0 "nfet" 0 "3.7516" 0 "1.0301e-06" 0 "0" 0 "0" 0 "0" 0 "0.14614" 0 "0.01" 0 "0" 0 "1.2646e-05" 0 "2.5145" 0 "83" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFX38N80Q2>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFX38N80Q2_ 1 0 0 8 -26 0 0 "nfet" 0 "4.4921" 0 "1.0415e-06" 0 "0" 0 "0" 0 "0" 0 "0.17329" 0 "0.01" 0 "0" 0 "2.604e-07" 0 "1.6888" 0 "180" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFX44N50Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFX44N50Q_ 1 0 0 8 -26 0 0 "nfet" 0 "4.3914" 0 "1.0486e-06" 0 "0" 0 "0" 0 "0" 0 "0.10703" 0 "0.01" 0 "0" 0 "2.5886e-05" 0 "2.4649" 0 "120" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFX48N50Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFX48N50Q_ 1 0 0 8 -26 0 0 "nfet" 0 "4.3914" 0 "1.0486e-06" 0 "0" 0 "0" 0 "0" 0 "0.087083" 0 "0.01" 0 "0" 0 "2.5886e-05" 0 "2.4649" 0 "120" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFX60N55Q2>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFX60N55Q2_ 1 0 0 8 -26 0 0 "nfet" 0 "4.3656" 0 "1.0663e-06" 0 "0" 0 "0" 0 "0" 0 "0.06447" 0 "0.01" 0 "0" 0 "8.775e-06" 0 "5" 0 "140" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFX73N30Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFX73N30Q_ 1 0 0 8 -26 0 0 "nfet" 0 "4.2979" 0 "1.0532e-06" 0 "0" 0 "0" 0 "0" 0 "0.024676" 0 "0.01" 0 "0" 0 "1.0617e-05" 0 "5" 0 "270" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXFX90N20Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXFX90N20Q_ 1 0 0 8 -26 0 0 "nfet" 0 "4.1131" 0 "1.0445e-06" 0 "0" 0 "0" 0 "0" 0 "0.01078" 0 "0.01" 0 "0" 0 "9.952e-06" 0 "4.3907" 0 "380" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXKC25N80C>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXKC25N80C_ 1 0 0 8 -26 0 0 "nfet" 0 "3.8763" 0 "1.043e-06" 0 "0" 0 "0" 0 "0" 0 "0.11281" 0 "0.01" 0 "0" 0 "6.711e-06" 0 "5" 0 "100" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXKG25N80C>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXKG25N80C_ 1 0 0 8 -26 0 0 "nfet" 0 "3.3382" 0 "1.0364e-06" 0 "0" 0 "0" 0 "0" 0 "0.11823" 0 "0.01" 0 "0" 0 "4.7708e-07" 0 "1.9355" 0 "38" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXKH47N60C3>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXKH47N60C3_ 1 0 0 8 -26 0 0 "nfet" 0 "3.5991" 0 "1.0314e-06" 0 "0" 0 "0" 0 "0" 0 "0.039819" 0 "0.01" 0 "0" 0 "4.3972e-06" 0 "3.6228" 0 "270" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXKK85N60C>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXKK85N60C_ 1 0 0 8 -26 0 0 "nfet" 0 "3.4544" 0 "1.0387e-06" 0 "0" 0 "0" 0 "0" 0 "0.019626" 0 "0.01" 0 "0" 0 "2.1329e-05" 0 "2.3569" 0 "860" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXKK94N60C3>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXKK94N60C3_ 1 0 0 8 -26 0 0 "nfet" 0 "3.5892" 0 "1.0423e-06" 0 "0" 0 "0" 0 "0" 0 "0.014776" 0 "0.01" 0 "0" 0 "2.1566e-06" 0 "3.2172" 0 "1400" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTA36N30P>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTA36N30P_ 1 0 0 8 -26 0 0 "nfet" 0 "4.9255" 0 "1.0535e-06" 0 "0" 0 "0" 0 "0" 0 "0.083189" 0 "0.01" 0 "0" 0 "1.2921e-06" 0 "2.178" 0 "29" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTA3N120>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTA3N120_ 1 0 0 8 -26 0 0 "nfet" 0 "4.2036" 0 "1.0336e-06" 0 "0" 0 "0" 0 "0" 0 "4.4019" 0 "0.01" 0 "0" 0 "6.0436e-08" 0 "1.7204" 0 "3.9" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTA42N25P>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTA42N25P_ 1 0 0 8 -26 0 0 "nfet" 0 "4.2483" 0 "1.0386e-06" 0 "0" 0 "0" 0 "0" 0 "0.045846" 0 "0.01" 0 "0" 0 "4.4212e-06" 0 "2.4488" 0 "21" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTH100N25P>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTH100N25P_ 1 0 0 8 -26 0 0 "nfet" 0 "5.3289" 0 "1.042e-06" 0 "0" 0 "0" 0 "0" 0 "0.015812" 0 "0.01" 0 "0" 0 "3.5122e-05" 0 "5" 0 "390" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTH12N120>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTH12N120_ 1 0 0 8 -26 0 0 "nfet" 0 "5.3979" 0 "1.0177e-06" 0 "0" 0 "0" 0 "0" 0 "1.2795" 0 "0.01" 0 "0" 0 "3.2212e-06" 0 "2.1781" 0 "19" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTH21N50>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTH21N50_ 1 0 0 8 -26 0 0 "nfet" 0 "4.0604" 0 "1.0389e-06" 0 "0" 0 "0" 0 "0" 0 "0.23624" 0 "0.01" 0 "0" 0 "1.308e-07" 0 "2" 0 "88" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTH24N50>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTH24N50_ 1 0 0 8 -26 0 0 "nfet" 0 "4.1332" 0 "1.0332e-06" 0 "0" 0 "0" 0 "0" 0 "0.21636" 0 "0.01" 0 "0" 0 "1.1e-07" 0 "3.1997" 0 "93" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTH28N50Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTH28N50Q_ 1 0 0 8 -26 0 0 "nfet" 0 "4.5041" 0 "1.0332e-06" 0 "0" 0 "0" 0 "0" 0 "0.16909" 0 "0.01" 0 "0" 0 "8.69e-06" 0 "3.1997" 0 "93" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTH3N120>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTH3N120_ 1 0 0 8 -26 0 0 "nfet" 0 "4.2036" 0 "1.0336e-06" 0 "0" 0 "0" 0 "0" 0 "4.4019" 0 "0.01" 0 "0" 0 "6.0436e-08" 0 "1.7204" 0 "3.9" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTH41N25>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTH41N25_ 1 0 0 8 -26 0 0 "nfet" 0 "3.9512" 0 "1.0455e-06" 0 "0" 0 "0" 0 "0" 0 "0.041755" 0 "0.01" 0 "0" 0 "8.1966e-06" 0 "4.5959" 0 "53" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTH50N20>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTH50N20_ 1 0 0 8 -26 0 0 "nfet" 0 "3.5183" 0 "1.0324e-06" 0 "0" 0 "0" 0 "0" 0 "0.029064" 0 "0.01" 0 "0" 0 "5.6827e-05" 0 "2.608" 0 "53" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTH50N30>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTH50N30_ 1 0 0 8 -26 0 0 "nfet" 0 "4.3691" 0 "1.0178e-06" 0 "0" 0 "0" 0 "0" 0 "0.04701" 0 "0.01" 0 "0" 0 "2.4378e-05" 0 "2.4643" 0 "130" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTH60N25>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTH60N25_ 1 0 0 8 -26 0 0 "nfet" 0 "4.686" 0 "1.0351e-06" 0 "0" 0 "0" 0 "0" 0 "0.027305" 0 "0.01" 0 "0" 0 "8.273e-06" 0 "2.4296" 0 "90" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTH6N120>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTH6N120_ 1 0 0 8 -26 0 0 "nfet" 0 "4.4834" 0 "1.0381e-06" 0 "0" 0 "0" 0 "0" 0 "2.2794" 0 "0.01" 0 "0" 0 "1.5789e-07" 0 "1.7814" 0 "9.6" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTH75N15>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTH75N15_ 1 0 0 8 -26 0 0 "nfet" 0 "4.523" 0 "1.0343e-06" 0 "0" 0 "0" 0 "0" 0 "0.0087957" 0 "0.01" 0 "0" 0 "3.4825e-06" 0 "2.5717" 0 "230" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTH88N15>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTH88N15_ 1 0 0 8 -26 0 0 "nfet" 0 "4.0153" 0 "1.0543e-06" 0 "0" 0 "0" 0 "0" 0 "0.0065973" 0 "0.01" 0 "0" 0 "5.1849e-05" 0 "2.9032" 0 "180" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTH88N30P>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTH88N30P_ 1 0 0 8 -26 0 0 "nfet" 0 "4.9909" 0 "1.038e-06" 0 "0" 0 "0" 0 "0" 0 "0.025262" 0 "0.01" 0 "0" 0 "6.0116e-05" 0 "2.9503" 0 "290" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTK100N25P>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTK100N25P_ 1 0 0 8 -26 0 0 "nfet" 0 "5.3289" 0 "1.042e-06" 0 "0" 0 "0" 0 "0" 0 "0.015812" 0 "0.01" 0 "0" 0 "3.5122e-05" 0 "5" 0 "390" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTK102N30P>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTK102N30P_ 1 0 0 8 -26 0 0 "nfet" 0 "4.5237" 0 "1.0417e-06" 0 "0" 0 "0" 0 "0" 0 "0.01761" 0 "0.01" 0 "0" 0 "5.5338e-06" 0 "2.2971" 0 "260" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTK110N30>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTK110N30_ 1 0 0 8 -26 0 0 "nfet" 0 "3.9132" 0 "1.0357e-06" 0 "0" 0 "0" 0 "0" 0 "0.01235" 0 "0.01" 0 "0" 0 "4.1469e-05" 0 "2.4305" 0 "600" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTK120N25>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTK120N25_ 1 0 0 8 -26 0 0 "nfet" 0 "3.7831" 0 "1.0401e-06" 0 "0" 0 "0" 0 "0" 0 "0.0054362" 0 "0.01" 0 "0" 0 "5.3461e-05" 0 "5" 0 "740" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTK128N15>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTK128N15_ 1 0 0 8 -26 0 0 "nfet" 0 "4.4672" 0 "1.0416e-06" 0 "0" 0 "0" 0 "0" 0 "0.0040515" 0 "0.01" 0 "0" 0 "1.0996e-05" 0 "2.556" 0 "400" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTK160N20>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTK160N20_ 1 0 0 8 -26 0 0 "nfet" 0 "3.7721" 0 "1.0314e-06" 0 "0" 0 "0" 0 "0" 0 "0.00095802" 0 "0.01" 0 "0" 0 "2.6411e-05" 0 "1.5819" 0 "660" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTK180N15>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTK180N15_ 1 0 0 8 -26 0 0 "nfet" 0 "3.8715" 0 "1.0337e-06" 0 "0" 0 "0" 0 "0" 0 "0.001" 0 "0.01" 0 "0" 0 "2.0243e-07" 0 "1.5155" 0 "760" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTK21N100L>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTK21N100L_ 1 0 0 8 -26 0 0 "nfet" 0 "4.7466" 0 "1.0334e-06" 0 "0" 0 "0" 0 "0" 0 "0.45429" 0 "0.01" 0 "0" 0 "4.2841e-05" 0 "2.8681" 0 "6.5" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTK44N50L>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTK44N50L_ 1 0 0 8 -26 0 0 "nfet" 0 "6.3255" 0 "1.0232e-06" 0 "0" 0 "0" 0 "0" 0 "0.11055" 0 "0.01" 0 "0" 0 "3.9143e-05" 0 "2.5579" 0 "13" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTK62N25>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTK62N25_ 1 0 0 8 -26 0 0 "nfet" 0 "4.7456" 0 "1.0269e-06" 0 "0" 0 "0" 0 "0" 0 "0.015366" 0 "0.01" 0 "0" 0 "4.7064e-05" 0 "2.772" 0 "260" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTK75N30>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTK75N30_ 1 0 0 8 -26 0 0 "nfet" 0 "4.3444" 0 "1.0294e-06" 0 "0" 0 "0" 0 "0" 0 "0.027858" 0 "0.01" 0 "0" 0 "3.9741e-06" 0 "2.101" 0 "350" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTK80N25>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTK80N25_ 1 0 0 8 -26 0 0 "nfet" 0 "4.7062" 0 "1.0245e-06" 0 "0" 0 "0" 0 "0" 0 "0.015567" 0 "0.01" 0 "0" 0 "8.2249e-06" 0 "3.6482" 0 "280" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTK82N25P>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTK82N25P_ 1 0 0 8 -26 0 0 "nfet" 0 "5.2396" 0 "1.0551e-06" 0 "0" 0 "0" 0 "0" 0 "0.024578" 0 "0.01" 0 "0" 0 "4.8163e-05" 0 "2.7915" 0 "150" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTM21N50>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTM21N50_ 1 0 0 8 -26 0 0 "nfet" 0 "4.0604" 0 "1.0389e-06" 0 "0" 0 "0" 0 "0" 0 "0.23624" 0 "0.01" 0 "0" 0 "1.308e-06" 0 "2" 0 "88" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTM24N50>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTM24N50_ 1 0 0 8 -26 0 0 "nfet" 0 "4.1332" 0 "1.0332e-06" 0 "0" 0 "0" 0 "0" 0 "0.21636" 0 "0.01" 0 "0" 0 "1.1e-06" 0 "3.1997" 0 "93" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTM50N20>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTM50N20_ 1 0 0 8 -26 0 0 "nfet" 0 "3.5183" 0 "1.0324e-06" 0 "0" 0 "0" 0 "0" 0 "0.029064" 0 "0.01" 0 "0" 0 "5.6827e-05" 0 "2.608" 0 "53" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTN21N100L>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTN21N100L_ 1 0 0 8 -26 0 0 "nfet" 0 "4.7466" 0 "1.0334e-06" 0 "0" 0 "0" 0 "0" 0 "0.45429" 0 "0.01" 0 "0" 0 "4.2841e-05" 0 "2.8681" 0 "6.5" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTN44N50L>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTN44N50L_ 1 0 0 8 -26 0 0 "nfet" 0 "6.3255" 0 "1.0232e-06" 0 "0" 0 "0" 0 "0" 0 "0.11055" 0 "0.01" 0 "0" 0 "3.9143e-05" 0 "2.5579" 0 "13" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTP36N30P>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTP36N30P_ 1 0 0 8 -26 0 0 "nfet" 0 "4.9255" 0 "1.0535e-06" 0 "0" 0 "0" 0 "0" 0 "0.083189" 0 "0.01" 0 "0" 0 "1.2921e-06" 0 "2.178" 0 "29" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTP3N120>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTP3N120_ 1 0 0 8 -26 0 0 "nfet" 0 "4.2036" 0 "1.0336e-06" 0 "0" 0 "0" 0 "0" 0 "4.4019" 0 "0.01" 0 "0" 0 "6.0436e-08" 0 "1.7204" 0 "3.9" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTP42N25P>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTP42N25P_ 1 0 0 8 -26 0 0 "nfet" 0 "4.2483" 0 "1.0386e-06" 0 "0" 0 "0" 0 "0" 0 "0.045846" 0 "0.01" 0 "0" 0 "4.4212e-06" 0 "2.4488" 0 "21" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTQ23N60Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTQ23N60Q_ 1 0 0 8 -26 0 0 "nfet" 0 "4.4478" 0 "1.0436e-06" 0 "0" 0 "0" 0 "0" 0 "0.30446" 0 "0.01" 0 "0" 0 "3.0358e-05" 0 "2.5824" 0 "64" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTQ36N30P>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTQ36N30P_ 1 0 0 8 -26 0 0 "nfet" 0 "4.9255" 0 "1.0535e-06" 0 "0" 0 "0" 0 "0" 0 "0.083189" 0 "0.01" 0 "0" 0 "1.2921e-06" 0 "2.178" 0 "29" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTQ42N25P>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTQ42N25P_ 1 0 0 8 -26 0 0 "nfet" 0 "4.2483" 0 "1.0386e-06" 0 "0" 0 "0" 0 "0" 0 "0.045846" 0 "0.01" 0 "0" 0 "4.4212e-06" 0 "2.4488" 0 "21" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTQ50N20P>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTQ50N20P_ 1 0 0 8 -26 0 0 "nfet" 0 "4.8839" 0 "1.0194e-06" 0 "0" 0 "0" 0 "0" 0 "0.019846" 0 "0.01" 0 "0" 0 "3.1408e-05" 0 "2.8782" 0 "21" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTQ52N30P>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTQ52N30P_ 1 0 0 8 -26 0 0 "nfet" 0 "4.6831" 0 "1.0315e-06" 0 "0" 0 "0" 0 "0" 0 "0.048301" 0 "0.01" 0 "0" 0 "7.6973e-06" 0 "2.4535" 0 "80" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTQ64N25P>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTQ64N25P_ 1 0 0 8 -26 0 0 "nfet" 0 "4.4503" 0 "1.0353e-06" 0 "0" 0 "0" 0 "0" 0 "0.45416" 0 "0.01" 0 "0" 0 "1.7759e-05" 0 "2.656" 0 "70" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTQ69N30P>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTQ69N30P_ 1 0 0 8 -26 0 0 "nfet" 0 "4.6767" 0 "1.0177e-06" 0 "0" 0 "0" 0 "0" 0 "0.033908" 0 "0.01" 0 "0" 0 "2.172e-05" 0 "2.434" 0 "210" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTQ74N20P>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTQ74N20P_ 1 0 0 8 -26 0 0 "nfet" 0 "4.4028" 0 "1.065e-06" 0 "0" 0 "0" 0 "0" 0 "0.015595" 0 "0.01" 0 "0" 0 "6.858e-05" 0 "2.8922" 0 "120" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTQ75N10P>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTQ75N10P_ 1 0 0 8 -26 0 0 "nfet" 0 "4.8106" 0 "1.0331e-06" 0 "0" 0 "0" 0 "0" 0 "0.001" 0 "0.01" 0 "0" 0 "1.7191e-09" 0 "1.2997" 0 "25" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTQ75N15>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTQ75N15_ 1 0 0 8 -26 0 0 "nfet" 0 "4.523" 0 "1.0343e-06" 0 "0" 0 "0" 0 "0" 0 "0.0087957" 0 "0.01" 0 "0" 0 "3.4825e-06" 0 "2.5717" 0 "230" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTQ82N25P>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTQ82N25P_ 1 0 0 8 -26 0 0 "nfet" 0 "5.2396" 0 "1.0551e-06" 0 "0" 0 "0" 0 "0" 0 "0.024578" 0 "0.01" 0 "0" 0 "4.8163e-05" 0 "2.7915" 0 "150" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTQ96N15P>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTQ96N15P_ 1 0 0 8 -26 0 0 "nfet" 0 "5.304" 0 "1.0309e-06" 0 "0" 0 "0" 0 "0" 0 "0.0041028" 0 "0.01" 0 "0" 0 "7.0465e-05" 0 "3.116" 0 "86" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTQ96N20P>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTQ96N20P_ 1 0 0 8 -26 0 0 "nfet" 0 "5.4346" 0 "1.0199e-06" 0 "0" 0 "0" 0 "0" 0 "0.0083511" 0 "0.01" 0 "0" 0 "4.7084e-05" 0 "2.6811" 0 "170" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTT100N25P>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTT100N25P_ 1 0 0 8 -26 0 0 "nfet" 0 "5.3289" 0 "1.042e-06" 0 "0" 0 "0" 0 "0" 0 "0.015812" 0 "0.01" 0 "0" 0 "3.5122e-05" 0 "5" 0 "390" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTT20N50D>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTT20N50D_ 1 0 0 8 -26 0 0 "nfet" 0 "-0.89028" 0 "1.0446e-06" 0 "0" 0 "0" 0 "0" 0 "0.22202" 0 "0.001" 0 "0" 0 "1.3714e-06" 0 "2.0283" 0 "5.5" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTT28N50Q>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTT28N50Q_ 1 0 0 8 -26 0 0 "nfet" 0 "4.5041" 0 "1.0332e-06" 0 "0" 0 "0" 0 "0" 0 "0.16909" 0 "0.01" 0 "0" 0 "6.69e-06" 0 "3.1997" 0 "93" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTT50N30>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTT50N30_ 1 0 0 8 -26 0 0 "nfet" 0 "4.3691" 0 "1.0178e-06" 0 "0" 0 "0" 0 "0" 0 "0.04701" 0 "0.01" 0 "0" 0 "2.4378e-05" 0 "2.4643" 0 "130" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTT52N30P>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTT52N30P_ 1 0 0 8 -26 0 0 "nfet" 0 "4.6831" 0 "1.0315e-06" 0 "0" 0 "0" 0 "0" 0 "0.048301" 0 "0.01" 0 "0" 0 "7.6973e-06" 0 "2.4535" 0 "80" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTT60N25>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTT60N25_ 1 0 0 8 -26 0 0 "nfet" 0 "4.7113" 0 "1.0402e-06" 0 "0" 0 "0" 0 "0" 0 "0.027786" 0 "0.01" 0 "0" 0 "8.273e-06" 0 "2.4296" 0 "100" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTT64N25P>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTT64N25P_ 1 0 0 8 -26 0 0 "nfet" 0 "4.4503" 0 "1.0353e-06" 0 "0" 0 "0" 0 "0" 0 "0.45416" 0 "0.01" 0 "0" 0 "1.7759e-05" 0 "2.656" 0 "70" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTT69N30P>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTT69N30P_ 1 0 0 8 -26 0 0 "nfet" 0 "4.6767" 0 "1.0177e-06" 0 "0" 0 "0" 0 "0" 0 "0.033908" 0 "0.01" 0 "0" 0 "2.172e-05" 0 "2.434" 0 "210" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTT6N120>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTT6N120_ 1 0 0 8 -26 0 0 "nfet" 0 "4.4834" 0 "1.0381e-06" 0 "0" 0 "0" 0 "0" 0 "2.2794" 0 "0.01" 0 "0" 0 "1.5789e-07" 0 "1.7814" 0 "9.6" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTT74N20P>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTT74N20P_ 1 0 0 8 -26 0 0 "nfet" 0 "4.4028" 0 "1.065e-06" 0 "0" 0 "0" 0 "0" 0 "0.015595" 0 "0.01" 0 "0" 0 "6.858e-05" 0 "2.8922" 0 "120" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTT75N15>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTT75N15_ 1 0 0 8 -26 0 0 "nfet" 0 "4.523" 0 "1.0343e-06" 0 "0" 0 "0" 0 "0" 0 "0.0087957" 0 "0.01" 0 "0" 0 "3.4825e-06" 0 "2.5717" 0 "230" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTT82N25P>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTT82N25P_ 1 0 0 8 -26 0 0 "nfet" 0 "5.2396" 0 "1.0551e-06" 0 "0" 0 "0" 0 "0" 0 "0.024578" 0 "0.01" 0 "0" 0 "4.8163e-05" 0 "2.7915" 0 "150" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTT88N15>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTT88N15_ 1 0 0 8 -26 0 0 "nfet" 0 "4.0153" 0 "1.0543e-06" 0 "0" 0 "0" 0 "0" 0 "0.0065973" 0 "0.01" 0 "0" 0 "5.1849e-05" 0 "2.9032" 0 "180" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTT88N30P>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTT88N30P_ 1 0 0 8 -26 0 0 "nfet" 0 "4.9909" 0 "1.038e-06" 0 "0" 0 "0" 0 "0" 0 "0.025262" 0 "0.01" 0 "0" 0 "6.0116e-05" 0 "2.9503" 0 "290" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTT96N15P>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTT96N15P_ 1 0 0 8 -26 0 0 "nfet" 0 "5.304" 0 "1.0309e-06" 0 "0" 0 "0" 0 "0" 0 "0.0041028" 0 "0.01" 0 "0" 0 "7.0465e-05" 0 "3.116" 0 "86" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component IXTT96N20P>
+  <Description>
+    n-channel MOSFET
+    from ixys.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET IXTT96N20P_ 1 0 0 8 -26 0 0 "nfet" 0 "5.4346" 0 "1.0199e-06" 0 "0" 0 "0" 0 "0" 0 "0.0083511" 0 "0.01" 0 "0" 0 "4.7084e-05" 0 "2.6811" 0 "170" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component MMBF170>
+  <Description>
+    n-channel MOSFET
+    from DiodesInc_FET.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET MMBF170_ 1 0 0 8 -26 0 0 "nfet" 0 "2.1" 0 "0.0188" 0 "0" 0 "0" 0 "0.00104" 0 "0.294" 0 "0.294" 0 "0" 0 "2.5e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component TD9944>
+  <Description>
+    n-channel MOSFET
+    from supertex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET TD9944_ 1 0 0 8 -26 0 0 "nfet" 0 "1.5" 0 "2.5e-06" 0 "0" 0 "0" 0 "0" 0 "2.5" 0 "0.02" 0 "0" 0 "1e-14" 0 "1" 0 "0.059" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component TN2502>
+  <Description>
+    n-channel MOSFET
+    from mc_mosfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET TN2502_ 1 0 0 8 -26 0 0 "nfet" 0 "1.1" 0 "5.5e-06" 0 "0" 0 "0" 0 "0" 0 "0.1" 0 "0.03" 0 "0" 0 "1e-14" 0 "1" 0 "0.059" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component TN2504>
+  <Description>
+    n-channel MOSFET
+    from mc_mosfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET TN2504_ 1 0 0 8 -26 0 0 "nfet" 0 "1.1" 0 "5.5e-06" 0 "0" 0 "0" 0 "0" 0 "0.1" 0 "0.03" 0 "0" 0 "1e-14" 0 "1" 0 "0.059" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component TN2506>
+  <Description>
+    n-channel MOSFET
+    from mc_mosfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET TN2506_ 1 0 0 8 -26 0 0 "nfet" 0 "1.5" 0 "5.5e-06" 0 "0" 0 "0" 0 "0" 0 "0.23" 0 "0.02" 0 "0" 0 "1e-14" 0 "1" 0 "0.059" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component TN2510>
+  <Description>
+    n-channel MOSFET
+    from mc_mosfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET TN2510_ 1 0 0 8 -26 0 0 "nfet" 0 "1.5" 0 "5.5e-06" 0 "0" 0 "0" 0 "0" 0 "0.23" 0 "0.02" 0 "0" 0 "1e-14" 0 "1" 0 "0.059" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component TN2520>
+  <Description>
+    n-channel MOSFET
+    from mc_mosfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET TN2520_ 1 0 0 8 -26 0 0 "nfet" 0 "1.5" 0 "2.5e-06" 0 "0" 0 "0" 0 "0" 0 "2.5" 0 "0.02" 0 "0" 0 "1e-14" 0 "1" 0 "0.059" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component TN2524>
+  <Description>
+    n-channel MOSFET
+    from mc_mosfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET TN2524_ 1 0 0 8 -26 0 0 "nfet" 0 "1.5" 0 "2.5e-06" 0 "0" 0 "0" 0 "0" 0 "2.5" 0 "0.02" 0 "0" 0 "1e-14" 0 "1" 0 "0.059" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component TN2535>
+  <Description>
+    n-channel MOSFET
+    from mc_mosfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET TN2535_ 1 0 0 8 -26 0 0 "nfet" 0 "1.5" 0 "5.5e-06" 0 "0" 0 "0" 0 "0" 0 "6.5" 0 "0.205" 0 "0" 0 "1e-14" 0 "1" 0 "0.059" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component TN2540>
+  <Description>
+    n-channel MOSFET
+    from mc_mosfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET TN2540_ 1 0 0 8 -26 0 0 "nfet" 0 "1.5" 0 "5.5e-06" 0 "0" 0 "0" 0 "0" 0 "6.5" 0 "0.205" 0 "0" 0 "1e-14" 0 "1" 0 "0.059" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component TN2635>
+  <Description>
+    n-channel MOSFET
+    from mc_mosfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET TN2635_ 1 0 0 8 -26 0 0 "nfet" 0 "1.2" 0 "3.5e-06" 0 "0" 0 "0" 0 "0" 0 "2" 0 "0.07" 0 "0" 0 "1e-14" 0 "1" 0 "0.1" 0 "2.5e-06" 0>
+  </Model>
+</Component>
+
+<Component TN2640>
+  <Description>
+    n-channel MOSFET
+    from mc_mosfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET TN2640_ 1 0 0 8 -26 0 0 "nfet" 0 "1.2" 0 "3.5e-06" 0 "0" 0 "0" 0 "0" 0 "2" 0 "0.07" 0 "0" 0 "1e-14" 0 "1" 0 "0.1" 0 "2.5e-06" 0>
+  </Model>
+</Component>
+
+<Component VN0300L>
+  <Description>
+    n-channel MOSFET
+    from supertex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET VN0300L_ 1 0 0 8 -26 0 0 "nfet" 0 "1.1" 0 "5.5e-06" 0 "0" 0 "0" 0 "0" 0 "0.1" 0 "0.03" 0 "0" 0 "1e-14" 0 "1" 0 "0.059" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component VN1206L>
+  <Description>
+    n-channel MOSFET
+    from supertex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET VN1206L_ 1 0 0 8 -26 0 0 "nfet" 0 "1.5" 0 "5.5e-06" 0 "0" 0 "0" 0 "0" 0 "0.23" 0 "0.02" 0 "0" 0 "1e-14" 0 "1" 0 "0.059" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component VN2406>
+  <Description>
+    n-channel MOSFET
+    from mc_mosfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET VN2406_ 1 0 0 8 -26 0 0 "nfet" 0 "1.65" 0 "2.5e-06" 0 "0" 0 "0" 0 "0" 0 "2.5" 0 "0.02" 0 "0" 0 "1e-14" 0 "1" 0 "0.059" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component VN2406L>
+  <Description>
+    n-channel MOSFET
+    from supertex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET VN2406L_ 1 0 0 8 -26 0 0 "nfet" 0 "1.65" 0 "2.5e-06" 0 "0" 0 "0" 0 "0" 0 "2.5" 0 "0.02" 0 "0" 0 "1e-14" 0 "1" 0 "0.059" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component VN2410L>
+  <Description>
+    n-channel MOSFET
+    from supertex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET VN2410L_ 1 0 0 8 -26 0 0 "nfet" 0 "1.65" 0 "2.5e-06" 0 "0" 0 "0" 0 "0" 0 "2.5" 0 "0.02" 0 "0" 0 "1e-14" 0 "1" 0 "0.059" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component VN3205>
+  <Description>
+    n-channel MOSFET
+    from supertex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET VN3205_ 1 0 0 8 -26 0 0 "nfet" 0 "1.1" 0 "7.5e-06" 0 "0" 0 "0" 0 "0" 0 "0.07" 0 "0.03" 0 "0" 0 "1e-14" 0 "1" 0 "0.17" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component VN3515L>
+  <Description>
+    n-channel MOSFET
+    from supertex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET VN3515L_ 1 0 0 8 -26 0 0 "nfet" 0 "1.4" 0 "5.5e-06" 0 "0" 0 "0" 0 "0" 0 "6.5" 0 "0.205" 0 "0" 0 "1e-14" 0 "1" 0 "0.059" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component VN4012>
+  <Description>
+    n-channel MOSFET
+    from mc_mosfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET VN4012_ 1 0 0 8 -26 0 0 "nfet" 0 "1.4" 0 "5.5e-06" 0 "0" 0 "0" 0 "0" 0 "6.5" 0 "0.205" 0 "0" 0 "1e-14" 0 "1" 0 "0.059" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component VN4012L>
+  <Description>
+    n-channel MOSFET
+    from supertex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_MOSFET VN4012L_ 1 0 0 8 -26 0 0 "nfet" 0 "1.4" 0 "5.5e-06" 0 "0" 0 "0" 0 "0" 0 "6.5" 0 "0.205" 0 "0" 0 "1e-14" 0 "1" 0 "0.059" 0 "2e-06" 0>
+  </Model>
+</Component>
+

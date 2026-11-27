@@ -11,9 +11,9 @@ constexpr int kPictureSize = 192;  // pixels; drawn smaller, so it stays sharp
 std::string PartPictures::lookOf(const CatalogEntry& e) {
   const bool marked = e.category == "Zener diodes" || e.category == "Schottky diodes";
   const bool coloured = e.kind == PartKind::Led || e.kind == PartKind::Diode;
-  return TextFormat("%d/%d/%d/%06x/%d/%d/%d/%d%d%d", int(e.kind), int(e.device), int(e.isFet() && e.fet.pChannel),
+  return TextFormat("%d/%d/%d/%06x/%d/%d/%d/%d%d%d/%s", int(e.kind), int(e.device), int(e.isFet() && e.fet.pChannel),
                     coloured ? e.color : 0u, int(marked), int(e.chip), e.kind == PartKind::Chip ? e.pinCount : 0,
-                    int(e.momentary), int(e.sounder), int(e.sensor));
+                    int(e.momentary), int(e.sounder), int(e.sensor), e.shape.c_str());
 }
 
 void PartPictures::render(const std::string& key, float lookAtY, float away, const std::function<void(shapes::Painter&)>& draw) {
@@ -40,11 +40,32 @@ void PartPictures::ensure(const Catalog& catalog) {
   using P = shapes::Painter;
   // Leg positions for a long part, and for a three-legged one.
   const Vector3 a2 = {-2.2f, 0, 0}, b2 = {2.2f, 0, 0}, a1 = {-1, 0, 0}, m1 = {0, 0, 0}, b1 = {1, 0, 0};
-  if (!pictures_.count("wire")) render("wire", 1.2f, 9.5f, [&](P& s) { s.wire(a2, b2, shapes::wireColor(0)); });
+  if (!pictures_.count("wire")) render("wire", 1.2f, 9.5f, [&](P& s) { s.wire(a2, b2, shapes::wireColor(2)); });
 
   for (const CatalogEntry& e : catalog.entries()) {
     const std::string key = lookOf(e);
     if (pictures_.count(key)) continue;
+    if (!e.shape.empty()) {
+      // Drawn by shape, whatever the kind. Legs in a row, centred, running left to right.
+      std::vector<Vector3> row;
+      for (int i = 0; i < e.pins(); ++i) row.push_back({float(i) - (e.pins() - 1) / 2.0f, 0.0f, 0.0f});
+      if (e.shape == "servo") render(key, 2.2f, 15.0f, [&](P& s) { s.servo(row, 55.0f); });
+      else if (e.shape == "hcsr04") render(key, 2.2f, 17.0f, [&](P& s) { s.ultrasonic(row); });
+      else if (e.shape == "lcd") render(key, 4.0f, 36.0f, [&](P& s) { s.lcd(row, true); });
+      else if (e.shape == "pir") render(key, 1.3f, 11.0f, [&](P& s) { s.motionSensor(row, false); });
+      else if (e.shape == "slide") render(key, 0.8f, 8.0f, [&](P& s) { s.slideSwitch(row, false); });
+      else if (e.shape == "tilt") render(key, 1.2f, 7.5f, [&](P& s) { s.tiltSwitch({-1.0f, 0, 0}, {1.0f, 0, 0}, false); });
+      else if (e.shape == "joystick") render(key, 1.8f, 15.0f, [&](P& s) { s.joystick(row, 0.5f, false); });
+      else if (e.shape == "7805") render(key, 2.0f, 11.0f, [&](P& s) { s.powerTransistor(b1, m1, a1); });
+      else if (e.shape == "tmp36") render(key, 1.2f, 7.5f, [&](P& s) { s.transistor(a1, m1, b1); });
+      else if (e.shape == "nano") {
+        std::vector<Vector3> pins;  // as a chip's: pin 1 front left, the far row back again
+        const int half = e.pinCount / 2;
+        for (int i = 0; i < e.pinCount; ++i) pins.push_back({(i < half ? i : e.pinCount - 1 - i) - (half - 1) / 2.0f, 0.0f, i < half ? 3.0f : -3.0f});
+        render(key, 0.8f, 36.0f, [&](P& s) { s.nano(pins, true, false); });
+      }
+      if (pictures_.count(key)) continue;
+    }
     switch (e.kind) {
       case PartKind::Resistor: render(key, 0.6f, 8.5f, [&](P& s) { s.resistor(a2, b2, e.value); }); break;
       case PartKind::Diode: render(key, 0.6f, 8.5f, [&](P& s) { s.diode(a2, b2, e.color, false); }); break;

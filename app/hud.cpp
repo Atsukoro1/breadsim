@@ -10,140 +10,48 @@
 using namespace bsim;
 using namespace ui;
 
-namespace {
-constexpr float kSlotSize = 66.0f, kSlotGap = 8.0f, kToolGap = 14.0f;  // a wider gap after the three tools
-}
-
-// ---- layout -----------------------------------------------------------------
-
-Rectangle Hud::slotRect(int i) const {
-  const float W = float(GetScreenWidth()), H = float(GetScreenHeight());
-  const float total = Editor::kSlots * kSlotSize + (Editor::kSlots - 1) * kSlotGap + kToolGap;
-  const float x = (W - total) / 2 + i * (kSlotSize + kSlotGap) + (i >= Editor::kFirstPartSlot ? kToolGap : 0.0f);
-  return {x, H - kSlotSize - 18.0f, kSlotSize, kSlotSize};
-}
-
-Rectangle Hud::hotbarRect() const {
-  const Rectangle a = slotRect(0), b = slotRect(Editor::kSlots - 1);
-  return {a.x - 10, a.y - 10, b.x + b.width - a.x + 20, kSlotSize + 20};
-}
-
 void Hud::label(const char* s, float x, float y, float size, Color c, bool heavy) const {
   g_.text(s, x + 1.5f, y + 1.5f, size, kShadow, heavy);
   g_.text(s, x, y, size, c, heavy);
 }
 
-// ---- hotbar -----------------------------------------------------------------
+// ---- status bar and notices -------------------------------------------------
 
-void Hud::drawToolGlyph(Tool tool, Rectangle slot) const {
-  const float cx = slot.x + slot.width / 2, cy = slot.y + slot.height / 2;
-  if (tool == Tool::Select) {
-    // Cursor arrow. Both windings, so it is never culled.
-    const Vector2 tip = {cx - 9, cy - 13};
-    DrawTriangle(tip, {tip.x, tip.y + 24}, {tip.x + 17, tip.y + 15}, kText);
-    DrawTriangle(tip, {tip.x + 17, tip.y + 15}, {tip.x, tip.y + 24}, kText);
-    DrawLineEx({tip.x + 6, tip.y + 16}, {tip.x + 13, tip.y + 28}, 4.5f, kText);
-  } else if (tool == Tool::Erase) {
-    const Color red = {240, 86, 76, 255};
-    DrawLineEx({cx - 12, cy - 12}, {cx + 12, cy + 12}, 5.0f, red);
-    DrawLineEx({cx - 12, cy + 12}, {cx + 12, cy - 12}, 5.0f, red);
-  }
-}
+void Hud::drawStatus(const Camera3D& camera, bool mouseOverHud) const {
+  const float W = float(GetScreenWidth()), H = float(GetScreenHeight()), y = H - kStatusBar;
+  DrawRectangleRec({0, y, W, kStatusBar}, kPanel);
+  DrawRectangleRec({0, y, W, 1}, kPanelEdge);
 
-void Hud::drawHotbar(bool highlightHover) const {
-  for (int i = 0; i < Editor::kSlots; ++i) {
-    const Slot& slot = editor_.slots[i];
-    Rectangle r = slotRect(i);
-    const bool held = i == editor_.activeSlot, over = hot(r) && highlightHover;
-    if (held) r = {r.x - 4, r.y - 10, r.width + 8, r.height + 8};  // the held slot stands proud
-    fillRound({r.x + 2, r.y + 4, r.width, r.height}, 10, {0, 0, 0, 110});
-    fillRound(r, 10, held ? Color{40, 42, 52, 240} : kSlot);
-    strokeRound(r, 10, held ? 3.0f : 2.0f, held ? kGold : over ? Color{160, 166, 180, 255} : kSlotEdge);
-
-    const Rectangle picture = {r.x + 5, r.y + 5, r.width - 10, r.height - 10};
-    if (slot.tool == Tool::Place) {
-      if (const CatalogEntry* e = model_.catalog().find(slot.entry)) pictures_.draw(*e, picture);
-    } else if (slot.tool == Tool::Wire) {
-      pictures_.drawWire(picture);
-    } else {
-      drawToolGlyph(slot.tool, r);
+  // Right: the hole under the cursor, the part count, the frame rate.
+  std::string right = TextFormat("%d parts     %d fps", int(model_.parts().size()), GetFPS());
+  if (!mouseOverHud)
+    if (const auto hole = pick::holeAt(model_, camera, GetMousePosition())) {
+      const auto volts = model_.holeVoltage(*hole);
+      right = format::upper(holeToText(*hole)) + (volts ? TextFormat("   %.2f V", *volts) : "   not connected") + "          " + right;
     }
-    label(TextFormat("%d", (i + 1) % 10), r.x + 6, r.y + 3, 13, held ? kGold : kDim, true);
-  }
+  const float rightWidth = g_.width(right.c_str(), 12);
+  g_.text(right.c_str(), W - 12 - rightWidth, y + 6, 12, kDim);
 
-  // What is in hand, and what to do with it.
-  const float W = float(GetScreenWidth());
-  const std::string name = g_.fit(editor_.slotName(editor_.slots[editor_.activeSlot]), 18, W - 60, true);
-  const std::string hint = g_.fit(editor_.hint(), 13, W - 40);
-  const float y = slotRect(0).y - 58;
-  label(name.c_str(), (W - g_.width(name.c_str(), 18, true)) / 2, y, 18, kText, true);
-  label(hint.c_str(), (W - g_.width(hint.c_str(), 13)) / 2, y + 24, 13, kDim);
-}
-
-// ---- gauges and notices -----------------------------------------------------
-
-void Hud::drawBattery() const {
-  const float x = 18, y = 16;
-  const double amps = std::fabs(model_.batteryCurrent());
-  const Color tone = amps > 1.0 ? kWarn : amps > 0.1 ? kGold : kGood;
-  fillRound({x + 2, y + 3, 250, 54}, 10, {0, 0, 0, 100});
-  fillRound({x, y, 250, 54}, 10, kSlot);
-  strokeRound({x, y, 250, 54}, 10, 2.0f, kSlotEdge);
-  // Battery picture.
-  fillRound({x + 12, y + 14, 36, 26}, 4, {60, 64, 76, 255});
-  DrawRectangleRec({x + 48, y + 21, 4, 12}, {60, 64, 76, 255});
-  fillRound({x + 15, y + 17, 30, 20}, 3, tone);
-  g_.text("9V", x + 20, y + 20, 13, {20, 22, 28, 255}, true);
-  g_.text(format::amps(model_.batteryCurrent()).c_str(), x + 64, y + 9, 17, kText, true);
-  // Load meter: 10 uA at the left to 10 A at the right, on a log scale.
-  const float level = float(std::clamp((std::log10(std::max(amps, 1e-5)) + 5.0) / 6.0, 0.0, 1.0));
-  for (int i = 0; i < 18; ++i)
-    fillRound({x + 64 + 10.0f * i, y + 34, 7, 10}, 2, i < int(level * 18.0f + 0.5f) ? tone : Color{58, 62, 74, 255});
-}
-
-void Hud::drawCorner(bool showCurrent, bool soundOn, bool scopeOn) const {
-  const float W = float(GetScreenWidth()), H = float(GetScreenHeight());
-  const char* stats = TextFormat("%d parts    %.1f s    %d fps", int(model_.parts().size()), model_.time(), GetFPS());
-  label(stats, W - 18 - g_.width(stats, 13), 18, 13, kDim);
-  const char* flow = showCurrent ? "C   current flow on" : "C   current flow off";
-  label(flow, W - 18 - g_.width(flow, 13), 38, 13, showCurrent ? kGold : kDim);
-  const char* scope = scopeOn ? "O   scope on" : "O   scope";
-  const float scopeWidth = g_.width(scope, 13);
-  label(scope, W - 18 - scopeWidth, 58, 13, scopeOn ? kGold : kDim);
-  if (model_.hasSounders()) {  // only worth a mention when something on the bench can make a noise
-    const char* sound = soundOn ? "M   sound on" : "M   sound off";
-    label(sound, W - 18 - scopeWidth - 22 - g_.width(sound, 13), 58, 13, soundOn ? kGold : kDim);
-  }
-
-  // Key reminders either side of the hotbar, where there is room for them.
-  const float left = slotRect(0).x - 22, right = slotRect(Editor::kSlots - 1).x + kSlotSize + 22;
-  const char* parts = "Tab   parts";
-  const char* readings = "Alt   readings";
-  const char* saving = "F5   save      F9   load";
-  if (left - g_.width(readings, 13) > 8) {
-    label(parts, left - g_.width(parts, 13), H - 62, 13, kDim);
-    label(readings, left - g_.width(readings, 13), H - 40, 13, kDim);
-  }
-  if (right + g_.width(saving, 13) < W - 8) {
-    label(saving, right, H - 62, 13, kDim);
-    label("Esc   menu", right, H - 40, 13, kDim);
-  }
+  // Left: the tool in hand and what to do with it.
+  const std::string tool = editor_.slotName(editor_.slots[editor_.activeSlot]);
+  g_.text(tool.c_str(), 12, y + 6, 12, kText, true);
+  const float x = 12 + g_.width(tool.c_str(), 12, true) + 14;
+  g_.text(g_.fit(editor_.hint(), 12, W - x - rightWidth - 40).c_str(), x, y + 6, 12, kDim);
 }
 
 void Hud::drawNotices(const Toast& toast) const {
-  const float W = float(GetScreenWidth());
-  float y = 22;
+  const Rectangle view = viewport();
+  float y = view.y + 10;
   auto banner = [&](const std::string& full, Color c) {
-    const std::string s = g_.fit(full, 15, W - 620, true);  // keep clear of the battery gauge and the corner text
-    const float w = g_.width(s.c_str(), 15, true) + 44, x = (W - w) / 2;
-    fillRound({x + 2, y + 3, w, 36}, 18, {0, 0, 0, 110});
-    fillRound({x, y, w, 36}, 18, {16, 18, 24, 240});
-    strokeRound({x, y, w, 36}, 18, 2.0f, c);
-    DrawCircleV({x + 18, y + 18}, 5.0f, c);
-    g_.text(s.c_str(), x + 32, y + 10, 15, kText, true);
-    y += 44;
+    const std::string s = g_.fit(full, 13, view.width - 80, true);
+    const float w = g_.width(s.c_str(), 13, true) + 36, x = view.x + (view.width - w) / 2;
+    fillRound({x, y, w, 28}, 6, {22, 24, 30, 244});
+    strokeRound({x, y, w, 28}, 6, 1.0f, c);
+    DrawCircleV({x + 14, y + 14}, 4.0f, c);
+    g_.text(s.c_str(), x + 26, y + 7, 13, kText, true);
+    y += 34;
   };
-  if (model_.batteryCurrent() > 1.0) banner(TextFormat("Short circuit!  The battery is pushing %.1f A", model_.batteryCurrent()), kWarn);
+  if (model_.batteryCurrent() > 1.0) banner(TextFormat("Short circuit: the battery is pushing %.1f A", model_.batteryCurrent()), kWarn);
   const auto burnt = std::count_if(model_.parts().begin(), model_.parts().end(), [](const Part& p) { return p.burnt; });
   if (burnt > 0) banner("A part burnt out.  Too much current: remove it and add a resistor", kWarn);
   if (model_.failedSteps() > 0) banner(TextFormat("%d solver steps failed", model_.failedSteps()), kWarn);
@@ -154,7 +62,7 @@ void Hud::drawNotices(const Toast& toast) const {
 
 std::string Hud::titleOf(const Part& p) const {
   const CatalogEntry* e = model_.entryOf(p);
-  if (!e) return "Wire";
+  if (!e) return std::string("Wire  ") + kWireColorNames[p.color];
   if (p.kind == PartKind::Sensor) return e->label + "  " + e->sensorReading(p.position);
   const bool hasValue = p.kind == PartKind::Resistor || p.kind == PartKind::Capacitor || p.kind == PartKind::Potentiometer;
   return hasValue ? e->label + "  " + format::value(g_, p) : e->label;
@@ -166,6 +74,20 @@ Hud::Readings Hud::readingsOf(const Part& p) const {
   const double i = model_.current(p.id), v = model_.voltage(p.id);
   auto add = [&](const char* name, const std::string& value) { out.push_back({name, value}); };
   auto volts = [](double x) { return std::string(TextFormat("%.2f V", x)); };
+  // Modules (a servo, a distance sensor, a display): what they are doing, then every leg by name.
+  if (e && (e->isModule() || e->legs > 0)) {
+    const std::string state = model_.chipState(p.id);
+    if (!state.empty()) add("Now", state);
+    if (p.kind == PartKind::Sensor) add("Sees", e->sensorReading(p.position));
+    if (p.kind == PartKind::Switch) add("State", p.closed ? "on" : "off");
+    for (const std::string& line : model_.displayText(p.id)) add("Shows", "\"" + line + "\"");
+    const std::vector<double> pinVolts = model_.pinVoltages(p.id);
+    for (size_t k = 0; k < pinVolts.size(); ++k) {
+      const std::string name = k < e->pinNames.size() ? e->pinNames[k] : "";
+      add(TextFormat("%d  %s", int(k) + 1, name.c_str()), volts(pinVolts[k]));
+    }
+    return out;
+  }
   switch (p.kind) {
     case PartKind::Wire: add("Current", format::amps(i)); break;
     case PartKind::Resistor:
@@ -240,8 +162,8 @@ Hud::Readings Hud::readingsOf(const Part& p) const {
       auto pinName = [&](int pin) { return pin <= int(e->pinNames.size()) ? e->pinNames[pin - 1] : std::string(); };
       for (int row = 0; row < half; ++row) {
         const int left = row + 1, right = n - row;
-        out.push_back({TextFormat("%d %s  %.1f V", left, pinName(left).c_str(), v[left - 1]),
-                       TextFormat("%.1f V  %s %d", v[right - 1], pinName(right).c_str(), right)});
+        out.push_back({TextFormat("%2d %-6.6s %4.1f", left, pinName(left).c_str(), v[left - 1]),
+                       TextFormat("%4.1f %6.6s %2d", v[right - 1], pinName(right).c_str(), right)});
       }
       break;
     }
@@ -250,77 +172,6 @@ Hud::Readings Hud::readingsOf(const Part& p) const {
 }
 
 // ---- floating tags ----------------------------------------------------------
-
-void Hud::sample() {
-  if (historyOf_ != editor_.selected) {
-    historyOf_ = editor_.selected;
-    historyV_.clear();
-    historyI_.clear();
-  }
-  if (!editor_.selectedPart()) return;
-  historyV_.push_back(float(model_.voltage(editor_.selected)));
-  historyI_.push_back(float(model_.current(editor_.selected) * 1e3));
-  if (int(historyV_.size()) > kHistory) {
-    historyV_.erase(historyV_.begin());
-    historyI_.erase(historyI_.begin());
-  }
-}
-
-void Hud::drawTrace(Rectangle r) const {
-  fillRound(r, 5, {0, 0, 0, 120});
-  DrawRectangleRec({r.x, r.y + r.height / 2, r.width, 1}, {255, 255, 255, 30});
-  // Each trace is scaled to its own peak.
-  auto trace = [&](const std::vector<float>& data, Color c) {
-    if (data.size() < 2) return;
-    float peak = 1e-9f;
-    for (float v : data) peak = std::max(peak, std::fabs(v));
-    const float mid = r.y + r.height / 2, scale = (r.height / 2 - 4) / peak;
-    for (size_t i = 1; i < data.size(); ++i)
-      DrawLineEx({r.x + r.width * float(i - 1) / float(kHistory - 1), mid - data[i - 1] * scale},
-                 {r.x + r.width * float(i) / float(kHistory - 1), mid - data[i] * scale}, 1.6f, c);
-  };
-  trace(historyV_, {120, 200, 255, 255});
-  trace(historyI_, kGold);
-}
-
-void Hud::drawSelectedTag(const Camera3D& camera) const {
-  const Part* p = editor_.selectedPart();
-  if (!p) return;
-  const float W = float(GetScreenWidth()), H = float(GetScreenHeight());
-  const Vector2 anchor = GetWorldToScreen(pick::crown(*p), camera);
-  const Readings lines = readingsOf(*p);
-  const std::string title = g_.fit(titleOf(*p), 17, 320, true);
-  const bool adjustable = p->kind == PartKind::Resistor || p->kind == PartKind::Capacitor || p->kind == PartKind::Potentiometer ||
-                          p->kind == PartKind::Sensor;
-  const bool pushButton = p->kind == PartKind::Switch && model_.entryOf(*p)->momentary;
-  const std::string keys = std::string(adjustable ? "[  ]  change    " : "") +
-                           (pushButton ? "hold it, or Space    " : p->kind == PartKind::Switch ? "Space  toggle    " : "") +
-                           (p->kind == PartKind::Transistor ? "R  swap legs    " : "") +
-                           (p->kind == PartKind::Chip && model_.entryOf(*p)->chip == ChipType::Microcontroller ? "E  program    " : "") + "Del  remove";
-
-  // Size the plate to its widest line.
-  float w = std::max(g_.width(title.c_str(), 17, true), g_.width(keys.c_str(), 12)) + 28;
-  for (const auto& [name, value] : lines) w = std::max(w, g_.width(name.c_str(), 13) + g_.width(value.c_str(), 14, true) + 52);
-  w = std::max(w, 190.0f);
-  const float h = 40 + 21.0f * float(lines.size()) + 46 + 26;
-  Rectangle box = {anchor.x + 46, anchor.y - h - 30, w, h};
-  box.x = std::clamp(box.x, 10.0f, W - w - 10);
-  box.y = std::clamp(box.y, 84.0f, std::max(84.0f, H - h - 150));  // below the corner text, above the hotbar
-
-  DrawLineEx(anchor, {box.x + 14, box.y + h}, 2.0f, kGold);  // leader line
-  DrawCircleV(anchor, 4.0f, kGold);
-  fillRound(box, 9, kTag);
-  strokeRound(box, 9, 2.0f, kGold);
-  g_.text(title.c_str(), box.x + 14, box.y + 10, 17, kText, true);
-  float y = box.y + 38;
-  for (const auto& [name, value] : lines) {
-    g_.text(name.c_str(), box.x + 14, y + 1, 13, kDim);
-    g_.text(value.c_str(), box.x + w - 14 - g_.width(value.c_str(), 14, true), y, 14, kText, true);
-    y += 21;
-  }
-  drawTrace({box.x + 12, y + 4, w - 24, 36});
-  g_.text(keys.c_str(), box.x + 14, box.y + h - 22, 12, kDim);
-}
 
 void Hud::drawNameTag(const Part& p, const Camera3D& camera, bool withCurrent) const {
   const Vector2 at = GetWorldToScreen(pick::crown(p), camera);
@@ -350,7 +201,76 @@ void Hud::drawNameTags(const Camera3D& camera, bool mouseOverHud) const {
     const float w = g_.width(s.c_str(), 13, true) + 16;
     fillRound({mouse.x + 18, mouse.y + 14, w, 22}, 6, {16, 18, 24, 215});
     g_.text(s.c_str(), mouse.x + 26, mouse.y + 18, 13, kText, true);
-  } else if (const Part* p = model_.find(pick::hitAt(model_, camera, mouse).id); p && p->id != editor_.selected) {
-    drawNameTag(*p, camera, false);
+  } else if (const Part* p = model_.find(pick::hitAt(model_, camera, mouse).id)) {
+    const bool onPin = drawPinTag(*p, camera, mouse);
+    if (!onPin && p->id != editor_.selected) drawNameTag(*p, camera, false);
+  } else if (showVoltage) {
+    // Nothing but board under the cursor: what the voltage view's colour there stands for.
+    if (const auto hole = pick::holeAt(model_, camera, mouse)) {
+      const auto volts = model_.holeVoltage(*hole);
+      cursorTag(format::upper(holeToText(*hole)) + (volts ? TextFormat("   %.2f V", *volts) : "   not connected"), mouse);
+    }
   }
+}
+
+void Hud::cursorTag(const std::string& s, Vector2 mouse) const {
+  const float w = g_.width(s.c_str(), 13, true) + 16;
+  fillRound({mouse.x + 18, mouse.y + 14, w, 22}, 6, {16, 18, 24, 225});
+  g_.text(s.c_str(), mouse.x + 26, mouse.y + 18, 13, kText, true);
+}
+
+bool Hud::drawPinTag(const Part& p, const Camera3D& camera, Vector2 mouse) const {
+  if (p.kind != PartKind::Chip && p.kind != PartKind::Transistor) return false;
+  int nearest = -1;
+  float best = 16.0f;  // pixels
+  for (int i = 0; i < int(p.pins.size()); ++i) {
+    const Vector3 at = {float(BoardModel::x(p.pins[i])), 0.25f, float(BoardModel::z(p.pins[i]))};
+    const Vector2 s = GetWorldToScreen(at, camera);
+    const float d = std::hypot(s.x - mouse.x, s.y - mouse.y);
+    if (d < best) best = d, nearest = i;
+  }
+  if (nearest < 0) return false;
+  const CatalogEntry* e = model_.entryOf(p);
+  std::string text;
+  if (p.kind == PartKind::Chip) {
+    const std::vector<double> v = model_.pinVoltages(p.id);
+    const std::string name = nearest < int(e->pinNames.size()) ? e->pinNames[nearest] : "";
+    text = TextFormat("pin %d   %s", nearest + 1, name.c_str());
+    if (nearest < int(v.size())) text += TextFormat("   %.2f V", v[nearest]);
+  } else {
+    const std::string pinout = model_.pinoutOf(p);
+    const char letter = nearest < int(pinout.size()) ? pinout[nearest] : '?';
+    const char* name = letter == 'C' ? "collector" : letter == 'B' ? "base" : letter == 'E' ? "emitter" :
+                       letter == 'D' ? "drain" : letter == 'G' ? "gate" : letter == 'S' ? "source" : "leg";
+    text = TextFormat("%s   %.2f V", name, model_.legVoltages(p.id)[nearest]);
+  }
+  cursorTag(text, mouse);
+  return true;
+}
+
+void Hud::drawWarnings(const Camera3D& camera) const {
+  for (const Part& p : model_.parts()) {
+    if (!p.burnt) continue;
+    const Vector2 at = GetWorldToScreen(pick::crown(p), camera);
+    const char* text = "burnt out";
+    const float w = g_.width(text, 12, true) + 34;
+    const Rectangle r = {at.x - w / 2, at.y - 34, w, 22};
+    fillRound(r, 11, {70, 22, 16, 235});
+    strokeRound(r, 11, 1.5f, kWarn);
+    DrawCircleV({r.x + 12, r.y + 11}, 7.0f, kWarn);
+    g_.text("!", r.x + 10, r.y + 4, 13, {40, 12, 8, 255}, true);
+    g_.text(text, r.x + 24, r.y + 5, 12, kText, true);
+  }
+}
+
+void Hud::drawVoltageScale() const {
+  const Rectangle view = viewport();
+  const float w = 190, h = 24, x = view.x + 10, y = view.y + view.height - h - 10;
+  fillRound({x, y, w, h}, 5, {22, 24, 30, 236});
+  strokeRound({x, y, w, h}, 5, 1.0f, kPanelEdge);
+  g_.text("0 V", x + 8, y + 6, 12, kDim, true);
+  const float left = x + 36, right = x + w - 36;
+  for (int i = 0; i < 40; ++i)
+    DrawRectangleRec({left + (right - left) * float(i) / 40.0f, y + 8, (right - left) / 40.0f + 1.0f, 8}, voltColor(9.0 * i / 39.0));
+  g_.text("9 V", x + w - 30, y + 6, 12, kDim, true);
 }

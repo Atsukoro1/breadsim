@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cmath>
 
+#include "bsim/board/value_text.hpp"
 #include "format.hpp"
 #include "picking.hpp"
 
@@ -21,6 +22,8 @@ void Editor::selectSlot(int i) {
   tool = slots[activeSlot].tool;
   placing = slots[activeSlot].entry;
   first.reset();
+  carry_ = {};
+  typing.reset();
   slotChangedAt = GetTime();
 }
 
@@ -37,7 +40,7 @@ void Editor::equip(const std::string& entry) {
 }
 
 std::string Editor::slotName(const Slot& s) const {
-  if (s.tool == Tool::Select) return "Hand";
+  if (s.tool == Tool::Select) return "Select";
   if (s.tool == Tool::Wire) return "Jumper wire";
   if (s.tool == Tool::Erase) return "Eraser";
   const CatalogEntry* e = model_.catalog().find(s.entry);
@@ -56,11 +59,19 @@ const char* Editor::hint() const {
   if (tool == Tool::Select && selectedPart() && selectedPart()->kind == PartKind::Chip &&
       model_.entryOf(*selectedPart())->chip == ChipType::Microcontroller)
     return "Press E to read and change its program.  Drag to move it";
+  if (tool == Tool::Select && selectedPart() && selectedPart()->kind == PartKind::Sensor)
+    return "Press [ or ] to change what it senses.  Drag to move it";
+  if (tool == Tool::Select && selectedPart() && selectedPart()->kind == PartKind::Switch && !isPushButton(selectedPart()))
+    return "Click it or press Space to work it.  Drag to move it";
   if (tool == Tool::Select)
     return selected >= 0 ? "Drag to move it, or drag one end to move that leg"
                          : "Click a part.  Drag it to move it.  Drag the bench to look around";
   if (tool == Tool::Erase) return "Click a part to remove it";
   if (first) return "Now click the hole for the other end.  Green fits, red does not";
+  // Modules stand on a row of legs: long ones go down with one click, three-legged ones by their two ends.
+  if (const CatalogEntry* e = tool == Tool::Place ? model_.catalog().find(placing) : nullptr; e && e->legs > 0)
+    return e->legs >= 4 ? "Click the hole for its first leg.  The other legs follow along the row to the right"
+                        : "Click the hole for the first leg, then the hole two along for the third";
   switch (placingKind()) {
     case PartKind::Led:
     case PartKind::Diode: return "Click the hole for the + leg, then the hole for the - leg";
@@ -79,6 +90,10 @@ const char* Editor::hint() const {
 void Editor::nudge(int direction) {
   const Part* p = selectedPart();
   if (!p) return;
+  if (p->kind == PartKind::Wire) {
+    model_.setColor(p->id, p->color + direction);
+    return;
+  }
   if (p->kind == PartKind::Potentiometer || p->kind == PartKind::Sensor) {
     model_.setPosition(p->id, p->position + 0.05 * direction);
     return;
@@ -97,6 +112,61 @@ void Editor::removeSelected() {
   selected = -1;
 }
 
+void Editor::flipSelected() {
+  const Part* p = selectedPart();
+  if (p && p->pins.size() == 2) model_.move(p->id, p->b, p->a);
+}
+
+void Editor::duplicateSelected() {
+  const Part* p = selectedPart();
+  if (!p) return;
+  Carry carry{true, p->value, p->position, p->color, p->code, p->pinout};
+  if (p->kind == PartKind::Wire) selectSlot(1);
+  else equip(p->model);
+  carry_ = carry;  // after the slot change, which forgets the last one
+}
+
+void Editor::applyCarry(int id) {
+  const Part* p = model_.find(id);
+  if (!carry_.active || !p) return;
+  if (p->kind == PartKind::Wire) model_.setColor(id, carry_.color);
+  model_.setValue(id, carry_.value);
+  model_.setPosition(id, carry_.position);
+  if (!carry_.pinout.empty()) model_.setPinout(id, carry_.pinout);
+  if (!carry_.code.empty() && carry_.code != p->code) model_.setCode(id, carry_.code);
+}
+
+// ---- typing a value ---------------------------------------------------------
+
+void Editor::beginTyping() {
+  const Part* p = selectedPart();
+  if (!p || (p->kind != PartKind::Resistor && p->kind != PartKind::Capacitor && p->kind != PartKind::Potentiometer)) return;
+  while (GetCharPressed() > 0) {}
+  typing = "";
+}
+
+std::optional<double> Editor::typedValue() const {
+  const Part* p = selectedPart();
+  return typing && p ? parseValue(*typing, p->kind) : std::nullopt;
+}
+
+void Editor::handleTyping() {
+  if (!typing || !selectedPart()) {
+    typing.reset();
+    return;
+  }
+  for (int c = GetCharPressed(); c > 0; c = GetCharPressed())
+    if (c >= 32 && c < 127 && typing->size() < 12) *typing += char(c);
+  if ((IsKeyPressed(KEY_BACKSPACE) || IsKeyPressedRepeat(KEY_BACKSPACE)) && !typing->empty()) typing->pop_back();
+  if (IsKeyPressed(KEY_ESCAPE)) typing.reset();
+  if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_KP_ENTER)) {
+    if (const auto value = typedValue()) {
+      model_.setValue(selected, *value);
+      typing.reset();
+    }
+  }
+}
+
 // ---- switches ---------------------------------------------------------------
 
 bool Editor::isPushButton(const Part* p) const {
@@ -105,6 +175,12 @@ bool Editor::isPushButton(const Part* p) const {
 
 void Editor::switchKeyDown() {
   const Part* sw = selectedPart();
+  // A selected joystick's button is worked like a push button.
+  if (sw && sw->kind != PartKind::Switch && model_.entryOf(*sw) && model_.entryOf(*sw)->hasContact()) {
+    keyButton_ = sw->id;
+    model_.setClosed(sw->id, true);
+    return;
+  }
   if (!sw || sw->kind != PartKind::Switch) {
     sw = nullptr;
     for (const Part& p : model_.parts())
@@ -150,6 +226,7 @@ void Editor::click(const Camera3D& camera, Vector2 mouse) {
     return;
   }
   if (tool == Tool::Select) {
+    typing.reset();
     selected = pick::hitAt(model_, camera, mouse).id;
     // Clicking a switch flips it. (A push button is worked by holding, not clicking.)
     if (const Part* p = selectedPart(); p && p->kind == PartKind::Switch && !isPushButton(p)) model_.setClosed(p->id, !p->closed);
@@ -160,7 +237,10 @@ void Editor::click(const Camera3D& camera, Vector2 mouse) {
   // A chip goes down with one click: it sits across the gap, pin 1 in the clicked row.
   if (tool == Tool::Place)
     if (const auto ends = model_.chipEnds(placing, *hole)) {
-      if (const int id = model_.place(placing, ends->first, ends->second); id >= 0) selected = id;
+      if (const int id = model_.place(placing, ends->first, ends->second); id >= 0) {
+        selected = id;
+        applyCarry(id);
+      }
       return;
     }
   // Anything else: the first click picks one end, the second the other.
@@ -172,6 +252,7 @@ void Editor::click(const Camera3D& camera, Vector2 mouse) {
   const int id = tool == Tool::Wire ? model_.place(PartKind::Wire, *first, *hole) : model_.place(placing, *first, *hole);
   if (id >= 0) {
     selected = id;
+    applyCarry(id);
     first.reset();
   }
 }
@@ -220,5 +301,6 @@ void Editor::reset() {
   selected = -1;
   dragId = -1;
   heldButton_ = keyButton_ = -1;
+  typing.reset();
   first.reset();
 }

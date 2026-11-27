@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <map>
 
 #include "format.hpp"
 #include "style.hpp"
@@ -11,16 +12,8 @@ using namespace ui;
 
 namespace {
 
-constexpr float kTile = 104.0f, kTileGap = 8.0f, kNameStrip = 26.0f;  // a tile is a picture with a name under it
-constexpr float kRowPitch = kTile + kNameStrip + kTileGap;
-
-const char* tabLabel(const std::string& category) {
-  if (category == "Schottky diodes") return "Schottky";
-  if (category == "Zener diodes") return "Zener";
-  if (category == "NPN transistors") return "NPN";
-  if (category == "PNP transistors") return "PNP";
-  return category.c_str();
-}
+constexpr float kRow = 26.0f, kPad = 10.0f;
+constexpr int kOpenAtStartUpTo = 16;  // categories this small start out showing their parts
 
 bool matches(const CatalogEntry& e, const std::string& needle) {
   for (const std::string* field : {&e.label, &e.description, &e.name, &e.category})
@@ -30,184 +23,216 @@ bool matches(const CatalogEntry& e, const std::string& needle) {
 
 }  // namespace
 
-void Inventory::setOpen(bool isOpen) {
-  open = isOpen;
-  if (isOpen) {
-    while (GetCharPressed() > 0) {}  // the key that opened it is not part of the search
-  } else {
-    query.clear();
-  }
+void Inventory::focus(bool on) {
+  focused = on;
+  if (on)
+    while (GetCharPressed() > 0) {}  // the key that got here is not part of the search
 }
 
 // ---- filtering --------------------------------------------------------------
 
-void Inventory::refilter() {
-  if (filteredCatalogSize_ == catalog_.entries().size() && filteredQuery_ == query && filteredCategory_ == category) return;
-  filteredCatalogSize_ = catalog_.entries().size();
-  filteredQuery_ = query;
-  filteredCategory_ = category;
-  rows_.clear();
-  categories_ = {"All"};
+void Inventory::rebuild() {
+  if (!stale_ && builtCatalogSize_ == catalog_.entries().size() && builtQuery_ == query) return;
+  if (builtQuery_ != query) scroll_ = 0.0f;
+  stale_ = false;
+  builtCatalogSize_ = catalog_.entries().size();
+  builtQuery_ = query;
+
+  const std::vector<CatalogEntry>& all = catalog_.entries();
+  std::vector<std::string> order;
+  std::map<std::string, std::vector<size_t>> byCategory;
+  matches_.clear();
   const std::string needle = format::lower(query);
-  for (size_t i = 0; i < catalog_.entries().size(); ++i) {
-    const CatalogEntry& e = catalog_.entries()[i];
-    if (std::find(categories_.begin(), categories_.end(), e.category) == categories_.end()) categories_.push_back(e.category);
-    if (category != "All" && e.category != category) continue;
-    if (!needle.empty() && !matches(e, needle)) continue;
-    rows_.push_back(i);
+  for (size_t i = 0; i < all.size(); ++i) {
+    if (!needle.empty() && !matches(all[i], needle)) continue;
+    matches_.push_back(i);
+    if (!byCategory.count(all[i].category)) order.push_back(all[i].category);
+    byCategory[all[i].category].push_back(i);
   }
-  scroll_ = 0.0f;
+  if (!openDefaults_ && !all.empty()) {
+    openDefaults_ = true;
+    for (const std::string& c : order)
+      if (int(byCategory[c].size()) <= kOpenAtStartUpTo) open_.insert(c);
+  }
+
+  rows_.clear();
+  for (const std::string& c : order) {
+    const std::vector<size_t>& parts = byCategory[c];
+    rows_.push_back({true, c, 0, int(parts.size())});
+    // A search shows what it found; a long category shows only its first matches until it is narrowed further.
+    const bool showParts = needle.empty() ? open_.count(c) > 0 : true;
+    const size_t limit = needle.empty() ? parts.size() : std::min(parts.size(), size_t(60));
+    for (size_t k = 0; showParts && k < limit; ++k) rows_.push_back({false, c, parts[k], 0});
+  }
 }
 
 const std::vector<size_t>& Inventory::shown() {
-  refilter();
-  return rows_;
+  rebuild();
+  return matches_;
+}
+
+size_t Inventory::countIn(const std::string& category) const {
+  size_t n = 0;
+  for (const CatalogEntry& e : catalog_.entries()) n += e.category == category;
+  return n;
 }
 
 // ---- layout -----------------------------------------------------------------
 
-Rectangle Inventory::window() const {
-  const float W = float(GetScreenWidth()), H = float(GetScreenHeight());
-  const float w = std::min(1000.0f, W - 80.0f), h = std::min(600.0f, H - 190.0f);
-  return {(W - w) / 2, (H - 110.0f - h) / 2, w, h};  // centred in the space above the hotbar
+Rectangle Inventory::searchBox() const {
+  const Rectangle p = leftPanel();
+  return {p.x + kPad, p.y + 34, p.width - 2 * kPad, 28};
 }
 
-std::vector<Inventory::Tab> Inventory::tabs() const {
-  std::vector<Tab> out;
-  const Rectangle win = window();
-  float x = win.x + 18, y = win.y + 62;
-  for (const std::string& c : categories_) {
-    const float w = g_.width(tabLabel(c), 15, true) + 26.0f;
-    if (x + w > win.x + win.width - 18) {  // next row
-      x = win.x + 18;
-      y += 38;
+Rectangle Inventory::listArea() const {
+  const Rectangle p = leftPanel();
+  return {p.x, p.y + 72, p.width - 1, p.height - 72};
+}
+
+Rectangle Inventory::rowRect(int i) const {
+  const Rectangle area = listArea();
+  return {area.x, area.y + kRow * float(i) - scroll_, area.width, kRow};
+}
+
+Rectangle Inventory::rowOf(size_t catalogIndex) {
+  rebuild();
+  if (query.empty()) {  // make sure its category is showing
+    const std::string& category = catalog_.entries()[catalogIndex].category;
+    if (!open_.count(category)) {
+      open_.insert(category);
+      stale_ = true;
+      rebuild();
     }
-    out.push_back({c, {x, y, w, 32}});
-    x += w + 6;
   }
-  return out;
-}
-
-Rectangle Inventory::gridArea() const {
-  const Rectangle win = window();
-  const std::vector<Tab> t = tabs();
-  const float top = (t.empty() ? win.y + 62 : t.back().r.y) + 46;
-  return {win.x + 18, top, win.width - 36, win.y + win.height - top - 18};
-}
-
-int Inventory::columns() const { return std::max(1, int((gridArea().width + kTileGap) / (kTile + kTileGap))); }
-
-Rectangle Inventory::tileRect(int i) const {
-  const Rectangle area = gridArea();
-  const int cols = columns();
-  const float left = area.x + (area.width - (cols * (kTile + kTileGap) - kTileGap)) / 2;
-  return {left + (i % cols) * (kTile + kTileGap), area.y + (i / cols) * kRowPitch - scroll_, kTile, kTile + kNameStrip};
-}
-
-float Inventory::contentHeight() const {
-  const int rows = (int(rows_.size()) + columns() - 1) / columns();
-  return rows * kRowPitch;
+  for (int i = 0; i < int(rows_.size()); ++i) {
+    if (rows_[size_t(i)].heading || rows_[size_t(i)].entry != catalogIndex) continue;
+    const Rectangle area = listArea();
+    const float top = kRow * float(i);
+    if (top < scroll_ || top + kRow > scroll_ + area.height) scroll_ = std::max(0.0f, top - area.height / 2);
+    return rowRect(i);
+  }
+  return {};
 }
 
 // ---- input ------------------------------------------------------------------
 
-void Inventory::handleKeys() {
+bool Inventory::handleKeys(std::string& chosenPart) {
   for (int c = GetCharPressed(); c > 0; c = GetCharPressed())
     if (c >= 32 && c < 127 && query.size() < 28) query += char(c);
   if ((IsKeyPressed(KEY_BACKSPACE) || IsKeyPressedRepeat(KEY_BACKSPACE)) && !query.empty()) query.pop_back();
+  rebuild();
+  if ((IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_KP_ENTER)) && !matches_.empty() && !query.empty()) {
+    chosenPart = catalog_.entries()[matches_.front()].name;
+    return true;
+  }
+  return false;
+}
 
-  refilter();
-  const float overflow = contentHeight() - gridArea().height;
-  scroll_ = std::clamp(scroll_ - GetMouseWheelMove() * 110.0f, 0.0f, std::max(0.0f, overflow));
+void Inventory::scroll(float wheel) {
+  rebuild();
+  const float overflow = kRow * float(rows_.size()) - listArea().height;
+  scroll_ = std::clamp(scroll_ - wheel * 3.0f * kRow, 0.0f, std::max(0.0f, overflow));
 }
 
 Inventory::Click Inventory::click(Vector2 mouse, std::string& chosenPart) {
-  if (!CheckCollisionPointRec(mouse, window())) return Click::Outside;
-  refilter();
-  for (const Tab& t : tabs())
-    if (CheckCollisionPointRec(mouse, t.r)) {
-      category = t.category;
-      return Click::ChoseTab;
+  rebuild();
+  if (CheckCollisionPointRec(mouse, searchBox())) {
+    const Rectangle box = searchBox();
+    if (!query.empty() && mouse.x > box.x + box.width - 26) query.clear();  // the little cross
+    focus(true);
+    return Click::Search;
+  }
+  focused = false;
+  if (!CheckCollisionPointRec(mouse, listArea())) return Click::Nothing;
+  for (int i = 0; i < int(rows_.size()); ++i) {
+    if (!CheckCollisionPointRec(mouse, rowRect(i))) continue;
+    const Row& row = rows_[size_t(i)];
+    if (!row.heading) {
+      chosenPart = catalog_.entries()[row.entry].name;
+      return Click::ChosePart;
     }
-  if (CheckCollisionPointRec(mouse, gridArea()))
-    for (int i = 0; i < int(rows_.size()); ++i)
-      if (CheckCollisionPointRec(mouse, tileRect(i))) {
-        chosenPart = catalog_.entries()[rows_[i]].name;
-        return Click::ChosePart;
-      }
+    if (!query.empty()) return Click::Nothing;  // a search shows every category it found
+    if (open_.count(row.category)) open_.erase(row.category);
+    else open_.insert(row.category);
+    stale_ = true;
+    return Click::Category;
+  }
   return Click::Nothing;
 }
 
 // ---- drawing ----------------------------------------------------------------
 
-void Inventory::draw(const PartPictures& pictures, const std::array<Slot, Editor::kSlots>& equipped) {
-  if (!open) return;
-  refilter();
-  const float W = float(GetScreenWidth()), H = float(GetScreenHeight());
-  DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(), {0, 0, 0, 150});
-  const Rectangle win = window();
-  fillRound({win.x + 4, win.y + 8, win.width, win.height}, 16, {0, 0, 0, 130});
-  fillRound(win, 16, {24, 26, 34, 248});
-  strokeRound(win, 16, 3.0f, kSlotEdge);
+void Inventory::draw(const PartPictures& pictures, const std::string& inHand) {
+  rebuild();
+  const Rectangle p = leftPanel();
+  DrawRectangleRec(p, kPanel);
+  DrawRectangleRec({p.x + p.width - 1, p.y, 1, p.height}, kPanelEdge);
 
-  // Title, count and search box.
-  g_.text("Parts", win.x + 22, win.y + 16, 28, kText, true);
-  const char* count = TextFormat("%d of %d", int(rows_.size()), int(catalog_.entries().size()));
-  g_.text(count, win.x + 34 + g_.width("Parts", 28, true), win.y + 28, 14, kDim);
-  const float findW = std::min(300.0f, win.width - 300.0f);
-  const Rectangle find = {win.x + win.width - findW - 20, win.y + 16, findW, 34};
-  fillRound(find, 8, {12, 13, 18, 255});
-  strokeRound(find, 8, 2.0f, query.empty() ? kSlotEdge : kGold);
-  const std::string typed = g_.fit(query, 15, find.width - 30, true);
-  if (query.empty()) g_.text("Type to search", find.x + 12, find.y + 9, 15, {120, 126, 140, 255});
-  else g_.text(typed.c_str(), find.x + 12, find.y + 9, 15, kText, true);
-  if (std::fmod(GetTime(), 1.0) < 0.55)  // caret
-    DrawRectangleRec({find.x + 13 + (query.empty() ? 0.0f : g_.width(typed.c_str(), 15, true)), find.y + 8, 2, 18}, kGold);
+  g_.text("PARTS", p.x + kPad, p.y + 11, 11, kFaint, true);
+  const char* count = query.empty() ? TextFormat("%d", int(catalog_.entries().size()))
+                                    : TextFormat("%d of %d", int(matches_.size()), int(catalog_.entries().size()));
+  g_.text(count, p.x + p.width - kPad - g_.width(count, 11), p.y + 11, 11, kFaint);
 
-  for (const Tab& t : tabs()) {
-    const bool on = t.category == category;
-    fillRound(t.r, 8, on ? kGold : hot(t.r) ? Color{62, 66, 80, 255} : Color{40, 43, 54, 255});
-    g_.text(tabLabel(t.category), t.r.x + 13, t.r.y + 8, 15, on ? Color{24, 22, 14, 255} : kText, true);
-  }
+  const Rectangle box = searchBox();
+  fillRound(box, 5, {18, 19, 24, 255});
+  strokeRound(box, 5, 1.0f, focused ? kAccent : kPanelEdge);
+  const std::string typed = g_.fit(query, 13, box.width - 44);
+  if (query.empty() && !focused) g_.text("Search parts   (Ctrl+F)", box.x + 10, box.y + 7, 13, {104, 110, 124, 255});
+  else g_.text(typed.c_str(), box.x + 10, box.y + 7, 13, kText);
+  if (focused && std::fmod(GetTime(), 1.0) < 0.55) DrawRectangleRec({box.x + 11 + g_.width(typed.c_str(), 13), box.y + 6, 1.5f, 16}, kAccent);
+  if (!query.empty()) g_.text("x", box.x + box.width - 18, box.y + 6, 13, kFaint, true);
 
-  // The grid of tiles.
-  const Rectangle area = gridArea();
+  const Rectangle area = listArea();
+  const Vector2 mouse = GetMousePosition();
   const CatalogEntry* hovered = nullptr;
+  float hoveredY = 0.0f;
   BeginScissorMode(int(area.x), int(area.y), int(area.width), int(area.height));
   for (int i = 0; i < int(rows_.size()); ++i) {
-    const Rectangle r = tileRect(i);
+    const Rectangle r = rowRect(i);
     if (r.y + r.height < area.y) continue;
     if (r.y > area.y + area.height) break;
-    const CatalogEntry& e = catalog_.entries()[rows_[i]];
-    const bool over = hot(r) && hot(area);
-    if (over) hovered = &e;
-    const bool inHotbar = std::any_of(equipped.begin(), equipped.end(), [&](const Slot& s) { return s.tool == Tool::Place && s.entry == e.name; });
-    fillRound(r, 10, over ? Color{52, 55, 68, 255} : Color{34, 36, 46, 255});
-    strokeRound(r, 10, over ? 3.0f : 2.0f, over ? kGold : inHotbar ? Color{150, 132, 70, 255} : Color{60, 64, 78, 255});
-    pictures.draw(e, {r.x + 10, r.y + 4, r.width - 20, r.width - 20});
-    const std::string name = g_.fit(e.label, 13, r.width - 12, true);
-    g_.text(name.c_str(), r.x + (r.width - g_.width(name.c_str(), 13, true)) / 2, r.y + r.height - 24, 13, kText, true);
+    const Row& row = rows_[size_t(i)];
+    const bool over = CheckCollisionPointRec(mouse, r) && CheckCollisionPointRec(mouse, area);
+    if (row.heading) {
+      const bool isOpen = !query.empty() || open_.count(row.category) > 0;
+      DrawRectangleRec(r, over ? kRaised : Color{32, 34, 41, 255});
+      const Vector2 c = {r.x + 15, r.y + r.height / 2};
+      if (isOpen) DrawTriangle({c.x - 4, c.y - 2}, {c.x, c.y + 3}, {c.x + 4, c.y - 2}, kFaint);
+      else DrawTriangle({c.x - 2, c.y - 4}, {c.x - 2, c.y + 4}, {c.x + 3, c.y}, kFaint);
+      g_.text(row.category.c_str(), r.x + 26, r.y + 6, 13, kText, true);
+      const char* n = TextFormat("%d", row.count);
+      g_.text(n, r.x + r.width - kPad - g_.width(n, 11), r.y + 8, 11, kFaint);
+      continue;
+    }
+    const CatalogEntry& e = catalog_.entries()[row.entry];
+    const bool held = e.name == inHand;
+    if (held) DrawRectangleRec(r, {96, 162, 255, 56});
+    else if (over) DrawRectangleRec(r, kRaised);
+    if (held) DrawRectangleRec({r.x, r.y, 3, r.height}, kAccent);
+    if (over) hovered = &e, hoveredY = r.y;
+    pictures.draw(e, {r.x + 24, r.y + 1, kRow - 2, kRow - 2});
+    const std::string name = g_.fit(e.label, 13, r.width - 66);
+    g_.text(name.c_str(), r.x + 56, r.y + 6, 13, held ? kText : kDim);
   }
-  if (rows_.empty()) g_.text("Nothing matches that.", area.x + 8, area.y + 8, 16, kDim);
+  if (rows_.empty()) g_.text("Nothing matches that.", area.x + kPad, area.y + 8, 13, kFaint);
   EndScissorMode();
 
   // Scroll thumb.
-  const float content = contentHeight();
+  const float content = kRow * float(rows_.size());
   if (content > area.height) {
-    const float h = std::max(30.0f, area.height * area.height / content);
+    const float h = std::max(24.0f, area.height * area.height / content);
     const float y = area.y + (area.height - h) * scroll_ / (content - area.height);
-    fillRound({win.x + win.width - 12, y, 6, h}, 3, {120, 126, 140, 255});
+    DrawRectangleRec({area.x + area.width - 4, y, 3, h}, {96, 102, 116, 255});
   }
 
-  // What the hovered part is.
+  // What the hovered part is, beside the panel.
   if (hovered) {
-    const Vector2 m = GetMousePosition();
-    const std::string desc = g_.fit(hovered->description, 13, 420), name = g_.fit(hovered->label, 15, 420, true);
-    const float w = std::max(g_.width(name.c_str(), 15, true), g_.width(desc.c_str(), 13)) + 24;
-    const Rectangle tip = {std::min(m.x + 18, W - w - 8), std::min(m.y + 18, H - 58), w, 50};
-    fillRound(tip, 8, {12, 13, 18, 250});
-    strokeRound(tip, 8, 2.0f, kGold);
-    g_.text(name.c_str(), tip.x + 12, tip.y + 8, 15, kText, true);
-    g_.text(desc.c_str(), tip.x + 12, tip.y + 29, 13, kDim);
+    const std::string name = g_.fit(hovered->label, 13, 380, true), desc = g_.fit(hovered->description, 12, 380);
+    const float w = std::max(g_.width(name.c_str(), 13, true), g_.width(desc.c_str(), 12)) + 20;
+    const Rectangle tip = {p.x + p.width + 6, std::min(hoveredY - 8, float(GetScreenHeight()) - 60), w, desc.empty() ? 28.0f : 46.0f};
+    DrawRectangleRec(tip, {22, 24, 30, 250});
+    DrawRectangleLinesEx(tip, 1.0f, kPanelEdge);
+    g_.text(name.c_str(), tip.x + 10, tip.y + 7, 13, kText, true);
+    g_.text(desc.c_str(), tip.x + 10, tip.y + 26, 12, kDim);
   }
 }

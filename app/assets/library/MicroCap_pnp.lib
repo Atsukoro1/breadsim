@@ -1,0 +1,4672 @@
+<Qucs Library 0.0.10 "PNP transistors">
+
+<Component 2DA1797>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2DA1797_ 1 0 0 8 -26 0 0 "pnp" 0 "2.715e-13" 0 "1.004" 0 "1.005" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "170" 0 "23" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.6e-10" 0 "0" 0 "0" 0 "9e-11" 0>
+  </Model>
+</Component>
+
+<Component 2DB1184Q>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2DB1184Q_ 1 0 0 8 -26 0 0 "pnp" 0 "8.38e-15" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "197" 0 "4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.05e-10" 0 "0" 0 "0" 0 "7.51e-11" 0>
+  </Model>
+</Component>
+
+<Component 2DB1694>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2DB1694_ 1 0 0 8 -26 0 0 "pnp" 0 "2.817e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "550" 0 "42" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.2e-11" 0 "0" 0 "0" 0 "2.85e-11" 0>
+  </Model>
+</Component>
+
+<Component 2DB1714>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2DB1714_ 1 0 0 8 -26 0 0 "pnp" 0 "4e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "470" 0 "97" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.83e-10" 0 "0" 0 "0" 0 "5.8e-11" 0>
+  </Model>
+</Component>
+
+<Component 2N3719>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N3719_ 1 0 0 8 -26 0 0 "pnp" 0 "9.97616e-15" 0 "0.910728" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1733.66" 0 "0.114579" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.37448e-10" 0 "0" 0 "0" 0 "2.00066e-10" 0>
+  </Model>
+</Component>
+
+<Component 2N3720>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N3720_ 1 0 0 8 -26 0 0 "pnp" 0 "9.97616e-15" 0 "0.910728" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1733.66" 0 "0.114579" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.37448e-10" 0 "0" 0 "0" 0 "2.00066e-10" 0>
+  </Model>
+</Component>
+
+<Component 2N3740>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N3740_ 1 0 0 8 -26 0 0 "pnp" 0 "9.86601e-15" 0 "0.904302" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "182.881" 0 "0.482655" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "4.58047e-10" 0>
+  </Model>
+</Component>
+
+<Component 2N3741>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N3741_ 1 0 0 8 -26 0 0 "pnp" 0 "9.86601e-15" 0 "0.904302" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "182.881" 0 "0.482655" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "4.58047e-10" 0>
+  </Model>
+</Component>
+
+<Component 2N3741A>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N3741A_ 1 0 0 8 -26 0 0 "pnp" 0 "9.86601e-15" 0 "0.904302" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "182.881" 0 "0.482655" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "4.58047e-10" 0>
+  </Model>
+</Component>
+
+<Component 2N3789>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N3789_ 1 0 0 8 -26 0 0 "pnp" 0 "9.81791e-15" 0 "0.82096" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "170.141" 0 "0.00252461" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component 2N3790>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N3790_ 1 0 0 8 -26 0 0 "pnp" 0 "9.81791e-15" 0 "0.82096" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "170.141" 0 "0.00252461" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component 2N3791>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N3791_ 1 0 0 8 -26 0 0 "pnp" 0 "9.81791e-15" 0 "0.82096" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "216.354" 0 "0.099099" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component 2N3792>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N3792_ 1 0 0 8 -26 0 0 "pnp" 0 "9.81791e-15" 0 "0.82096" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "216.354" 0 "0.099099" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component 2N3867>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N3867_ 1 0 0 8 -26 0 0 "pnp" 0 "9.97616e-15" 0 "0.910728" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1733.66" 0 "0.114579" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.37448e-10" 0 "0" 0 "0" 0 "2.00066e-10" 0>
+  </Model>
+</Component>
+
+<Component 2N4398>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N4398_ 1 0 0 8 -26 0 0 "pnp" 0 "1.04125e-14" 0 "0.757342" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "300.908" 0 "4.99985" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component 2N4399>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N4399_ 1 0 0 8 -26 0 0 "pnp" 0 "1.04125e-14" 0 "0.757342" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "300.908" 0 "4.99985" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component 2N4918>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N4918_ 1 0 0 8 -26 0 0 "pnp" 0 "2.39159e-14" 0 "0.833499" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "190.332" 0 "0.0553324" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "4.58047e-10" 0>
+  </Model>
+</Component>
+
+<Component 2N4919>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N4919_ 1 0 0 8 -26 0 0 "pnp" 0 "2.39159e-14" 0 "0.833499" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "190.332" 0 "0.0553324" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "4.58047e-10" 0>
+  </Model>
+</Component>
+
+<Component 2N4920>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N4920_ 1 0 0 8 -26 0 0 "pnp" 0 "2.39159e-14" 0 "0.833499" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "190.332" 0 "0.0553324" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "4.58047e-10" 0>
+  </Model>
+</Component>
+
+<Component 2N5193>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N5193_ 1 0 0 8 -26 0 0 "pnp" 0 "3.30661e-14" 0 "0.825054" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "137.218" 0 "5" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.18416e-10" 0 "0" 0 "0" 0 "4.35853e-10" 0>
+  </Model>
+</Component>
+
+<Component 2N5194>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N5194_ 1 0 0 8 -26 0 0 "pnp" 0 "3.30661e-14" 0 "0.825054" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "137.218" 0 "5" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.18416e-10" 0 "0" 0 "0" 0 "4.35853e-10" 0>
+  </Model>
+</Component>
+
+<Component 2N5195>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N5195_ 1 0 0 8 -26 0 0 "pnp" 0 "3.30661e-14" 0 "0.825054" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "120.2" 0 "5" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.18416e-10" 0 "0" 0 "0" 0 "4.35853e-10" 0>
+  </Model>
+</Component>
+
+<Component 2N5683>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N5683_ 1 0 0 8 -26 0 0 "pnp" 0 "1.14347e-14" 0 "0.669326" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1305.49" 0 "3.39756" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.49541e-09" 0 "0" 0 "0" 0 "4.19123e-09" 0>
+  </Model>
+</Component>
+
+<Component 2N5684>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N5684_ 1 0 0 8 -26 0 0 "pnp" 0 "1.14347e-14" 0 "0.669326" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1305.49" 0 "3.39756" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.49541e-09" 0 "0" 0 "0" 0 "4.19123e-09" 0>
+  </Model>
+</Component>
+
+<Component 2N5745>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N5745_ 1 0 0 8 -26 0 0 "pnp" 0 "1.04125e-14" 0 "0.757342" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "300.908" 0 "4.99985" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component 2N5875>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N5875_ 1 0 0 8 -26 0 0 "pnp" 0 "9.98966e-15" 0 "0.98851" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "824.701" 0 "0.5226" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.48002e-10" 0 "0" 0 "0" 0 "6.1654e-10" 0>
+  </Model>
+</Component>
+
+<Component 2N5876>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N5876_ 1 0 0 8 -26 0 0 "pnp" 0 "9.98966e-15" 0 "0.98851" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "824.701" 0 "0.5226" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.48002e-10" 0 "0" 0 "0" 0 "6.1654e-10" 0>
+  </Model>
+</Component>
+
+<Component 2N5879>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N5879_ 1 0 0 8 -26 0 0 "pnp" 0 "1.01674e-14" 0 "0.787902" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "253.894" 0 "0.0306862" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.02492e-10" 0 "0" 0 "0" 0 "8.15629e-10" 0>
+  </Model>
+</Component>
+
+<Component 2N5880>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N5880_ 1 0 0 8 -26 0 0 "pnp" 0 "1.01674e-14" 0 "0.787902" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "253.894" 0 "0.0306862" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.02492e-10" 0 "0" 0 "0" 0 "8.15629e-10" 0>
+  </Model>
+</Component>
+
+<Component 2N5883>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N5883_ 1 0 0 8 -26 0 0 "pnp" 0 "1.06271e-14" 0 "0.757412" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "442.442" 0 "0.0982227" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.82779e-09" 0 "0" 0 "0" 0 "2.47883e-09" 0>
+  </Model>
+</Component>
+
+<Component 2N5884>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N5884_ 1 0 0 8 -26 0 0 "pnp" 0 "1.06271e-14" 0 "0.757412" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "442.442" 0 "0.0982227" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.82779e-09" 0 "0" 0 "0" 0 "2.47883e-09" 0>
+  </Model>
+</Component>
+
+<Component 2N6029>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N6029_ 1 0 0 8 -26 0 0 "pnp" 0 "1.00341e-14" 0 "0.961032" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "394.541" 0 "0.622771" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.73412e-09" 0 "0" 0 "0" 0 "1.6e-09" 0>
+  </Model>
+</Component>
+
+<Component 2N6030>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N6030_ 1 0 0 8 -26 0 0 "pnp" 0 "1.00341e-14" 0 "0.961032" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "394.541" 0 "0.622771" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.73412e-09" 0 "0" 0 "0" 0 "1.6e-09" 0>
+  </Model>
+</Component>
+
+<Component 2N6031>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N6031_ 1 0 0 8 -26 0 0 "pnp" 0 "1.00341e-14" 0 "0.961032" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "394.541" 0 "0.622771" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.73412e-09" 0 "0" 0 "0" 0 "1.6e-09" 0>
+  </Model>
+</Component>
+
+<Component 2N6107>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N6107_ 1 0 0 8 -26 0 0 "pnp" 0 "9.96381e-15" 0 "1.01452" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "257.376" 0 "0.0871256" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.88894e-10" 0 "0" 0 "0" 0 "1.24541e-10" 0>
+  </Model>
+</Component>
+
+<Component 2N6109>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N6109_ 1 0 0 8 -26 0 0 "pnp" 0 "9.96381e-15" 0 "1.01452" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "299.676" 0 "0.0868572" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.88894e-10" 0 "0" 0 "0" 0 "1.24541e-10" 0>
+  </Model>
+</Component>
+
+<Component 2N6111>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N6111_ 1 0 0 8 -26 0 0 "pnp" 0 "9.96381e-15" 0 "1.01452" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "342.346" 0 "0.0866957" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.88894e-10" 0 "0" 0 "0" 0 "1.24541e-10" 0>
+  </Model>
+</Component>
+
+<Component 2N6124>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N6124_ 1 0 0 8 -26 0 0 "pnp" 0 "4.13057e-14" 0 "0.831208" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1034.32" 0 "0.0140009" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.0198e-10" 0 "0" 0 "0" 0 "3.18974e-10" 0>
+  </Model>
+</Component>
+
+<Component 2N6125>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N6125_ 1 0 0 8 -26 0 0 "pnp" 0 "4.13057e-14" 0 "0.831208" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1034.32" 0 "0.0140009" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.0198e-10" 0 "0" 0 "0" 0 "3.18974e-10" 0>
+  </Model>
+</Component>
+
+<Component 2N6190>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N6190_ 1 0 0 8 -26 0 0 "pnp" 0 "1.00062e-14" 0 "1.00454" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "224.938" 0 "0.0865444" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.1599e-09" 0 "0" 0 "0" 0 "7.8495e-10" 0>
+  </Model>
+</Component>
+
+<Component 2N6191>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N6191_ 1 0 0 8 -26 0 0 "pnp" 0 "1.00062e-14" 0 "1.00454" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "342.115" 0 "0.0860958" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.1599e-09" 0 "0" 0 "0" 0 "7.84951e-10" 0>
+  </Model>
+</Component>
+
+<Component 2N6193>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N6193_ 1 0 0 8 -26 0 0 "pnp" 0 "1.00062e-14" 0 "1.00454" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "342.115" 0 "0.0860958" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.1599e-09" 0 "0" 0 "0" 0 "7.8495e-10" 0>
+  </Model>
+</Component>
+
+<Component 2N6211>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N6211_ 1 0 0 8 -26 0 0 "pnp" 0 "9.99808e-15" 0 "1.00132" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "199.994" 0 "0.00344394" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "1.0077e-09" 0>
+  </Model>
+</Component>
+
+<Component 2N6212>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N6212_ 1 0 0 8 -26 0 0 "pnp" 0 "9.99808e-15" 0 "1.00132" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "199.994" 0 "0.0991665" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "1.0077e-09" 0>
+  </Model>
+</Component>
+
+<Component 2N6213>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N6213_ 1 0 0 8 -26 0 0 "pnp" 0 "9.99808e-15" 0 "1.00132" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "322.622" 0 "0.110959" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "1.0077e-09" 0>
+  </Model>
+</Component>
+
+<Component 2N6303>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N6303_ 1 0 0 8 -26 0 0 "pnp" 0 "9.97616e-15" 0 "0.910728" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1733.66" 0 "0.114579" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.37448e-10" 0 "0" 0 "0" 0 "2.00066e-10" 0>
+  </Model>
+</Component>
+
+<Component 2N6317>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N6317_ 1 0 0 8 -26 0 0 "pnp" 0 "1.02594e-14" 0 "0.821773" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "171.132" 0 "0.0466915" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "1.37414e-09" 0>
+  </Model>
+</Component>
+
+<Component 2N6318>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N6318_ 1 0 0 8 -26 0 0 "pnp" 0 "1.02594e-14" 0 "0.821773" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "171.132" 0 "0.0466915" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "1.37414e-09" 0>
+  </Model>
+</Component>
+
+<Component 2N6377>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N6377_ 1 0 0 8 -26 0 0 "pnp" 0 "9.57011e-15" 0 "0.806226" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2000" 0 "0.0300395" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "6.8707e-09" 0>
+  </Model>
+</Component>
+
+<Component 2N6378>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N6378_ 1 0 0 8 -26 0 0 "pnp" 0 "9.57011e-15" 0 "0.806226" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2000" 0 "0.0300395" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "6.8707e-09" 0>
+  </Model>
+</Component>
+
+<Component 2N6379>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N6379_ 1 0 0 8 -26 0 0 "pnp" 0 "9.57011e-15" 0 "0.806226" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2000" 0 "0.0300395" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "6.8707e-09" 0>
+  </Model>
+</Component>
+
+<Component 2N6420>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N6420_ 1 0 0 8 -26 0 0 "pnp" 0 "1.00809e-14" 0 "0.832929" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "199.971" 0 "0.0465236" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.74398e-10" 0 "0" 0 "0" 0 "2.29235e-10" 0>
+  </Model>
+</Component>
+
+<Component 2N6421>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N6421_ 1 0 0 8 -26 0 0 "pnp" 0 "1.00809e-14" 0 "0.832929" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "199.971" 0 "0.0465236" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.74398e-10" 0 "0" 0 "0" 0 "2.29235e-10" 0>
+  </Model>
+</Component>
+
+<Component 2N6422>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N6422_ 1 0 0 8 -26 0 0 "pnp" 0 "1.00809e-14" 0 "0.832929" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "199.971" 0 "0.0465236" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.74398e-10" 0 "0" 0 "0" 0 "2.29235e-10" 0>
+  </Model>
+</Component>
+
+<Component 2N6436>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N6436_ 1 0 0 8 -26 0 0 "pnp" 0 "1.02835e-14" 0 "0.786528" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "890.035" 0 "0.100074" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.24763e-09" 0 "0" 0 "0" 0 "1.45062e-09" 0>
+  </Model>
+</Component>
+
+<Component 2N6437>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N6437_ 1 0 0 8 -26 0 0 "pnp" 0 "1.02835e-14" 0 "0.786528" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "890.035" 0 "0.100074" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.24763e-09" 0 "0" 0 "0" 0 "1.45062e-09" 0>
+  </Model>
+</Component>
+
+<Component 2N6438>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N6438_ 1 0 0 8 -26 0 0 "pnp" 0 "1.02835e-14" 0 "0.786528" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "890.035" 0 "0.100074" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.24763e-09" 0 "0" 0 "0" 0 "1.45062e-09" 0>
+  </Model>
+</Component>
+
+<Component 2N6489>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N6489_ 1 0 0 8 -26 0 0 "pnp" 0 "1.02111e-14" 0 "0.757365" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "242.6" 0 "0.144836" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.12335e-10" 0 "0" 0 "0" 0 "7.09503e-10" 0>
+  </Model>
+</Component>
+
+<Component 2N6490>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N6490_ 1 0 0 8 -26 0 0 "pnp" 0 "1.02111e-14" 0 "0.757365" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "242.6" 0 "0.144836" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.12335e-10" 0 "0" 0 "0" 0 "7.09503e-10" 0>
+  </Model>
+</Component>
+
+<Component 2N6491>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2N6491_ 1 0 0 8 -26 0 0 "pnp" 0 "1.02111e-14" 0 "0.757365" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "242.6" 0 "0.144836" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.12335e-10" 0 "0" 0 "0" 0 "7.09503e-10" 0>
+  </Model>
+</Component>
+
+<Component 2PA1576Q>
+  <Description>
+    PNP transistor
+    from ph_bjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2PA1576Q_ 1 0 0 8 -26 0 0 "pnp" 0 "1.604e-14" 0 "0.9982" 0 "1.006" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "212.1" 0 "7.351" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.307e-11" 0 "0" 0 "0" 0 "6.848e-12" 0>
+  </Model>
+</Component>
+
+<Component 2PA1576R>
+  <Description>
+    PNP transistor
+    from ph_bjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2PA1576R_ 1 0 0 8 -26 0 0 "pnp" 0 "2.514e-14" 0 "0.9978" 0 "1.001" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "315.5" 0 "9.217" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.17e-11" 0 "0" 0 "0" 0 "6.96e-12" 0>
+  </Model>
+</Component>
+
+<Component 2PA1576S>
+  <Description>
+    PNP transistor
+    from ph_bjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2PA1576S_ 1 0 0 8 -26 0 0 "pnp" 0 "2.515e-14" 0 "0.993" 0 "0.998" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "406.2" 0 "12.22" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.117e-11" 0 "0" 0 "0" 0 "7.054e-12" 0>
+  </Model>
+</Component>
+
+<Component 2PA1774Q>
+  <Description>
+    PNP transistor
+    from ph_bjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2PA1774Q_ 1 0 0 8 -26 0 0 "pnp" 0 "1.604e-14" 0 "0.9982" 0 "1.006" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "212.1" 0 "7.351" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.307e-11" 0 "0" 0 "0" 0 "6.848e-12" 0>
+  </Model>
+</Component>
+
+<Component 2PA1774R>
+  <Description>
+    PNP transistor
+    from ph_bjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2PA1774R_ 1 0 0 8 -26 0 0 "pnp" 0 "2.514e-14" 0 "0.9978" 0 "1.001" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "315.5" 0 "9.217" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.17e-11" 0 "0" 0 "0" 0 "6.96e-12" 0>
+  </Model>
+</Component>
+
+<Component 2PA1774S>
+  <Description>
+    PNP transistor
+    from ph_bjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2PA1774S_ 1 0 0 8 -26 0 0 "pnp" 0 "2.515e-14" 0 "0.993" 0 "0.998" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "406.2" 0 "12.22" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.117e-11" 0 "0" 0 "0" 0 "7.054e-12" 0>
+  </Model>
+</Component>
+
+<Component 2PB1219AQ>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2PB1219AQ_ 1 0 0 8 -26 0 0 "pnp" 0 "6.637e-14" 0 "0.9909" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "191" 0 "16" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.039e-11" 0 "0" 0 "0" 0 "2.653e-11" 0>
+  </Model>
+</Component>
+
+<Component 2PB1219AR>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2PB1219AR_ 1 0 0 8 -26 0 0 "pnp" 0 "6.637e-14" 0 "0.9909" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "191" 0 "16" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.039e-11" 0 "0" 0 "0" 0 "2.653e-11" 0>
+  </Model>
+</Component>
+
+<Component 2PB1219AS>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2PB1219AS_ 1 0 0 8 -26 0 0 "pnp" 0 "6.637e-14" 0 "0.9909" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "191" 0 "16" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.039e-11" 0 "0" 0 "0" 0 "2.653e-11" 0>
+  </Model>
+</Component>
+
+<Component 2PB709ASW>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT 2PB709ASW_ 1 0 0 8 -26 0 0 "pnp" 0 "1.489e-14" 0 "0.9902" 0 "0.99" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "270" 0 "7.5" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.205e-11" 0 "0" 0 "0" 0 "6.263e-12" 0>
+  </Model>
+</Component>
+
+<Component BC807-25W>
+  <Description>
+    PNP transistor
+    from ph_bjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BC807_25W_ 1 0 0 8 -26 0 0 "pnp" 0 "1.08e-13" 0 "0.99" 0 "0.9849" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "385.7" 0 "20.57" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.114e-11" 0 "0" 0 "0" 0 "2.656e-11" 0>
+  </Model>
+</Component>
+
+<Component BC807-40W>
+  <Description>
+    PNP transistor
+    from ph_bjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BC807_40W_ 1 0 0 8 -26 0 0 "pnp" 0 "2.077e-13" 0 "1.005" 0 "1.002" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "449.8" 0 "20.92" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5e-11" 0 "0" 0 "0" 0 "2.675e-11" 0>
+  </Model>
+</Component>
+
+<Component BC80716>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BC80716_ 1 0 0 8 -26 0 0 "pnp" 0 "3.2e-14" 0 "0.977" 0 "0.986" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "170" 0 "50" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.04e-10" 0 "0" 0 "0" 0 "3.05e-11" 0>
+  </Model>
+</Component>
+
+<Component BC80716_ZX>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BC80716_ZX_ 1 0 0 8 -26 0 0 "pnp" 0 "3.2e-14" 0 "0.977" 0 "0.986" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "170" 0 "50" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.04e-10" 0 "0" 0 "0" 0 "3.05e-11" 0>
+  </Model>
+</Component>
+
+<Component BC807DS>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BC807DS_ 1 0 0 8 -26 0 0 "pnp" 0 "1.08e-13" 0 "0.99" 0 "0.9849" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "385.7" 0 "20.57" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.114e-11" 0 "0" 0 "0" 0 "2.656e-11" 0>
+  </Model>
+</Component>
+
+<Component BC807W>
+  <Description>
+    PNP transistor
+    from ph_bjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BC807W_ 1 0 0 8 -26 0 0 "pnp" 0 "1.08e-13" 0 "0.99" 0 "0.9849" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "385.7" 0 "20.57" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.114e-11" 0 "0" 0 "0" 0 "2.656e-11" 0>
+  </Model>
+</Component>
+
+<Component BC808-25W>
+  <Description>
+    PNP transistor
+    from ph_bjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BC808_25W_ 1 0 0 8 -26 0 0 "pnp" 0 "1.08e-13" 0 "0.99" 0 "0.9849" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "385.7" 0 "20.57" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.114e-11" 0 "0" 0 "0" 0 "2.656e-11" 0>
+  </Model>
+</Component>
+
+<Component BC808-40W>
+  <Description>
+    PNP transistor
+    from ph_bjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BC808_40W_ 1 0 0 8 -26 0 0 "pnp" 0 "2.077e-13" 0 "1.005" 0 "1.002" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "449.8" 0 "20.92" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5e-11" 0 "0" 0 "0" 0 "2.675e-11" 0>
+  </Model>
+</Component>
+
+<Component BC80816>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BC80816_ 1 0 0 8 -26 0 0 "pnp" 0 "3.2e-14" 0 "0.977" 0 "0.986" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "170" 0 "50" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.04e-10" 0 "0" 0 "0" 0 "3.05e-11" 0>
+  </Model>
+</Component>
+
+<Component BC80816_ZX>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BC80816_ZX_ 1 0 0 8 -26 0 0 "pnp" 0 "3.2e-14" 0 "0.977" 0 "0.986" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "170" 0 "50" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.04e-10" 0 "0" 0 "0" 0 "3.05e-11" 0>
+  </Model>
+</Component>
+
+<Component BC808W>
+  <Description>
+    PNP transistor
+    from ph_bjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BC808W_ 1 0 0 8 -26 0 0 "pnp" 0 "1.08e-13" 0 "0.99" 0 "0.9849" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "385.7" 0 "20.57" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.114e-11" 0 "0" 0 "0" 0 "2.656e-11" 0>
+  </Model>
+</Component>
+
+<Component BC846AS>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BC846AS_ 1 0 0 8 -26 0 0 "pnp" 0 "1.01e-14" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "301" 0 "4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.91e-11" 0 "0" 0 "0" 0 "5.37e-12" 0>
+  </Model>
+</Component>
+
+<Component BC847BP>
+  <Description>
+    PNP transistor
+    from ph_bjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BC847BP_ 1 0 0 8 -26 0 0 "pnp" 0 "2.014e-14" 0 "0.9974" 0 "0.9952" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "315.3" 0 "8.68" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.135e-11" 0 "0" 0 "0" 0 "6.395e-12" 0>
+  </Model>
+</Component>
+
+<Component BC847BPN_PNP>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BC847BPN_PNP_ 1 0 0 8 -26 0 0 "pnp" 0 "2.014e-14" 0 "0.9974" 0 "0.9952" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "315.3" 0 "8.68" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.135e-11" 0 "0" 0 "0" 0 "6.395e-12" 0>
+  </Model>
+</Component>
+
+<Component BC847BVN_PNP>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BC847BVN_PNP_ 1 0 0 8 -26 0 0 "pnp" 0 "2.014e-14" 0 "0.9974" 0 "0.9952" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "315.3" 0 "8.68" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.135e-11" 0 "0" 0 "0" 0 "6.395e-12" 0>
+  </Model>
+</Component>
+
+<Component BC856>
+  <Description>
+    PNP transistor
+    from ph_bjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BC856_ 1 0 0 8 -26 0 0 "pnp" 0 "2.014e-14" 0 "0.9974" 0 "0.9952" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "315.3" 0 "8.68" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.135e-11" 0 "0" 0 "0" 0 "6.395e-12" 0>
+  </Model>
+</Component>
+
+<Component BC856AS>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BC856AS_ 1 0 0 8 -26 0 0 "pnp" 0 "1.02e-14" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "342" 0 "4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.11e-11" 0 "0" 0 "0" 0 "7.67e-12" 0>
+  </Model>
+</Component>
+
+<Component BC856AT>
+  <Description>
+    PNP transistor
+    from ph_bjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BC856AT_ 1 0 0 8 -26 0 0 "pnp" 0 "1.17e-14" 0 "0.9972" 0 "0.9967" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "161.3" 0 "6.78" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.325e-11" 0 "0" 0 "0" 0 "6.396e-12" 0>
+  </Model>
+</Component>
+
+<Component BC856BT>
+  <Description>
+    PNP transistor
+    from ph_bjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BC856BT_ 1 0 0 8 -26 0 0 "pnp" 0 "2.014e-14" 0 "0.9974" 0 "0.9952" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "315.3" 0 "8.68" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.135e-11" 0 "0" 0 "0" 0 "6.395e-12" 0>
+  </Model>
+</Component>
+
+<Component BC856S>
+  <Description>
+    PNP transistor
+    from ph_bjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BC856S_ 1 0 0 8 -26 0 0 "pnp" 0 "2.014e-14" 0 "0.9974" 0 "0.9952" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "315.3" 0 "8.68" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.135e-11" 0 "0" 0 "0" 0 "6.395e-12" 0>
+  </Model>
+</Component>
+
+<Component BC856W>
+  <Description>
+    PNP transistor
+    from ph_bjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BC856W_ 1 0 0 8 -26 0 0 "pnp" 0 "2.014e-14" 0 "0.9974" 0 "0.9952" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "315.3" 0 "8.68" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.135e-11" 0 "0" 0 "0" 0 "6.395e-12" 0>
+  </Model>
+</Component>
+
+<Component BC857>
+  <Description>
+    PNP transistor
+    from ph_bjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BC857_ 1 0 0 8 -26 0 0 "pnp" 0 "2.014e-14" 0 "0.9974" 0 "0.9952" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "315.3" 0 "8.68" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.135e-11" 0 "0" 0 "0" 0 "6.395e-12" 0>
+  </Model>
+</Component>
+
+<Component BC857AM>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BC857AM_ 1 0 0 8 -26 0 0 "pnp" 0 "1.17e-14" 0 "0.9972" 0 "0.9967" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "161.3" 0 "6.78" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.325e-11" 0 "0" 0 "0" 0 "6.396e-12" 0>
+  </Model>
+</Component>
+
+<Component BC857BLP>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BC857BLP_ 1 0 0 8 -26 0 0 "pnp" 0 "3.72e-15" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "650" 0 "4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.68e-11" 0 "0" 0 "0" 0 "8.67e-12" 0>
+  </Model>
+</Component>
+
+<Component BC857BLP4>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BC857BLP4_ 1 0 0 8 -26 0 0 "pnp" 0 "2.24e-15" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "333" 0 "4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.48e-11" 0 "0" 0 "0" 0 "8.09e-12" 0>
+  </Model>
+</Component>
+
+<Component BC857CM>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BC857CM_ 1 0 0 8 -26 0 0 "pnp" 0 "1.17e-14" 0 "0.9972" 0 "0.9967" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "161.3" 0 "6.78" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.325e-11" 0 "0" 0 "0" 0 "6.396e-12" 0>
+  </Model>
+</Component>
+
+<Component BC857W>
+  <Description>
+    PNP transistor
+    from ph_bjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BC857W_ 1 0 0 8 -26 0 0 "pnp" 0 "2.014e-14" 0 "0.9974" 0 "0.9952" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "315.3" 0 "8.68" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.135e-11" 0 "0" 0 "0" 0 "6.395e-12" 0>
+  </Model>
+</Component>
+
+<Component BC858W>
+  <Description>
+    PNP transistor
+    from ph_bjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BC858W_ 1 0 0 8 -26 0 0 "pnp" 0 "2.014e-14" 0 "0.9974" 0 "0.9952" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "315.3" 0 "8.68" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.135e-11" 0 "0" 0 "0" 0 "6.395e-12" 0>
+  </Model>
+</Component>
+
+<Component BC860BW>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BC860BW_ 1 0 0 8 -26 0 0 "pnp" 0 "2.014e-14" 0 "0.9974" 0 "0.9952" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "315.3" 0 "8.68" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.135e-11" 0 "0" 0 "0" 0 "6.395e-12" 0>
+  </Model>
+</Component>
+
+<Component BC860CW>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BC860CW_ 1 0 0 8 -26 0 0 "pnp" 0 "2.014e-14" 0 "0.9974" 0 "0.9952" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "315.3" 0 "8.68" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.135e-11" 0 "0" 0 "0" 0 "6.395e-12" 0>
+  </Model>
+</Component>
+
+<Component BC869-16>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BC869_16_ 1 0 0 8 -26 0 0 "pnp" 0 "2.105e-13" 0 "0.9952" 0 "0.9869" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "281.1" 0 "45.67" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.046e-10" 0 "0" 0 "0" 0 "1.378e-10" 0>
+  </Model>
+</Component>
+
+<Component BC869-25>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BC869_25_ 1 0 0 8 -26 0 0 "pnp" 0 "2.105e-13" 0 "0.9952" 0 "0.9869" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "281.1" 0 "45.67" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.046e-10" 0 "0" 0 "0" 0 "1.378e-10" 0>
+  </Model>
+</Component>
+
+<Component BCP51>
+  <Description>
+    PNP transistor
+    from ph_bjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BCP51_ 1 0 0 8 -26 0 0 "pnp" 0 "6.153e-14" 0 "0.9911" 0 "0.9965" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "150.8" 0 "8.074" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.157e-10" 0 "0" 0 "0" 0 "5.264e-11" 0>
+  </Model>
+</Component>
+
+<Component BCP51-10>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BCP51_10_ 1 0 0 8 -26 0 0 "pnp" 0 "6.153e-14" 0 "0.9911" 0 "0.9965" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "150.8" 0 "8.074" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.157e-10" 0 "0" 0 "0" 0 "5.264e-11" 0>
+  </Model>
+</Component>
+
+<Component BCP51-16>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BCP51_16_ 1 0 0 8 -26 0 0 "pnp" 0 "6.153e-14" 0 "0.9911" 0 "0.9965" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "150.8" 0 "8.074" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.157e-10" 0 "0" 0 "0" 0 "5.264e-11" 0>
+  </Model>
+</Component>
+
+<Component BCP52>
+  <Description>
+    PNP transistor
+    from infineon.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BCP52_ 1 0 0 8 -26 0 0 "pnp" 0 "4.6e-12" 0 "1.19" 0 "1.23" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "185" 0 "4.28" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.27e-10" 0 "0" 0 "0" 0 "8e-11" 0>
+  </Model>
+</Component>
+
+<Component BCP52-10>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BCP52_10_ 1 0 0 8 -26 0 0 "pnp" 0 "6.153e-14" 0 "0.9911" 0 "0.9965" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "150.8" 0 "8.074" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.157e-10" 0 "0" 0 "0" 0 "5.264e-11" 0>
+  </Model>
+</Component>
+
+<Component BCP52-16>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BCP52_16_ 1 0 0 8 -26 0 0 "pnp" 0 "6.153e-14" 0 "0.9911" 0 "0.9965" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "150.8" 0 "8.074" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.157e-10" 0 "0" 0 "0" 0 "5.264e-11" 0>
+  </Model>
+</Component>
+
+<Component BCP53>
+  <Description>
+    PNP transistor
+    from infineon.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BCP53_ 1 0 0 8 -26 0 0 "pnp" 0 "4.6e-12" 0 "1.19" 0 "1.23" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "185" 0 "4.28" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.27e-10" 0 "0" 0 "0" 0 "8e-11" 0>
+  </Model>
+</Component>
+
+<Component BCP53-10>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BCP53_10_ 1 0 0 8 -26 0 0 "pnp" 0 "6.153e-14" 0 "0.9911" 0 "0.9965" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "150.8" 0 "8.074" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.157e-10" 0 "0" 0 "0" 0 "5.264e-11" 0>
+  </Model>
+</Component>
+
+<Component BCP53-16>
+  <Description>
+    PNP transistor
+    from ph_bjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BCP53_16_ 1 0 0 8 -26 0 0 "pnp" 0 "6.153e-14" 0 "0.9911" 0 "0.9965" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "150.8" 0 "8.074" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.157e-10" 0 "0" 0 "0" 0 "5.264e-11" 0>
+  </Model>
+</Component>
+
+<Component BCP69-16>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BCP69_16_ 1 0 0 8 -26 0 0 "pnp" 0 "2.105e-13" 0 "0.9952" 0 "0.9869" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "281.1" 0 "45.67" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.046e-10" 0 "0" 0 "0" 0 "1.378e-10" 0>
+  </Model>
+</Component>
+
+<Component BCP69-25>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BCP69_25_ 1 0 0 8 -26 0 0 "pnp" 0 "2.105e-13" 0 "0.9952" 0 "0.9869" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "281.1" 0 "45.67" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.046e-10" 0 "0" 0 "0" 0 "1.378e-10" 0>
+  </Model>
+</Component>
+
+<Component BCX42_ZX>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BCX42_ZX_ 1 0 0 8 -26 0 0 "pnp" 0 "1.3e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "220" 0 "8" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.12e-10" 0 "0" 0 "0" 0 "2.8e-11" 0>
+  </Model>
+</Component>
+
+<Component BCX51-10>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BCX51_10_ 1 0 0 8 -26 0 0 "pnp" 0 "6.153e-14" 0 "0.9911" 0 "0.9965" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "150.8" 0 "8.074" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.157e-10" 0 "0" 0 "0" 0 "5.264e-11" 0>
+  </Model>
+</Component>
+
+<Component BCX51-16>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BCX51_16_ 1 0 0 8 -26 0 0 "pnp" 0 "6.153e-14" 0 "0.9911" 0 "0.9965" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "150.8" 0 "8.074" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.157e-10" 0 "0" 0 "0" 0 "5.264e-11" 0>
+  </Model>
+</Component>
+
+<Component BCX52>
+  <Description>
+    PNP transistor
+    from infineon.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BCX52_ 1 0 0 8 -26 0 0 "pnp" 0 "4.6e-12" 0 "1.19" 0 "1.23" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "185" 0 "4.28" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.27e-10" 0 "0" 0 "0" 0 "8e-11" 0>
+  </Model>
+</Component>
+
+<Component BCX52-10>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BCX52_10_ 1 0 0 8 -26 0 0 "pnp" 0 "6.153e-14" 0 "0.9911" 0 "0.9965" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "150.8" 0 "8.074" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.157e-10" 0 "0" 0 "0" 0 "5.264e-11" 0>
+  </Model>
+</Component>
+
+<Component BCX52-16>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BCX52_16_ 1 0 0 8 -26 0 0 "pnp" 0 "6.153e-14" 0 "0.9911" 0 "0.9965" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "150.8" 0 "8.074" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.157e-10" 0 "0" 0 "0" 0 "5.264e-11" 0>
+  </Model>
+</Component>
+
+<Component BCX53>
+  <Description>
+    PNP transistor
+    from infineon.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BCX53_ 1 0 0 8 -26 0 0 "pnp" 0 "4.6e-12" 0 "1.19" 0 "1.23" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "185" 0 "4.28" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.27e-10" 0 "0" 0 "0" 0 "8e-11" 0>
+  </Model>
+</Component>
+
+<Component BCX53-10>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BCX53_10_ 1 0 0 8 -26 0 0 "pnp" 0 "6.153e-14" 0 "0.9911" 0 "0.9965" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "150.8" 0 "8.074" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.157e-10" 0 "0" 0 "0" 0 "5.264e-11" 0>
+  </Model>
+</Component>
+
+<Component BCX53-16>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BCX53_16_ 1 0 0 8 -26 0 0 "pnp" 0 "6.153e-14" 0 "0.9911" 0 "0.9965" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "150.8" 0 "8.074" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.157e-10" 0 "0" 0 "0" 0 "5.264e-11" 0>
+  </Model>
+</Component>
+
+<Component BCX5316>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BCX5316_ 1 0 0 8 -26 0 0 "pnp" 0 "2e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "300" 0 "20" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.1e-10" 0 "0" 0 "0" 0 "3.6e-11" 0>
+  </Model>
+</Component>
+
+<Component BD136_10>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD136_10_ 1 0 0 8 -26 0 0 "pnp" 0 "9.99996e-15" 0 "1.00163" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "199.996" 0 "0.0996713" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component BD136_16>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD136_16_ 1 0 0 8 -26 0 0 "pnp" 0 "9.99996e-15" 0 "1.00163" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "199.996" 0 "0.0996713" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component BD136_6>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD136_6_ 1 0 0 8 -26 0 0 "pnp" 0 "9.99996e-15" 0 "1.00163" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "199.996" 0 "0.0996713" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component BD138>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD138_ 1 0 0 8 -26 0 0 "pnp" 0 "9.99996e-15" 0 "1.00163" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "199.996" 0 "0.0996713" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component BD138_10>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD138_10_ 1 0 0 8 -26 0 0 "pnp" 0 "9.99996e-15" 0 "1.00163" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "199.996" 0 "0.0996713" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component BD138_16>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD138_16_ 1 0 0 8 -26 0 0 "pnp" 0 "9.99996e-15" 0 "1.00163" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "199.996" 0 "0.0996713" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component BD138_6>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD138_6_ 1 0 0 8 -26 0 0 "pnp" 0 "9.99996e-15" 0 "1.00163" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "199.996" 0 "0.0996713" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component BD140_10>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD140_10_ 1 0 0 8 -26 0 0 "pnp" 0 "9.99996e-15" 0 "1.00163" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "199.996" 0 "0.0996713" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component BD140_16>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD140_16_ 1 0 0 8 -26 0 0 "pnp" 0 "9.99996e-15" 0 "1.00163" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "199.996" 0 "0.0996713" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component BD140_6>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD140_6_ 1 0 0 8 -26 0 0 "pnp" 0 "9.99996e-15" 0 "1.00163" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "199.996" 0 "0.0996713" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component BD176>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD176_ 1 0 0 8 -26 0 0 "pnp" 0 "1.00063e-14" 0 "0.86999" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "182.793" 0 "0.117593" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component BD176_10>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD176_10_ 1 0 0 8 -26 0 0 "pnp" 0 "1.00063e-14" 0 "0.86999" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "182.793" 0 "0.117593" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component BD176_16>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD176_16_ 1 0 0 8 -26 0 0 "pnp" 0 "1.00063e-14" 0 "0.86999" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "182.793" 0 "0.117593" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component BD176_6>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD176_6_ 1 0 0 8 -26 0 0 "pnp" 0 "1.00063e-14" 0 "0.86999" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "182.793" 0 "0.117593" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component BD180>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD180_ 1 0 0 8 -26 0 0 "pnp" 0 "1.00063e-14" 0 "0.86999" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "182.793" 0 "0.117593" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component BD180_10>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD180_10_ 1 0 0 8 -26 0 0 "pnp" 0 "1.00063e-14" 0 "0.86999" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "182.793" 0 "0.117593" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component BD180_6>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD180_6_ 1 0 0 8 -26 0 0 "pnp" 0 "1.00063e-14" 0 "0.86999" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "182.793" 0 "0.117593" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component BD234>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD234_ 1 0 0 8 -26 0 0 "pnp" 0 "9.80637e-15" 0 "0.850134" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "186.156" 0 "0.0425935" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component BD236>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD236_ 1 0 0 8 -26 0 0 "pnp" 0 "9.80637e-15" 0 "0.850134" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "186.156" 0 "0.0425935" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component BD240>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD240_ 1 0 0 8 -26 0 0 "pnp" 0 "9.99993e-15" 0 "0.998349" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "172.805" 0 "0.10172" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component BD240A>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD240A_ 1 0 0 8 -26 0 0 "pnp" 0 "9.99993e-15" 0 "0.998349" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "172.805" 0 "0.10172" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component BD240B>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD240B_ 1 0 0 8 -26 0 0 "pnp" 0 "9.99993e-15" 0 "0.998349" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "172.805" 0 "0.10172" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component BD240C>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD240C_ 1 0 0 8 -26 0 0 "pnp" 0 "9.99993e-15" 0 "0.998349" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "172.805" 0 "0.10172" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component BD242>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD242_ 1 0 0 8 -26 0 0 "pnp" 0 "1.46455e-14" 0 "0.828515" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "163.466" 0 "0.00263774" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.03607e-10" 0 "0" 0 "0" 0 "3.0386e-10" 0>
+  </Model>
+</Component>
+
+<Component BD242A>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD242A_ 1 0 0 8 -26 0 0 "pnp" 0 "1.46455e-14" 0 "0.828515" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "163.466" 0 "0.00263774" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.03607e-10" 0 "0" 0 "0" 0 "3.0386e-10" 0>
+  </Model>
+</Component>
+
+<Component BD242B>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD242B_ 1 0 0 8 -26 0 0 "pnp" 0 "1.46455e-14" 0 "0.828515" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "163.466" 0 "0.00263774" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.03607e-10" 0 "0" 0 "0" 0 "3.0386e-10" 0>
+  </Model>
+</Component>
+
+<Component BD242C>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD242C_ 1 0 0 8 -26 0 0 "pnp" 0 "1.46455e-14" 0 "0.828515" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "163.466" 0 "0.00263774" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.03607e-10" 0 "0" 0 "0" 0 "3.0386e-10" 0>
+  </Model>
+</Component>
+
+<Component BD244>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD244_ 1 0 0 8 -26 0 0 "pnp" 0 "2.233e-14" 0 "0.832965" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "193.054" 0 "0.0513041" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.95393e-10" 0 "0" 0 "0" 0 "1.23188e-10" 0>
+  </Model>
+</Component>
+
+<Component BD244B>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD244B_ 1 0 0 8 -26 0 0 "pnp" 0 "2.233e-14" 0 "0.832965" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "193.054" 0 "0.0513041" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.95393e-10" 0 "0" 0 "0" 0 "1.23188e-10" 0>
+  </Model>
+</Component>
+
+<Component BD244C>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD244C_ 1 0 0 8 -26 0 0 "pnp" 0 "2.233e-14" 0 "0.832965" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "193.054" 0 "0.0513041" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.95393e-10" 0 "0" 0 "0" 0 "1.23188e-10" 0>
+  </Model>
+</Component>
+
+<Component BD318>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD318_ 1 0 0 8 -26 0 0 "pnp" 0 "1.01397e-14" 0 "0.745376" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "632.889" 0 "0.100291" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component BD442>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD442_ 1 0 0 8 -26 0 0 "pnp" 0 "2.27594e-14" 0 "0.813069" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "199.897" 0 "0.00231125" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component BD786>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD786_ 1 0 0 8 -26 0 0 "pnp" 0 "1.01538e-14" 0 "0.906661" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "113.197" 0 "0.417884" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.10353e-10" 0 "0" 0 "0" 0 "1.23638e-10" 0>
+  </Model>
+</Component>
+
+<Component BD788>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD788_ 1 0 0 8 -26 0 0 "pnp" 0 "1.01538e-14" 0 "0.906661" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "113.197" 0 "0.417884" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.10353e-10" 0 "0" 0 "0" 0 "1.23638e-10" 0>
+  </Model>
+</Component>
+
+<Component BD790>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD790_ 1 0 0 8 -26 0 0 "pnp" 0 "9.80734e-15" 0 "0.905567" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "361.552" 0 "0.357924" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.10319e-10" 0 "0" 0 "0" 0 "6.31369e-11" 0>
+  </Model>
+</Component>
+
+<Component BD792>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD792_ 1 0 0 8 -26 0 0 "pnp" 0 "9.80734e-15" 0 "0.905567" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "361.552" 0 "0.357924" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.10319e-10" 0 "0" 0 "0" 0 "6.31369e-11" 0>
+  </Model>
+</Component>
+
+<Component BD796>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD796_ 1 0 0 8 -26 0 0 "pnp" 0 "1.03144e-14" 0 "0.739234" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "199.993" 0 "0.192693" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component BD798>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD798_ 1 0 0 8 -26 0 0 "pnp" 0 "1.03144e-14" 0 "0.739234" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "199.993" 0 "0.192693" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component BD800>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD800_ 1 0 0 8 -26 0 0 "pnp" 0 "1.03144e-14" 0 "0.739234" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "218.94" 0 "0.210392" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component BD802>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD802_ 1 0 0 8 -26 0 0 "pnp" 0 "1.03144e-14" 0 "0.739234" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "218.94" 0 "0.210392" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component BD806>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD806_ 1 0 0 8 -26 0 0 "pnp" 0 "1.07246e-14" 0 "0.748788" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "207.411" 0 "0.0993016" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component BD808>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD808_ 1 0 0 8 -26 0 0 "pnp" 0 "1.07246e-14" 0 "0.748788" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "207.411" 0 "0.0993016" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component BD810>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BD810_ 1 0 0 8 -26 0 0 "pnp" 0 "1.07246e-14" 0 "0.748788" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "207.411" 0 "0.0993016" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component BF421>
+  <Description>
+    PNP transistor
+    from ph_bjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BF421_ 1 0 0 8 -26 0 0 "pnp" 0 "9.124e-15" 0 "0.9904" 0 "0.99" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "198.2" 0 "1.256" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.447e-11" 0 "0" 0 "0" 0 "8.483e-12" 0>
+  </Model>
+</Component>
+
+<Component BF621_ZX>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BF621_ZX_ 1 0 0 8 -26 0 0 "pnp" 0 "4e-14" 0 "1.01" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "105" 0 "4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "8.09e-11" 0 "0" 0 "0" 0 "1.69e-11" 0>
+  </Model>
+</Component>
+
+<Component BF623_ZX>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BF623_ZX_ 1 0 0 8 -26 0 0 "pnp" 0 "4e-14" 0 "1.01" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "105" 0 "4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "8.09e-11" 0 "0" 0 "0" 0 "1.69e-11" 0>
+  </Model>
+</Component>
+
+<Component BF723>
+  <Description>
+    PNP transistor
+    from infineon.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BF723_ 1 0 0 8 -26 0 0 "pnp" 0 "5.35e-16" 0 "0.873" 0 "0.984" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "140" 0 "0.01" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.2e-11" 0 "0" 0 "0" 0 "1.65e-11" 0>
+  </Model>
+</Component>
+
+<Component BF824W>
+  <Description>
+    PNP transistor
+    from ph_bjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BF824W_ 1 0 0 8 -26 0 0 "pnp" 0 "2.948e-16" 0 "0.99" 0 "0.9809" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "42" 0 "1.5" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.453e-12" 0 "0" 0 "0" 0 "3.237e-12" 0>
+  </Model>
+</Component>
+
+<Component BFN17_ZX>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BFN17_ZX_ 1 0 0 8 -26 0 0 "pnp" 0 "4e-14" 0 "1.01" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "105" 0 "4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "8.09e-11" 0 "0" 0 "0" 0 "1.69e-11" 0>
+  </Model>
+</Component>
+
+<Component BFN19_ZX>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BFN19_ZX_ 1 0 0 8 -26 0 0 "pnp" 0 "4e-14" 0 "1.01" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "105" 0 "4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "8.09e-11" 0 "0" 0 "0" 0 "1.69e-11" 0>
+  </Model>
+</Component>
+
+<Component BFN23>
+  <Description>
+    PNP transistor
+    from infineon.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BFN23_ 1 0 0 8 -26 0 0 "pnp" 0 "5.35e-16" 0 "0.873" 0 "0.984" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "140" 0 "0.01" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.2e-11" 0 "0" 0 "0" 0 "1.65e-11" 0>
+  </Model>
+</Component>
+
+<Component BFN27>
+  <Description>
+    PNP transistor
+    from infineon.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BFN27_ 1 0 0 8 -26 0 0 "pnp" 0 "9.53e-14" 0 "1" 0 "1.55" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "98" 0 "4.78" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.54e-11" 0 "0" 0 "0" 0 "4.66e-11" 0>
+  </Model>
+</Component>
+
+<Component BFN39>
+  <Description>
+    PNP transistor
+    from infineon.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BFN39_ 1 0 0 8 -26 0 0 "pnp" 0 "9.53e-14" 0 "1" 0 "1.55" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "98" 0 "4.78" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.54e-11" 0 "0" 0 "0" 0 "4.66e-11" 0>
+  </Model>
+</Component>
+
+<Component BFP26>
+  <Description>
+    PNP transistor
+    from infineon.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BFP26_ 1 0 0 8 -26 0 0 "pnp" 0 "9.53e-14" 0 "1" 0 "1.55" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "98" 0 "4.78" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.54e-11" 0 "0" 0 "0" 0 "4.66e-11" 0>
+  </Model>
+</Component>
+
+<Component BSR15>
+  <Description>
+    PNP transistor
+    from ph_bjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BSR15_ 1 0 0 8 -26 0 0 "pnp" 0 "4.43e-14" 0 "0.9912" 0 "0.9921" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "247" 0 "17.69" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.37e-11" 0 "0" 0 "0" 0 "2.203e-11" 0>
+  </Model>
+</Component>
+
+<Component BSR16>
+  <Description>
+    PNP transistor
+    from ph_bjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BSR16_ 1 0 0 8 -26 0 0 "pnp" 0 "4.43e-14" 0 "0.9912" 0 "0.9921" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "247" 0 "17.69" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.37e-11" 0 "0" 0 "0" 0 "2.203e-11" 0>
+  </Model>
+</Component>
+
+<Component BSR20>
+  <Description>
+    PNP transistor
+    from ph_bjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BSR20_ 1 0 0 8 -26 0 0 "pnp" 0 "1.256e-14" 0 "0.9845" 0 "0.972" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "133.5" 0 "3.585" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.733e-11" 0 "0" 0 "0" 0 "1.457e-11" 0>
+  </Model>
+</Component>
+
+<Component BSR20A>
+  <Description>
+    PNP transistor
+    from ph_bjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BSR20A_ 1 0 0 8 -26 0 0 "pnp" 0 "1.256e-14" 0 "0.9845" 0 "0.972" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "133.5" 0 "3.585" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.733e-11" 0 "0" 0 "0" 0 "1.457e-11" 0>
+  </Model>
+</Component>
+
+<Component BST15_ZX>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BST15_ZX_ 1 0 0 8 -26 0 0 "pnp" 0 "4e-14" 0 "1.01" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "105" 0 "4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "8.09e-11" 0 "0" 0 "0" 0 "1.69e-11" 0>
+  </Model>
+</Component>
+
+<Component BST16_ZX>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT BST16_ZX_ 1 0 0 8 -26 0 0 "pnp" 0 "4e-14" 0 "1.01" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "105" 0 "4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "8.09e-11" 0 "0" 0 "0" 0 "1.69e-11" 0>
+  </Model>
+</Component>
+
+<Component D45H1>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT D45H1_ 1 0 0 8 -26 0 0 "pnp" 0 "1.00341e-14" 0 "0.961032" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "523.707" 0 "0.113812" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "1.05351e-09" 0>
+  </Model>
+</Component>
+
+<Component D45H10>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT D45H10_ 1 0 0 8 -26 0 0 "pnp" 0 "1.00341e-14" 0 "0.961032" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "523.707" 0 "0.113812" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "1.05351e-09" 0>
+  </Model>
+</Component>
+
+<Component D45H2>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT D45H2_ 1 0 0 8 -26 0 0 "pnp" 0 "1.00341e-14" 0 "0.961032" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "581.74" 0 "0.148701" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "1.05351e-09" 0>
+  </Model>
+</Component>
+
+<Component D45H4>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT D45H4_ 1 0 0 8 -26 0 0 "pnp" 0 "1.00341e-14" 0 "0.961032" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "523.707" 0 "0.113812" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "1.05351e-09" 0>
+  </Model>
+</Component>
+
+<Component D45H5>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT D45H5_ 1 0 0 8 -26 0 0 "pnp" 0 "1.00341e-14" 0 "0.961032" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "581.74" 0 "0.148701" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "1.05351e-09" 0>
+  </Model>
+</Component>
+
+<Component D45H7>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT D45H7_ 1 0 0 8 -26 0 0 "pnp" 0 "1.00341e-14" 0 "0.961032" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "523.707" 0 "0.113812" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "1.05351e-09" 0>
+  </Model>
+</Component>
+
+<Component D45H8>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT D45H8_ 1 0 0 8 -26 0 0 "pnp" 0 "1.00341e-14" 0 "0.961032" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "581.74" 0 "0.148701" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "1.05351e-09" 0>
+  </Model>
+</Component>
+
+<Component D45VH1>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT D45VH1_ 1 0 0 8 -26 0 0 "pnp" 0 "9.94588e-15" 0 "0.963026" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "266.486" 0 "0.148688" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5.49658e-10" 0>
+  </Model>
+</Component>
+
+<Component D45VH10>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT D45VH10_ 1 0 0 8 -26 0 0 "pnp" 0 "9.94588e-15" 0 "0.963026" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "266.486" 0 "0.148688" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5.49658e-10" 0>
+  </Model>
+</Component>
+
+<Component D45VH4>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT D45VH4_ 1 0 0 8 -26 0 0 "pnp" 0 "9.94588e-15" 0 "0.963026" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "266.486" 0 "0.148688" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5.49658e-10" 0>
+  </Model>
+</Component>
+
+<Component D45VH7>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT D45VH7_ 1 0 0 8 -26 0 0 "pnp" 0 "9.94588e-15" 0 "0.963026" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "266.486" 0 "0.148688" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5.49658e-10" 0>
+  </Model>
+</Component>
+
+<Component DJT4030P>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT DJT4030P_ 1 0 0 8 -26 0 0 "pnp" 0 "5.5e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "360" 0 "55" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.8e-10" 0 "0" 0 "0" 0 "1.11e-10" 0>
+  </Model>
+</Component>
+
+<Component DMB2227A_PNP>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT DMB2227A_PNP_ 1 0 0 8 -26 0 0 "pnp" 0 "6.6e-15" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "151" 0 "4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.1e-11" 0 "0" 0 "0" 0 "1.48e-11" 0>
+  </Model>
+</Component>
+
+<Component DMMBR521>
+  <Description>
+    PNP transistor
+    from m_rfdev.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT DMMBR521_ 1 0 0 8 -26 0 0 "pnp" 0 "1.755e-15" 0 "1.004" 0 "0.9993" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "107" 0 "47" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.9e-12" 0 "0" 0 "0" 0 "1.7e-12" 0>
+  </Model>
+</Component>
+
+<Component DMRF5211>
+  <Description>
+    PNP transistor
+    from m_rfdev.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT DMRF5211_ 1 0 0 8 -26 0 0 "pnp" 0 "1.755e-15" 0 "1.004" 0 "0.9993" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "107" 0 "47" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.9e-12" 0 "0" 0 "0" 0 "1.7e-12" 0>
+  </Model>
+</Component>
+
+<Component DP350T05>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT DP350T05_ 1 0 0 8 -26 0 0 "pnp" 0 "1.77e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "185" 0 "4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.32e-11" 0 "0" 0 "0" 0 "1.18e-11" 0>
+  </Model>
+</Component>
+
+<Component DPBT8105>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT DPBT8105_ 1 0 0 8 -26 0 0 "pnp" 0 "1.01e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "410" 0 "4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.17e-10" 0 "0" 0 "0" 0 "2.84e-11" 0>
+  </Model>
+</Component>
+
+<Component DPLS160>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT DPLS160_ 1 0 0 8 -26 0 0 "pnp" 0 "2.94e-15" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "327" 0 "4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.3e-10" 0 "0" 0 "0" 0 "3.12e-11" 0>
+  </Model>
+</Component>
+
+<Component DPLS160V>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT DPLS160V_ 1 0 0 8 -26 0 0 "pnp" 0 "2.94e-15" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "327" 0 "4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.3e-10" 0 "0" 0 "0" 0 "3.12e-11" 0>
+  </Model>
+</Component>
+
+<Component DPLS350E>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT DPLS350E_ 1 0 0 8 -26 0 0 "pnp" 0 "9.4e-15" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "382" 0 "4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.37e-10" 0 "0" 0 "0" 0 "7.67e-11" 0>
+  </Model>
+</Component>
+
+<Component DPLS350Y>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT DPLS350Y_ 1 0 0 8 -26 0 0 "pnp" 0 "9.4e-15" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "382" 0 "4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.37e-10" 0 "0" 0 "0" 0 "7.67e-11" 0>
+  </Model>
+</Component>
+
+<Component DSS5140U>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT DSS5140U_ 1 0 0 8 -26 0 0 "pnp" 0 "3e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "430" 0 "29" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.58e-10" 0 "0" 0 "0" 0 "5.1e-11" 0>
+  </Model>
+</Component>
+
+<Component DSS5140V>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT DSS5140V_ 1 0 0 8 -26 0 0 "pnp" 0 "3e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "430" 0 "29" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.58e-10" 0 "0" 0 "0" 0 "5.1e-11" 0>
+  </Model>
+</Component>
+
+<Component DSS5160U>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT DSS5160U_ 1 0 0 8 -26 0 0 "pnp" 0 "2.2e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "300" 0 "24" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.68e-10" 0 "0" 0 "0" 0 "4.9e-11" 0>
+  </Model>
+</Component>
+
+<Component DSS5240T>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT DSS5240T_ 1 0 0 8 -26 0 0 "pnp" 0 "4e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "470" 0 "97" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.83e-10" 0 "0" 0 "0" 0 "5.8e-11" 0>
+  </Model>
+</Component>
+
+<Component DSS60600MZ4>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT DSS60600MZ4_ 1 0 0 8 -26 0 0 "pnp" 0 "5.3e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "220" 0 "45" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.5e-10" 0 "0" 0 "0" 0 "1.7e-10" 0>
+  </Model>
+</Component>
+
+<Component DXT2013P5>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT DXT2013P5_ 1 0 0 8 -26 0 0 "pnp" 0 "1e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "200" 0 "22" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.7e-10" 0 "0" 0 "0" 0 "1.36e-10" 0>
+  </Model>
+</Component>
+
+<Component DXT3906>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT DXT3906_ 1 0 0 8 -26 0 0 "pnp" 0 "2.87e-16" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "160" 0 "4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "8.98e-12" 0 "0" 0 "0" 0 "6.15e-12" 0>
+  </Model>
+</Component>
+
+<Component DXT5401>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT DXT5401_ 1 0 0 8 -26 0 0 "pnp" 0 "6e-14" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "130" 0 "6.5" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.3e-11" 0 "0" 0 "0" 0 "1.3e-11" 0>
+  </Model>
+</Component>
+
+<Component DXT751>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT DXT751_ 1 0 0 8 -26 0 0 "pnp" 0 "8.12e-15" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "171" 0 "4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.21e-10" 0 "0" 0 "0" 0 "7.93e-11" 0>
+  </Model>
+</Component>
+
+<Component DZT5401>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT DZT5401_ 1 0 0 8 -26 0 0 "pnp" 0 "6e-14" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "130" 0 "6.5" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.3e-11" 0 "0" 0 "0" 0 "1.3e-11" 0>
+  </Model>
+</Component>
+
+<Component DZT591C>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT DZT591C_ 1 0 0 8 -26 0 0 "pnp" 0 "2.33e-14" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "261" 0 "4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.16e-10" 0 "0" 0 "0" 0 "3.67e-11" 0>
+  </Model>
+</Component>
+
+<Component FCX1147A>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT FCX1147A_ 1 0 0 8 -26 0 0 "pnp" 0 "1.272e-12" 0 "0.989" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "500" 0 "90" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.6e-10" 0 "0" 0 "0" 0 "2.55e-10" 0>
+  </Model>
+</Component>
+
+<Component FCX1149A>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT FCX1149A_ 1 0 0 8 -26 0 0 "pnp" 0 "9.5e-13" 0 "1.002" 0 "0.997" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "520" 0 "40" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.9e-10" 0 "0" 0 "0" 0 "1.5e-10" 0>
+  </Model>
+</Component>
+
+<Component FCX1151A>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT FCX1151A_ 1 0 0 8 -26 0 0 "pnp" 0 "1.7e-12" 0 "1.004" 0 "0.97" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "562" 0 "38" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.4e-10" 0 "0" 0 "0" 0 "1.6e-10" 0>
+  </Model>
+</Component>
+
+<Component FCX2016>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT FCX2016_ 1 0 0 8 -26 0 0 "pnp" 0 "1e-12" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "550" 0 "75" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.42e-10" 0 "0" 0 "0" 0 "1.09e-10" 0>
+  </Model>
+</Component>
+
+<Component FCX555>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT FCX555_ 1 0 0 8 -26 0 0 "pnp" 0 "1.3e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "220" 0 "8" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.12e-10" 0 "0" 0 "0" 0 "2.8e-11" 0>
+  </Model>
+</Component>
+
+<Component FCX560>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT FCX560_ 1 0 0 8 -26 0 0 "pnp" 0 "4e-14" 0 "0.98" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "140" 0 "2" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.003e-10" 0 "0" 0 "0" 0 "2.9e-11" 0>
+  </Model>
+</Component>
+
+<Component FCX589>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT FCX589_ 1 0 0 8 -26 0 0 "pnp" 0 "1.3e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "200" 0 "50" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.209e-10" 0 "0" 0 "0" 0 "5.5e-11" 0>
+  </Model>
+</Component>
+
+<Component FCX591>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT FCX591_ 1 0 0 8 -26 0 0 "pnp" 0 "3.2e-14" 0 "0.977" 0 "0.986" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "170" 0 "50" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.04e-10" 0 "0" 0 "0" 0 "3.05e-11" 0>
+  </Model>
+</Component>
+
+<Component FCX591A_ZX>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT FCX591A_ZX_ 1 0 0 8 -26 0 0 "pnp" 0 "3.0572e-13" 0 "1.0103" 0 "1.007" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "450" 0 "160" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.1e-11" 0 "0" 0 "0" 0 "4.2e-11" 0>
+  </Model>
+</Component>
+
+<Component FCX593>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT FCX593_ 1 0 0 8 -26 0 0 "pnp" 0 "2e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "300" 0 "20" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.1e-10" 0 "0" 0 "0" 0 "3.6e-11" 0>
+  </Model>
+</Component>
+
+<Component FCX596_ZX>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT FCX596_ZX_ 1 0 0 8 -26 0 0 "pnp" 0 "1.3e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "220" 0 "8" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.12e-10" 0 "0" 0 "0" 0 "2.8e-11" 0>
+  </Model>
+</Component>
+
+<Component FCX717>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT FCX717_ 1 0 0 8 -26 0 0 "pnp" 0 "5.5e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "500" 0 "280" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.236e-10" 0 "0" 0 "0" 0 "1.169e-10" 0>
+  </Model>
+</Component>
+
+<Component FCX718>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT FCX718_ 1 0 0 8 -26 0 0 "pnp" 0 "6.8e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "480" 0 "70" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.036e-10" 0 "0" 0 "0" 0 "7.002e-11" 0>
+  </Model>
+</Component>
+
+<Component FCX789A>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT FCX789A_ 1 0 0 8 -26 0 0 "pnp" 0 "8.5083e-13" 0 "1.007" 0 "1.0025" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "540" 0 "180" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3e-10" 0 "0" 0 "0" 0 "1.4e-10" 0>
+  </Model>
+</Component>
+
+<Component FMMT549>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT FMMT549_ 1 0 0 8 -26 0 0 "pnp" 0 "1.3e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "200" 0 "50" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.209e-10" 0 "0" 0 "0" 0 "5.5e-11" 0>
+  </Model>
+</Component>
+
+<Component FMMT551>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT FMMT551_ 1 0 0 8 -26 0 0 "pnp" 0 "3.2e-14" 0 "0.977" 0 "0.986" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "120" 0 "35" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.04e-10" 0 "0" 0 "0" 0 "3.05e-11" 0>
+  </Model>
+</Component>
+
+<Component FMMT555_ZX>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT FMMT555_ZX_ 1 0 0 8 -26 0 0 "pnp" 0 "1.3e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "220" 0 "8" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.12e-10" 0 "0" 0 "0" 0 "2.8e-11" 0>
+  </Model>
+</Component>
+
+<Component FMMT576_ZX>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT FMMT576_ZX_ 1 0 0 8 -26 0 0 "pnp" 0 "1.3e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "220" 0 "8" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.12e-10" 0 "0" 0 "0" 0 "2.8e-11" 0>
+  </Model>
+</Component>
+
+<Component FMMT589>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT FMMT589_ 1 0 0 8 -26 0 0 "pnp" 0 "1.3e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "200" 0 "50" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.209e-10" 0 "0" 0 "0" 0 "5.5e-11" 0>
+  </Model>
+</Component>
+
+<Component FMMT591>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT FMMT591_ 1 0 0 8 -26 0 0 "pnp" 0 "3.2e-14" 0 "0.977" 0 "0.986" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "170" 0 "50" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.04e-10" 0 "0" 0 "0" 0 "3.05e-11" 0>
+  </Model>
+</Component>
+
+<Component FMMT593_ZX>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT FMMT593_ZX_ 1 0 0 8 -26 0 0 "pnp" 0 "2e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "300" 0 "20" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.1e-10" 0 "0" 0 "0" 0 "3.6e-11" 0>
+  </Model>
+</Component>
+
+<Component FMMT596_ZX>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT FMMT596_ZX_ 1 0 0 8 -26 0 0 "pnp" 0 "1.3e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "220" 0 "8" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.12e-10" 0 "0" 0 "0" 0 "2.8e-11" 0>
+  </Model>
+</Component>
+
+<Component FMMT6520_ZX>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT FMMT6520_ZX_ 1 0 0 8 -26 0 0 "pnp" 0 "4e-14" 0 "1.01" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "105" 0 "4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "8.09e-11" 0 "0" 0 "0" 0 "1.69e-11" 0>
+  </Model>
+</Component>
+
+<Component FMMT720>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT FMMT720_ 1 0 0 8 -26 0 0 "pnp" 0 "6.261e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "500" 0 "42" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.014e-10" 0 "0" 0 "0" 0 "5.954e-11" 0>
+  </Model>
+</Component>
+
+<Component FMMT722>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT FMMT722_ 1 0 0 8 -26 0 0 "pnp" 0 "6.348e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "450" 0 "25" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.99e-10" 0 "0" 0 "0" 0 "4.987e-11" 0>
+  </Model>
+</Component>
+
+<Component FMMTA56>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT FMMTA56_ 1 0 0 8 -26 0 0 "pnp" 0 "2e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "300" 0 "20" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.1e-10" 0 "0" 0 "0" 0 "3.6e-11" 0>
+  </Model>
+</Component>
+
+<Component FMMTA92_ZX>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT FMMTA92_ZX_ 1 0 0 8 -26 0 0 "pnp" 0 "4e-14" 0 "1.01" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "105" 0 "4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "8.09e-11" 0 "0" 0 "0" 0 "1.69e-11" 0>
+  </Model>
+</Component>
+
+<Component FMMTA93_ZX>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT FMMTA93_ZX_ 1 0 0 8 -26 0 0 "pnp" 0 "4e-14" 0 "1.01" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "105" 0 "4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "8.09e-11" 0 "0" 0 "0" 0 "1.69e-11" 0>
+  </Model>
+</Component>
+
+<Component FMMTL717_ZX>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT FMMTL717_ZX_ 1 0 0 8 -26 0 0 "pnp" 0 "3e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "450" 0 "80" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.02e-10" 0 "0" 0 "0" 0 "6.25e-11" 0>
+  </Model>
+</Component>
+
+<Component FMMTL718_ZX>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT FMMTL718_ZX_ 1 0 0 8 -26 0 0 "pnp" 0 "2e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "550" 0 "55" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.59e-11" 0 "0" 0 "0" 0 "4.34e-11" 0>
+  </Model>
+</Component>
+
+<Component FXT555_ZX>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT FXT555_ZX_ 1 0 0 8 -26 0 0 "pnp" 0 "1.3e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "220" 0 "8" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.12e-10" 0 "0" 0 "0" 0 "2.8e-11" 0>
+  </Model>
+</Component>
+
+<Component FZT2016>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT FZT2016_ 1 0 0 8 -26 0 0 "pnp" 0 "1e-12" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "550" 0 "75" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.42e-10" 0 "0" 0 "0" 0 "1.09e-10" 0>
+  </Model>
+</Component>
+
+<Component FZT948_ZX>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT FZT948_ZX_ 1 0 0 8 -26 0 0 "pnp" 0 "1.5554e-12" 0 "1.013" 0 "1.004" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "208" 0 "140" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.23e-09" 0 "0" 0 "0" 0 "4.4e-10" 0>
+  </Model>
+</Component>
+
+<Component FZT949_ZX>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT FZT949_ZX_ 1 0 0 8 -26 0 0 "pnp" 0 "1.5111e-12" 0 "1.0127" 0 "1.009" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "208" 0 "145" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.17e-09" 0 "0" 0 "0" 0 "3.62e-10" 0>
+  </Model>
+</Component>
+
+<Component FZT951_ZX>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT FZT951_ZX_ 1 0 0 8 -26 0 0 "pnp" 0 "1.3766e-12" 0 "1.013" 0 "1.0099" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "187" 0 "56" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.15e-09" 0 "0" 0 "0" 0 "2.87e-10" 0>
+  </Model>
+</Component>
+
+<Component FZT953_ZX>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT FZT953_ZX_ 1 0 0 8 -26 0 0 "pnp" 0 "1.6649e-12" 0 "1.0139" 0 "1.0107" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "220" 0 "40" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.1e-09" 0 "0" 0 "0" 0 "2.65e-10" 0>
+  </Model>
+</Component>
+
+<Component FZT955_ZX>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT FZT955_ZX_ 1 0 0 8 -26 0 0 "pnp" 0 "6e-13" 0 "1" 0 "1.0015" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "150" 0 "21" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.19e-09" 0 "0" 0 "0" 0 "2.16e-10" 0>
+  </Model>
+</Component>
+
+<Component FZT956_ZX>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT FZT956_ZX_ 1 0 0 8 -26 0 0 "pnp" 0 "3e-12" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "215" 0 "18" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.08e-09" 0 "0" 0 "0" 0 "1.91e-10" 0>
+  </Model>
+</Component>
+
+<Component FZT958_ZX>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT FZT958_ZX_ 1 0 0 8 -26 0 0 "pnp" 0 "1.6073e-12" 0 "1.013" 0 "1.05" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "215" 0 "3.5" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.05e-09" 0 "0" 0 "0" 0 "1.13e-10" 0>
+  </Model>
+</Component>
+
+<Component FZT968_ZX>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT FZT968_ZX_ 1 0 0 8 -26 0 0 "pnp" 0 "3.58e-12" 0 "1.015" 0 "1.01" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "500" 0 "245" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.05e-09" 0 "0" 0 "0" 0 "4.38e-10" 0>
+  </Model>
+</Component>
+
+<Component HFA3046P>
+  <Description>
+    PNP transistor
+    from intersil.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT HFA3046P_ 1 0 0 8 -26 0 0 "pnp" 0 "1.027e-16" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "52.28" 0 "7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.927e-13" 0 "0" 0 "0" 0 "4.951e-13" 0>
+  </Model>
+</Component>
+
+<Component LBN150B01_PNP>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT LBN150B01_PNP_ 1 0 0 8 -26 0 0 "pnp" 0 "7.21e-16" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "410" 0 "4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.09e-11" 0 "0" 0 "0" 0 "7.57e-12" 0>
+  </Model>
+</Component>
+
+<Component LS350>
+  <Description>
+    PNP transistor
+    from linearsystems.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT LS350_ 1 0 0 8 -26 0 0 "pnp" 0 "3.82645e-15" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "676.367" 0 "0.637555" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.9932e-12" 0 "0" 0 "0" 0 "2.5286e-12" 0>
+  </Model>
+</Component>
+
+<Component LS351>
+  <Description>
+    PNP transistor
+    from linearsystems.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT LS351_ 1 0 0 8 -26 0 0 "pnp" 0 "1.95421e-15" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "274.101" 0 "0.44876" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.16e-12" 0 "0" 0 "0" 0 "2.79e-12" 0>
+  </Model>
+</Component>
+
+<Component LS352>
+  <Description>
+    PNP transistor
+    from linearsystems.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT LS352_ 1 0 0 8 -26 0 0 "pnp" 0 "2.30762e-15" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "432.884" 0 "0.869008" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.69601e-12" 0 "0" 0 "0" 0 "1.87849e-12" 0>
+  </Model>
+</Component>
+
+<Component LS3550A>
+  <Description>
+    PNP transistor
+    from linearsystems.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT LS3550A_ 1 0 0 8 -26 0 0 "pnp" 0 "9.04319e-15" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "202.3" 0 "6.8657" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.48492e-12" 0 "0" 0 "0" 0 "6.02204e-12" 0>
+  </Model>
+</Component>
+
+<Component LS3550C>
+  <Description>
+    PNP transistor
+    from linearsystems.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT LS3550C_ 1 0 0 8 -26 0 0 "pnp" 0 "1.03548e-14" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "213.785" 0 "6.30165" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.56775e-12" 0 "0" 0 "0" 0 "4.46675e-12" 0>
+  </Model>
+</Component>
+
+<Component LS358>
+  <Description>
+    PNP transistor
+    from linearsystems.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT LS358_ 1 0 0 8 -26 0 0 "pnp" 0 "2.30493e-15" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "350.019" 0 "1.54339" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.27352e-12" 0 "0" 0 "0" 0 "3.40477e-12" 0>
+  </Model>
+</Component>
+
+<Component MJ14001>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MJ14001_ 1 0 0 8 -26 0 0 "pnp" 0 "9.88883e-15" 0 "0.62274" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "564.979" 0 "0.101971" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.06646e-09" 0 "0" 0 "0" 0 "1.47291e-09" 0>
+  </Model>
+</Component>
+
+<Component MJ14003>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MJ14003_ 1 0 0 8 -26 0 0 "pnp" 0 "9.88883e-15" 0 "0.62274" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "564.979" 0 "0.101971" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.06646e-09" 0 "0" 0 "0" 0 "1.47291e-09" 0>
+  </Model>
+</Component>
+
+<Component MJ15002>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MJ15002_ 1 0 0 8 -26 0 0 "pnp" 0 "9.77656e-15" 0 "0.757166" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "200" 0 "0.0995453" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.31722e-09" 0 "0" 0 "0" 0 "1.47564e-09" 0>
+  </Model>
+</Component>
+
+<Component MJ15012>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MJ15012_ 1 0 0 8 -26 0 0 "pnp" 0 "1.00039e-14" 0 "1.00345" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "236.593" 0 "5" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "3.43535e-09" 0>
+  </Model>
+</Component>
+
+<Component MJ15016>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MJ15016_ 1 0 0 8 -26 0 0 "pnp" 0 "1.02566e-14" 0 "0.853951" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "269.153" 0 "0.001" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.62777e-10" 0 "0" 0 "0" 0 "3.70123e-10" 0>
+  </Model>
+</Component>
+
+<Component MJ15019>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MJ15019_ 1 0 0 8 -26 0 0 "pnp" 0 "1.00003e-14" 0 "0.999794" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "213.017" 0 "5" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "2.29024e-09" 0>
+  </Model>
+</Component>
+
+<Component MJ15021>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MJ15021_ 1 0 0 8 -26 0 0 "pnp" 0 "1.00003e-14" 0 "0.999794" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "213.017" 0 "5" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "2.29024e-09" 0>
+  </Model>
+</Component>
+
+<Component MJ15023>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MJ15023_ 1 0 0 8 -26 0 0 "pnp" 0 "1.77866e-16" 0 "0.678745" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "255.3" 0 "0.122256" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.35486e-09" 0 "0" 0 "0" 0 "1.37107e-09" 0>
+  </Model>
+</Component>
+
+<Component MJ2955>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MJ2955_ 1 0 0 8 -26 0 0 "pnp" 0 "9.89941e-15" 0 "0.830014" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "186.012" 0 "0.0198096" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component MJ2955A>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MJ2955A_ 1 0 0 8 -26 0 0 "pnp" 0 "1.02566e-14" 0 "0.853951" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "204.546" 0 "0.001" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.62777e-10" 0 "0" 0 "0" 0 "3.70123e-10" 0>
+  </Model>
+</Component>
+
+<Component MJ4502>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MJ4502_ 1 0 0 8 -26 0 0 "pnp" 0 "1.0332e-14" 0 "0.747207" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1999.49" 0 "0.656759" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component MJ4646>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MJ4646_ 1 0 0 8 -26 0 0 "pnp" 0 "1e-14" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "199.871" 0 "0.100427" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component MJ4647>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MJ4647_ 1 0 0 8 -26 0 0 "pnp" 0 "1e-14" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "199.871" 0 "0.0106088" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "3.84186e-10" 0>
+  </Model>
+</Component>
+
+<Component MJD210>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MJD210_ 1 0 0 8 -26 0 0 "pnp" 0 "1.00242e-14" 0 "0.887435" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "200.006" 0 "0.355727" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.96059e-10" 0 "0" 0 "0" 0 "1.40993e-10" 0>
+  </Model>
+</Component>
+
+<Component MJD2955>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MJD2955_ 1 0 0 8 -26 0 0 "pnp" 0 "1.02244e-14" 0 "0.79806" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "201.019" 0 "0.0998506" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component MJD32>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MJD32_ 1 0 0 8 -26 0 0 "pnp" 0 "1.12025e-14" 0 "0.821181" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "175.145" 0 "0.00188617" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.23258e-10" 0 "0" 0 "0" 0 "3.19053e-10" 0>
+  </Model>
+</Component>
+
+<Component MJD32C>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MJD32C_ 1 0 0 8 -26 0 0 "pnp" 0 "1.12025e-14" 0 "0.821181" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "175.145" 0 "0.00188617" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.23258e-10" 0 "0" 0 "0" 0 "3.19053e-10" 0>
+  </Model>
+</Component>
+
+<Component MJD350>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MJD350_ 1 0 0 8 -26 0 0 "pnp" 0 "9.96748e-15" 0 "0.925637" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "121.97" 0 "0.210476" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component MJD42C>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MJD42C_ 1 0 0 8 -26 0 0 "pnp" 0 "1.03691e-14" 0 "0.793981" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "157.964" 0 "0.10024" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.88248e-10" 0 "0" 0 "0" 0 "1.63752e-10" 0>
+  </Model>
+</Component>
+
+<Component MJD45H11>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MJD45H11_ 1 0 0 8 -26 0 0 "pnp" 0 "1.00341e-14" 0 "0.961032" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "581.74" 0 "0.148701" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "1.05351e-09" 0>
+  </Model>
+</Component>
+
+<Component MJE105>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MJE105_ 1 0 0 8 -26 0 0 "pnp" 0 "2.98671e-14" 0 "0.768908" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "199.999" 0 "0.78469" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component MJE15029>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MJE15029_ 1 0 0 8 -26 0 0 "pnp" 0 "9.78253e-13" 0 "1.0035" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "261.919" 0 "5" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.55154e-09" 0 "0" 0 "0" 0 "5.15958e-10" 0>
+  </Model>
+</Component>
+
+<Component MJE170>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MJE170_ 1 0 0 8 -26 0 0 "pnp" 0 "1.00325e-14" 0 "0.970184" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "138.577" 0 "1.07816" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.13857e-10" 0 "0" 0 "0" 0 "7.91789e-11" 0>
+  </Model>
+</Component>
+
+<Component MJE171>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MJE171_ 1 0 0 8 -26 0 0 "pnp" 0 "1.00325e-14" 0 "0.970184" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "138.577" 0 "1.07816" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.13857e-10" 0 "0" 0 "0" 0 "7.91789e-11" 0>
+  </Model>
+</Component>
+
+<Component MJE172>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MJE172_ 1 0 0 8 -26 0 0 "pnp" 0 "1.00325e-14" 0 "0.970184" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "138.577" 0 "1.07816" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.13857e-10" 0 "0" 0 "0" 0 "7.91789e-11" 0>
+  </Model>
+</Component>
+
+<Component MJE210>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MJE210_ 1 0 0 8 -26 0 0 "pnp" 0 "9.74187e-15" 0 "0.883195" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "199.992" 0 "0.185747" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.58508e-10" 0 "0" 0 "0" 0 "1.33475e-10" 0>
+  </Model>
+</Component>
+
+<Component MJE250>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MJE250_ 1 0 0 8 -26 0 0 "pnp" 0 "9.93389e-15" 0 "0.916214" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "105.684" 0 "0.133386" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.90186e-10" 0 "0" 0 "0" 0 "6.55888e-11" 0>
+  </Model>
+</Component>
+
+<Component MJE251>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MJE251_ 1 0 0 8 -26 0 0 "pnp" 0 "9.93389e-15" 0 "0.916214" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "105.684" 0 "0.133386" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.90186e-10" 0 "0" 0 "0" 0 "6.55888e-11" 0>
+  </Model>
+</Component>
+
+<Component MJE252>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MJE252_ 1 0 0 8 -26 0 0 "pnp" 0 "9.93389e-15" 0 "0.916214" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "105.684" 0 "0.133386" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.90186e-10" 0 "0" 0 "0" 0 "6.55888e-11" 0>
+  </Model>
+</Component>
+
+<Component MJE253>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MJE253_ 1 0 0 8 -26 0 0 "pnp" 0 "9.93389e-15" 0 "0.916214" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "105.684" 0 "0.133386" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.90186e-10" 0 "0" 0 "0" 0 "6.55888e-11" 0>
+  </Model>
+</Component>
+
+<Component MJE254>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MJE254_ 1 0 0 8 -26 0 0 "pnp" 0 "9.93389e-15" 0 "0.916214" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "105.684" 0 "0.133386" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.90186e-10" 0 "0" 0 "0" 0 "6.55888e-11" 0>
+  </Model>
+</Component>
+
+<Component MJE370>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MJE370_ 1 0 0 8 -26 0 0 "pnp" 0 "1.04381e-14" 0 "0.85919" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "161.944" 0 "0.0976256" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component MJE371>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MJE371_ 1 0 0 8 -26 0 0 "pnp" 0 "1.02311e-14" 0 "0.796547" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "370.159" 0 "0.586924" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "5e-12" 0>
+  </Model>
+</Component>
+
+<Component MJE4350>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MJE4350_ 1 0 0 8 -26 0 0 "pnp" 0 "9.91763e-15" 0 "0.74075" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "437.846" 0 "0.083743" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "3.66438e-09" 0>
+  </Model>
+</Component>
+
+<Component MJE4351>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MJE4351_ 1 0 0 8 -26 0 0 "pnp" 0 "9.91763e-15" 0 "0.74075" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "437.846" 0 "0.083743" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "3.66438e-09" 0>
+  </Model>
+</Component>
+
+<Component MJE4352>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MJE4352_ 1 0 0 8 -26 0 0 "pnp" 0 "9.91763e-15" 0 "0.74075" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "437.846" 0 "0.083743" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "3.66438e-09" 0>
+  </Model>
+</Component>
+
+<Component MJE4353>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MJE4353_ 1 0 0 8 -26 0 0 "pnp" 0 "9.91763e-15" 0 "0.74075" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "437.846" 0 "0.083743" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2e-12" 0 "0" 0 "0" 0 "3.66438e-09" 0>
+  </Model>
+</Component>
+
+<Component MJE5850>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MJE5850_ 1 0 0 8 -26 0 0 "pnp" 0 "1.04578e-14" 0 "0.872418" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "200.03" 0 "0.19495" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.01884e-09" 0 "0" 0 "0" 0 "8.11087e-10" 0>
+  </Model>
+</Component>
+
+<Component MJE5851>
+  <Description>
+    PNP transistor
+    from mpbjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MJE5851_ 1 0 0 8 -26 0 0 "pnp" 0 "1.04578e-14" 0 "0.872418" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "200.03" 0 "0.19495" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.01884e-09" 0 "0" 0 "0" 0 "8.11087e-10" 0>
+  </Model>
+</Component>
+
+<Component MMBT4403>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MMBT4403_ 1 0 0 8 -26 0 0 "pnp" 0 "2.69e-14" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "274" 0 "4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.62e-11" 0 "0" 0 "0" 0 "2.46e-11" 0>
+  </Model>
+</Component>
+
+<Component MMBT4403T>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MMBT4403T_ 1 0 0 8 -26 0 0 "pnp" 0 "6.04e-14" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "410" 0 "4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.77e-11" 0 "0" 0 "0" 0 "1.85e-11" 0>
+  </Model>
+</Component>
+
+<Component MMBT5401>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MMBT5401_ 1 0 0 8 -26 0 0 "pnp" 0 "6e-14" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "130" 0 "6.5" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.3e-11" 0 "0" 0 "0" 0 "1.3e-11" 0>
+  </Model>
+</Component>
+
+<Component MMDT2227M_PNP>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MMDT2227M_PNP_ 1 0 0 8 -26 0 0 "pnp" 0 "6.12e-14" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "410" 0 "4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.76e-11" 0 "0" 0 "0" 0 "1.85e-11" 0>
+  </Model>
+</Component>
+
+<Component MMDT2907V>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MMDT2907V_ 1 0 0 8 -26 0 0 "pnp" 0 "5.98e-14" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "312" 0 "4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.48e-10" 0 "0" 0 "0" 0 "4.78e-11" 0>
+  </Model>
+</Component>
+
+<Component MMDT3906VC>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MMDT3906VC_ 1 0 0 8 -26 0 0 "pnp" 0 "2.03e-14" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "274" 0 "4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.21e-11" 0 "0" 0 "0" 0 "1.07e-11" 0>
+  </Model>
+</Component>
+
+<Component MMDT3946LP4_PNP>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT MMDT3946LP4_PNP_ 1 0 0 8 -26 0 0 "pnp" 0 "5.58e-16" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "162" 0 "4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.11e-11" 0 "0" 0 "0" 0 "6.63e-12" 0>
+  </Model>
+</Component>
+
+<Component PBSS3540E>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PBSS3540E_ 1 0 0 8 -26 0 0 "pnp" 0 "6.269e-14" 0 "0.9897" 0 "0.9902" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "400" 0 "26" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.805e-11" 0 "0" 0 "0" 0 "1.164e-11" 0>
+  </Model>
+</Component>
+
+<Component PBSS3540M>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PBSS3540M_ 1 0 0 8 -26 0 0 "pnp" 0 "6.269e-14" 0 "0.9897" 0 "0.9902" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "400" 0 "26" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.805e-11" 0 "0" 0 "0" 0 "1.164e-11" 0>
+  </Model>
+</Component>
+
+<Component PBSS4032PD>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PBSS4032PD_ 1 0 0 8 -26 0 0 "pnp" 0 "1.296e-12" 0 "0.9717" 0 "0.9705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "449.9" 0 "3.8" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.895e-10" 0 "0" 0 "0" 0 "1.702e-10" 0>
+  </Model>
+</Component>
+
+<Component PBSS4032PX>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PBSS4032PX_ 1 0 0 8 -26 0 0 "pnp" 0 "2.322e-12" 0 "0.9933" 0 "0.988" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "440" 0 "5" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.935e-10" 0 "0" 0 "0" 0 "2.439e-10" 0>
+  </Model>
+</Component>
+
+<Component PBSS4032PZ>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PBSS4032PZ_ 1 0 0 8 -26 0 0 "pnp" 0 "2.322e-12" 0 "0.9933" 0 "0.988" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "440" 0 "5" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.935e-10" 0 "0" 0 "0" 0 "2.439e-10" 0>
+  </Model>
+</Component>
+
+<Component PBSS4032SP>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PBSS4032SP_ 1 0 0 8 -26 0 0 "pnp" 0 "2.322e-12" 0 "0.9933" 0 "0.988" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "440" 0 "5" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.935e-10" 0 "0" 0 "0" 0 "2.439e-10" 0>
+  </Model>
+</Component>
+
+<Component PBSS5330PA>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PBSS5330PA_ 1 0 0 8 -26 0 0 "pnp" 0 "3.536e-13" 0 "0.9711" 0 "0.9705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "335" 0 "200" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.822e-10" 0 "0" 0 "0" 0 "1.032e-10" 0>
+  </Model>
+</Component>
+
+<Component PEMT1>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PEMT1_ 1 0 0 8 -26 0 0 "pnp" 0 "2.514e-14" 0 "0.9978" 0 "1.001" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "315.5" 0 "9.217" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.17e-11" 0 "0" 0 "0" 0 "6.96e-12" 0>
+  </Model>
+</Component>
+
+<Component PIJ>
+  <Description>
+    PNP transistor
+    from burrbn.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PIJ_ 1 0 0 8 -26 0 0 "pnp" 0 "1.567e-17" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "110" 0 "12.89" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.7e-14" 0 "0" 0 "0" 0 "2.9e-14" 0>
+  </Model>
+</Component>
+
+<Component PMBS3906>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PMBS3906_ 1 0 0 8 -26 0 0 "pnp" 0 "9.273e-15" 0 "1.012" 0 "0.9988" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "153.6" 0 "6.25" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.897e-12" 0 "0" 0 "0" 0 "6.755e-12" 0>
+  </Model>
+</Component>
+
+<Component PMBT2907>
+  <Description>
+    PNP transistor
+    from ph_bjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PMBT2907_ 1 0 0 8 -26 0 0 "pnp" 0 "4.43e-14" 0 "0.9912" 0 "0.9921" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "247" 0 "17.69" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.37e-11" 0 "0" 0 "0" 0 "2.203e-11" 0>
+  </Model>
+</Component>
+
+<Component PMBT2907A>
+  <Description>
+    PNP transistor
+    from ph_bjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PMBT2907A_ 1 0 0 8 -26 0 0 "pnp" 0 "4.43e-14" 0 "0.9912" 0 "0.9921" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "247" 0 "17.69" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.37e-11" 0 "0" 0 "0" 0 "2.203e-11" 0>
+  </Model>
+</Component>
+
+<Component PMBT3906>
+  <Description>
+    PNP transistor
+    from ph_bjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PMBT3906_ 1 0 0 8 -26 0 0 "pnp" 0 "9.273e-15" 0 "1.012" 0 "0.9988" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "153.6" 0 "6.25" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.897e-12" 0 "0" 0 "0" 0 "6.755e-12" 0>
+  </Model>
+</Component>
+
+<Component PMBT3906M>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PMBT3906M_ 1 0 0 8 -26 0 0 "pnp" 0 "9.273e-15" 0 "1.012" 0 "0.9988" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "153.6" 0 "6.25" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.897e-12" 0 "0" 0 "0" 0 "6.755e-12" 0>
+  </Model>
+</Component>
+
+<Component PMBT3906VS>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PMBT3906VS_ 1 0 0 8 -26 0 0 "pnp" 0 "9.273e-15" 0 "1.012" 0 "0.9988" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "153.6" 0 "6.25" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.897e-12" 0 "0" 0 "0" 0 "6.755e-12" 0>
+  </Model>
+</Component>
+
+<Component PMBT3906YS>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PMBT3906YS_ 1 0 0 8 -26 0 0 "pnp" 0 "9.273e-15" 0 "1.012" 0 "0.9988" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "153.6" 0 "6.25" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.897e-12" 0 "0" 0 "0" 0 "6.755e-12" 0>
+  </Model>
+</Component>
+
+<Component PMBT4403>
+  <Description>
+    PNP transistor
+    from ph_bjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PMBT4403_ 1 0 0 8 -26 0 0 "pnp" 0 "3.202e-14" 0 "0.9778" 0 "0.979" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "226.9" 0 "22.84" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.539e-11" 0 "0" 0 "0" 0 "2.452e-11" 0>
+  </Model>
+</Component>
+
+<Component PMBT5401>
+  <Description>
+    PNP transistor
+    from ph_bjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PMBT5401_ 1 0 0 8 -26 0 0 "pnp" 0 "1.256e-14" 0 "0.9845" 0 "0.972" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "133.5" 0 "3.585" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.733e-11" 0 "0" 0 "0" 0 "1.457e-11" 0>
+  </Model>
+</Component>
+
+<Component PMBTA56>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PMBTA56_ 1 0 0 8 -26 0 0 "pnp" 0 "6.777e-14" 0 "0.9854" 0 "0.9884" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "206" 0 "11" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.014e-11" 0 "0" 0 "0" 0 "2.439e-11" 0>
+  </Model>
+</Component>
+
+<Component PMSS3906>
+  <Description>
+    PNP transistor
+    from ph_bjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PMSS3906_ 1 0 0 8 -26 0 0 "pnp" 0 "1.17e-14" 0 "0.9972" 0 "0.9967" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "161.3" 0 "6.78" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.325e-11" 0 "0" 0 "0" 0 "6.396e-12" 0>
+  </Model>
+</Component>
+
+<Component PMST2907A>
+  <Description>
+    PNP transistor
+    from ph_bjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PMST2907A_ 1 0 0 8 -26 0 0 "pnp" 0 "4.43e-14" 0 "0.9912" 0 "0.9921" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "247" 0 "17.69" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.37e-11" 0 "0" 0 "0" 0 "2.203e-11" 0>
+  </Model>
+</Component>
+
+<Component PMST3906>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PMST3906_ 1 0 0 8 -26 0 0 "pnp" 0 "9.273e-15" 0 "1.012" 0 "0.9988" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "153.6" 0 "6.25" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.897e-12" 0 "0" 0 "0" 0 "6.755e-12" 0>
+  </Model>
+</Component>
+
+<Component PMST4403>
+  <Description>
+    PNP transistor
+    from ph_bjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PMST4403_ 1 0 0 8 -26 0 0 "pnp" 0 "3.202e-14" 0 "0.9778" 0 "0.979" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "226.9" 0 "22.84" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.539e-11" 0 "0" 0 "0" 0 "2.452e-11" 0>
+  </Model>
+</Component>
+
+<Component PMST5401>
+  <Description>
+    PNP transistor
+    from ph_bjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PMST5401_ 1 0 0 8 -26 0 0 "pnp" 0 "1.256e-14" 0 "0.9845" 0 "0.972" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "133.5" 0 "3.585" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.733e-11" 0 "0" 0 "0" 0 "1.457e-11" 0>
+  </Model>
+</Component>
+
+<Component PMSTA55>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PMSTA55_ 1 0 0 8 -26 0 0 "pnp" 0 "6.777e-14" 0 "0.9854" 0 "0.9884" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "206" 0 "11" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.014e-11" 0 "0" 0 "0" 0 "2.439e-11" 0>
+  </Model>
+</Component>
+
+<Component PMSTA56>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PMSTA56_ 1 0 0 8 -26 0 0 "pnp" 0 "6.777e-14" 0 "0.9854" 0 "0.9884" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "206" 0 "11" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.014e-11" 0 "0" 0 "0" 0 "2.439e-11" 0>
+  </Model>
+</Component>
+
+<Component PN2907>
+  <Description>
+    PNP transistor
+    from fairch.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PN2907_ 1 0 0 8 -26 0 0 "pnp" 0 "6.506e-16" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "231.7" 0 "3.563" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.982e-11" 0 "0" 0 "0" 0 "1.476e-11" 0>
+  </Model>
+</Component>
+
+<Component PN2907A>
+  <Description>
+    PNP transistor
+    from fairch.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PN2907A_ 1 0 0 8 -26 0 0 "pnp" 0 "6.506e-16" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "231.7" 0 "3.563" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.982e-11" 0 "0" 0 "0" 0 "1.476e-11" 0>
+  </Model>
+</Component>
+
+<Component PN3638>
+  <Description>
+    PNP transistor
+    from fairch.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PN3638_ 1 0 0 8 -26 0 0 "pnp" 0 "6.506e-16" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "63.49" 0 "4.254" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.982e-11" 0 "0" 0 "0" 0 "1.476e-11" 0>
+  </Model>
+</Component>
+
+<Component PN3638A>
+  <Description>
+    PNP transistor
+    from fairch.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PN3638A_ 1 0 0 8 -26 0 0 "pnp" 0 "6.506e-16" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "164.7" 0 "3.654" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.982e-11" 0 "0" 0 "0" 0 "1.476e-11" 0>
+  </Model>
+</Component>
+
+<Component PN3640>
+  <Description>
+    PNP transistor
+    from fairch.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PN3640_ 1 0 0 8 -26 0 0 "pnp" 0 "5.456e-16" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "59.22" 0 "1.438" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.65e-12" 0 "0" 0 "0" 0 "2.77e-12" 0>
+  </Model>
+</Component>
+
+<Component PN3644>
+  <Description>
+    PNP transistor
+    from fairch.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PN3644_ 1 0 0 8 -26 0 0 "pnp" 0 "6.506e-16" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "231.7" 0 "3.563" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.982e-11" 0 "0" 0 "0" 0 "1.476e-11" 0>
+  </Model>
+</Component>
+
+<Component PN3645>
+  <Description>
+    PNP transistor
+    from fairch.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PN3645_ 1 0 0 8 -26 0 0 "pnp" 0 "6.506e-16" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "231.7" 0 "3.563" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.982e-11" 0 "0" 0 "0" 0 "1.476e-11" 0>
+  </Model>
+</Component>
+
+<Component PN4121>
+  <Description>
+    PNP transistor
+    from fairch.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PN4121_ 1 0 0 8 -26 0 0 "pnp" 0 "1.41e-15" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "122.2" 0 "5.215" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "8.063e-12" 0 "0" 0 "0" 0 "9.728e-12" 0>
+  </Model>
+</Component>
+
+<Component PN4122>
+  <Description>
+    PNP transistor
+    from fairch.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PN4122_ 1 0 0 8 -26 0 0 "pnp" 0 "1.41e-15" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "219.7" 0 "4.894" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "8.063e-12" 0 "0" 0 "0" 0 "9.728e-12" 0>
+  </Model>
+</Component>
+
+<Component PN4143>
+  <Description>
+    PNP transistor
+    from fairch.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PN4143_ 1 0 0 8 -26 0 0 "pnp" 0 "6.506e-16" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "231.7" 0 "3.563" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.982e-11" 0 "0" 0 "0" 0 "1.476e-11" 0>
+  </Model>
+</Component>
+
+<Component PN4249>
+  <Description>
+    PNP transistor
+    from fairch.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PN4249_ 1 0 0 8 -26 0 0 "pnp" 0 "6.734e-15" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "161.4" 0 "2.767" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.5e-12" 0 "0" 0 "0" 0 "6.2e-12" 0>
+  </Model>
+</Component>
+
+<Component PN4250>
+  <Description>
+    PNP transistor
+    from fairch.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PN4250_ 1 0 0 8 -26 0 0 "pnp" 0 "6.734e-15" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "388.2" 0 "2.635" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.5e-12" 0 "0" 0 "0" 0 "6.2e-12" 0>
+  </Model>
+</Component>
+
+<Component PN4250A>
+  <Description>
+    PNP transistor
+    from fairch.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PN4250A_ 1 0 0 8 -26 0 0 "pnp" 0 "6.734e-15" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "388.2" 0 "2.635" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.5e-12" 0 "0" 0 "0" 0 "6.2e-12" 0>
+  </Model>
+</Component>
+
+<Component PN4355>
+  <Description>
+    PNP transistor
+    from fairch.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PN4355_ 1 0 0 8 -26 0 0 "pnp" 0 "1.227e-11" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "194.8" 0 "1.184" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.067e-10" 0 "0" 0 "0" 0 "4.828e-11" 0>
+  </Model>
+</Component>
+
+<Component PN4917>
+  <Description>
+    PNP transistor
+    from fairch.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PN4917_ 1 0 0 8 -26 0 0 "pnp" 0 "1.41e-15" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "219.7" 0 "4.894" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "8.063e-12" 0 "0" 0 "0" 0 "9.728e-12" 0>
+  </Model>
+</Component>
+
+<Component PN5138>
+  <Description>
+    PNP transistor
+    from fairch.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PN5138_ 1 0 0 8 -26 0 0 "pnp" 0 "1.41e-15" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "274.6" 0 "4.82" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "8.063e-12" 0 "0" 0 "0" 0 "9.728e-12" 0>
+  </Model>
+</Component>
+
+<Component PUHFARRY>
+  <Description>
+    PNP transistor
+    from harris.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PUHFARRY_ 1 0 0 8 -26 0 0 "pnp" 0 "1.02e-16" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "70.11" 0 "7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.8e-13" 0 "0" 0 "0" 0 "4.27e-13" 0>
+  </Model>
+</Component>
+
+<Component PUMT1>
+  <Description>
+    PNP transistor
+    from ph_bjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PUMT1_ 1 0 0 8 -26 0 0 "pnp" 0 "2.514e-14" 0 "0.9978" 0 "1.001" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "315.5" 0 "9.217" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.17e-11" 0 "0" 0 "0" 0 "6.96e-12" 0>
+  </Model>
+</Component>
+
+<Component PUMZ1P>
+  <Description>
+    PNP transistor
+    from ph_bjt.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PUMZ1P_ 1 0 0 8 -26 0 0 "pnp" 0 "2.514e-14" 0 "0.9978" 0 "1.001" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "315.5" 0 "9.217" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.17e-11" 0 "0" 0 "0" 0 "6.96e-12" 0>
+  </Model>
+</Component>
+
+<Component PXT2907A>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PXT2907A_ 1 0 0 8 -26 0 0 "pnp" 0 "4.43e-14" 0 "0.9912" 0 "0.9921" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "247" 0 "17.69" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.37e-11" 0 "0" 0 "0" 0 "2.203e-11" 0>
+  </Model>
+</Component>
+
+<Component PXT4403>
+  <Description>
+    PNP transistor
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PXT4403_ 1 0 0 8 -26 0 0 "pnp" 0 "3.202e-14" 0 "0.9778" 0 "0.979" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "226.9" 0 "22.84" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.539e-11" 0 "0" 0 "0" 0 "2.452e-11" 0>
+  </Model>
+</Component>
+
+<Component PZTA92>
+  <Description>
+    PNP transistor
+    from infineon.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PZTA92_ 1 0 0 8 -26 0 0 "pnp" 0 "9.53e-14" 0 "1" 0 "1.55" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "98" 0 "4.78" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.54e-11" 0 "0" 0 "0" 0 "4.66e-11" 0>
+  </Model>
+</Component>
+
+<Component PZTA93>
+  <Description>
+    PNP transistor
+    from infineon.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT PZTA93_ 1 0 0 8 -26 0 0 "pnp" 0 "9.53e-14" 0 "1" 0 "1.55" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "98" 0 "4.78" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.54e-11" 0 "0" 0 "0" 0 "4.66e-11" 0>
+  </Model>
+</Component>
+
+<Component SMBT4126>
+  <Description>
+    PNP transistor
+    from infineon.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT SMBT4126_ 1 0 0 8 -26 0 0 "pnp" 0 "3.18e-13" 0 "1.17" 0 "1.13" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "252" 0 "50" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.01e-11" 0 "0" 0 "0" 0 "7.17e-12" 0>
+  </Model>
+</Component>
+
+<Component SMBTA92>
+  <Description>
+    PNP transistor
+    from infineon.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT SMBTA92_ 1 0 0 8 -26 0 0 "pnp" 0 "9.53e-14" 0 "1" 0 "1.55" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "98" 0 "4.78" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.54e-11" 0 "0" 0 "0" 0 "4.66e-11" 0>
+  </Model>
+</Component>
+
+<Component SMBTA93>
+  <Description>
+    PNP transistor
+    from infineon.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT SMBTA93_ 1 0 0 8 -26 0 0 "pnp" 0 "9.53e-14" 0 "1" 0 "1.55" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "98" 0 "4.78" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.54e-11" 0 "0" 0 "0" 0 "4.66e-11" 0>
+  </Model>
+</Component>
+
+<Component ST5771-1>
+  <Description>
+    PNP transistor
+    from fairch.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ST5771_1_ 1 0 0 8 -26 0 0 "pnp" 0 "5.456e-16" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "66.9" 0 "1.4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.65e-12" 0 "0" 0 "0" 0 "2.77e-12" 0>
+  </Model>
+</Component>
+
+<Component SXTA92>
+  <Description>
+    PNP transistor
+    from infineon.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT SXTA92_ 1 0 0 8 -26 0 0 "pnp" 0 "9.53e-14" 0 "1" 0 "1.55" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "98" 0 "4.78" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.54e-11" 0 "0" 0 "0" 0 "4.66e-11" 0>
+  </Model>
+</Component>
+
+<Component SXTA93>
+  <Description>
+    PNP transistor
+    from infineon.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT SXTA93_ 1 0 0 8 -26 0 0 "pnp" 0 "9.53e-14" 0 "1" 0 "1.55" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "98" 0 "4.78" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.54e-11" 0 "0" 0 "0" 0 "4.66e-11" 0>
+  </Model>
+</Component>
+
+<Component TIS93>
+  <Description>
+    PNP transistor
+    from fairch.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT TIS93_ 1 0 0 8 -26 0 0 "pnp" 0 "6.506e-16" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "168.2" 0 "3.647" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.982e-11" 0 "0" 0 "0" 0 "1.476e-11" 0>
+  </Model>
+</Component>
+
+<Component TN2905A>
+  <Description>
+    PNP transistor
+    from fairch.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT TN2905A_ 1 0 0 8 -26 0 0 "pnp" 0 "6.506e-16" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "231.7" 0 "3.563" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.982e-11" 0 "0" 0 "0" 0 "1.476e-11" 0>
+  </Model>
+</Component>
+
+<Component ZTX1147A>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZTX1147A_ 1 0 0 8 -26 0 0 "pnp" 0 "1.272e-12" 0 "0.989" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "500" 0 "90" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.6e-10" 0 "0" 0 "0" 0 "2.55e-10" 0>
+  </Model>
+</Component>
+
+<Component ZTX1149A>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZTX1149A_ 1 0 0 8 -26 0 0 "pnp" 0 "9.5e-13" 0 "1.002" 0 "0.997" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "520" 0 "40" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.9e-10" 0 "0" 0 "0" 0 "1.5e-10" 0>
+  </Model>
+</Component>
+
+<Component ZTX1151A>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZTX1151A_ 1 0 0 8 -26 0 0 "pnp" 0 "1.7e-12" 0 "1.004" 0 "0.97" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "562" 0 "38" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.4e-10" 0 "0" 0 "0" 0 "1.6e-10" 0>
+  </Model>
+</Component>
+
+<Component ZTX213A>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZTX213A_ 1 0 0 8 -26 0 0 "pnp" 0 "1.149e-14" 0 "0.9872" 0 "0.996" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "330" 0 "13" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.6e-11" 0 "0" 0 "0" 0 "1.05e-11" 0>
+  </Model>
+</Component>
+
+<Component ZTX213A_ZX>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZTX213A_ZX_ 1 0 0 8 -26 0 0 "pnp" 0 "1.149e-14" 0 "0.9872" 0 "0.996" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "330" 0 "13" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.6e-11" 0 "0" 0 "0" 0 "1.05e-11" 0>
+  </Model>
+</Component>
+
+<Component ZTX214C_ZX>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZTX214C_ZX_ 1 0 0 8 -26 0 0 "pnp" 0 "1.149e-14" 0 "0.9872" 0 "0.996" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "450" 0 "13" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.6e-11" 0 "0" 0 "0" 0 "1.05e-11" 0>
+  </Model>
+</Component>
+
+<Component ZTX549>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZTX549_ 1 0 0 8 -26 0 0 "pnp" 0 "1.3e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "200" 0 "50" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.209e-10" 0 "0" 0 "0" 0 "5.5e-11" 0>
+  </Model>
+</Component>
+
+<Component ZTX549_ZX>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZTX549_ZX_ 1 0 0 8 -26 0 0 "pnp" 0 "1.3e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "200" 0 "50" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.209e-10" 0 "0" 0 "0" 0 "5.5e-11" 0>
+  </Model>
+</Component>
+
+<Component ZTX551>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZTX551_ 1 0 0 8 -26 0 0 "pnp" 0 "3.2e-14" 0 "0.977" 0 "0.986" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "120" 0 "35" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.04e-10" 0 "0" 0 "0" 0 "3.05e-11" 0>
+  </Model>
+</Component>
+
+<Component ZTX553>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZTX553_ 1 0 0 8 -26 0 0 "pnp" 0 "2e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "200" 0 "15" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.1e-10" 0 "0" 0 "0" 0 "3.6e-11" 0>
+  </Model>
+</Component>
+
+<Component ZTX554_ZX>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZTX554_ZX_ 1 0 0 8 -26 0 0 "pnp" 0 "1.3e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "220" 0 "8" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.12e-10" 0 "0" 0 "0" 0 "2.8e-11" 0>
+  </Model>
+</Component>
+
+<Component ZTX555_ZX>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZTX555_ZX_ 1 0 0 8 -26 0 0 "pnp" 0 "1.3e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "220" 0 "8" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.12e-10" 0 "0" 0 "0" 0 "2.8e-11" 0>
+  </Model>
+</Component>
+
+<Component ZTX560>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZTX560_ 1 0 0 8 -26 0 0 "pnp" 0 "4e-14" 0 "0.98" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "140" 0 "2" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.003e-10" 0 "0" 0 "0" 0 "2.9e-11" 0>
+  </Model>
+</Component>
+
+<Component ZTX596_ZX>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZTX596_ZX_ 1 0 0 8 -26 0 0 "pnp" 0 "1.3e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "220" 0 "8" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.12e-10" 0 "0" 0 "0" 0 "2.8e-11" 0>
+  </Model>
+</Component>
+
+<Component ZTX717>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZTX717_ 1 0 0 8 -26 0 0 "pnp" 0 "5.5e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "500" 0 "280" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.236e-10" 0 "0" 0 "0" 0 "1.169e-10" 0>
+  </Model>
+</Component>
+
+<Component ZTX718>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZTX718_ 1 0 0 8 -26 0 0 "pnp" 0 "6.8e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "480" 0 "70" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.036e-10" 0 "0" 0 "0" 0 "7.002e-11" 0>
+  </Model>
+</Component>
+
+<Component ZTX752_ZX>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZTX752_ZX_ 1 0 0 8 -26 0 0 "pnp" 0 "3.2007e-13" 0 "1.0041" 0 "1.0008" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "200" 0 "33" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.5e-10" 0 "0" 0 "0" 0 "8e-11" 0>
+  </Model>
+</Component>
+
+<Component ZTX755>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZTX755_ 1 0 0 8 -26 0 0 "pnp" 0 "3.2e-13" 0 "1.0041" 0 "1.0008" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "150" 0 "20" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.5e-10" 0 "0" 0 "0" 0 "6.5e-11" 0>
+  </Model>
+</Component>
+
+<Component ZUMT717>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZUMT717_ 1 0 0 8 -26 0 0 "pnp" 0 "1.57e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "500" 0 "280" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.32e-11" 0 "0" 0 "0" 0 "4.87e-11" 0>
+  </Model>
+</Component>
+
+<Component ZUMT718>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZUMT718_ 1 0 0 8 -26 0 0 "pnp" 0 "3.1e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "550" 0 "70" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.16e-11" 0 "0" 0 "0" 0 "3.15e-11" 0>
+  </Model>
+</Component>
+
+<Component ZUMT720>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZUMT720_ 1 0 0 8 -26 0 0 "pnp" 0 "2.817e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "550" 0 "42" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.2e-11" 0 "0" 0 "0" 0 "2.85e-11" 0>
+  </Model>
+</Component>
+
+<Component ZX5T2E6>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZX5T2E6_ 1 0 0 8 -26 0 0 "pnp" 0 "1.1e-12" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "610" 0 "75" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.6e-10" 0 "0" 0 "0" 0 "1.7e-10" 0>
+  </Model>
+</Component>
+
+<Component ZX5T3>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZX5T3_ 1 0 0 8 -26 0 0 "pnp" 0 "2e-12" 0 "1" 0 "0.97" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "600" 0 "105" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.35e-10" 0 "0" 0 "0" 0 "1.65e-10" 0>
+  </Model>
+</Component>
+
+<Component ZX5T3Z>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZX5T3Z_ 1 0 0 8 -26 0 0 "pnp" 0 "2e-12" 0 "1" 0 "0.97" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "600" 0 "105" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.35e-10" 0 "0" 0 "0" 0 "1.65e-10" 0>
+  </Model>
+</Component>
+
+<Component ZX5T949G>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZX5T949G_ 1 0 0 8 -26 0 0 "pnp" 0 "1.5111e-12" 0 "1.0127" 0 "1.009" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "208" 0 "100" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.96e-10" 0 "0" 0 "0" 0 "2.46e-10" 0>
+  </Model>
+</Component>
+
+<Component ZX5T949Z>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZX5T949Z_ 1 0 0 8 -26 0 0 "pnp" 0 "1.5111e-12" 0 "1.0127" 0 "1.009" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "208" 0 "100" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.96e-10" 0 "0" 0 "0" 0 "2.46e-10" 0>
+  </Model>
+</Component>
+
+<Component ZX5T951A>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZX5T951A_ 1 0 0 8 -26 0 0 "pnp" 0 "5.3e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "220" 0 "45" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.5e-10" 0 "0" 0 "0" 0 "1.7e-10" 0>
+  </Model>
+</Component>
+
+<Component ZX5T951G>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZX5T951G_ 1 0 0 8 -26 0 0 "pnp" 0 "5.3e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "220" 0 "45" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.5e-10" 0 "0" 0 "0" 0 "1.7e-10" 0>
+  </Model>
+</Component>
+
+<Component ZX5T951Z>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZX5T951Z_ 1 0 0 8 -26 0 0 "pnp" 0 "5.3e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "220" 0 "45" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.5e-10" 0 "0" 0 "0" 0 "1.7e-10" 0>
+  </Model>
+</Component>
+
+<Component ZX5T953G>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZX5T953G_ 1 0 0 8 -26 0 0 "pnp" 0 "1e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "200" 0 "22" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.7e-10" 0 "0" 0 "0" 0 "1.36e-10" 0>
+  </Model>
+</Component>
+
+<Component ZX5T953Z>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZX5T953Z_ 1 0 0 8 -26 0 0 "pnp" 0 "1e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "200" 0 "22" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.7e-10" 0 "0" 0 "0" 0 "1.36e-10" 0>
+  </Model>
+</Component>
+
+<Component ZXT10P12DE6>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXT10P12DE6_ 1 0 0 8 -26 0 0 "pnp" 0 "5.5e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "500" 0 "280" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.236e-10" 0 "0" 0 "0" 0 "1.169e-10" 0>
+  </Model>
+</Component>
+
+<Component ZXT10P20DE6>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXT10P20DE6_ 1 0 0 8 -26 0 0 "pnp" 0 "6.8e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "480" 0 "70" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.036e-10" 0 "0" 0 "0" 0 "7.002e-11" 0>
+  </Model>
+</Component>
+
+<Component ZXT10P40DE6>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXT10P40DE6_ 1 0 0 8 -26 0 0 "pnp" 0 "6.261e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "500" 0 "42" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.014e-10" 0 "0" 0 "0" 0 "5.954e-11" 0>
+  </Model>
+</Component>
+
+<Component ZXT13P12DE6>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXT13P12DE6_ 1 0 0 8 -26 0 0 "pnp" 0 "1.7e-12" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "530" 0 "200" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.45e-10" 0 "0" 0 "0" 0 "2.57e-10" 0>
+  </Model>
+</Component>
+
+<Component ZXT13P40DE6>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXT13P40DE6_ 1 0 0 8 -26 0 0 "pnp" 0 "1.6e-12" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "600" 0 "48" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.7e-10" 0 "0" 0 "0" 0 "1.55e-10" 0>
+  </Model>
+</Component>
+
+<Component ZXT14P12DX>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXT14P12DX_ 1 0 0 8 -26 0 0 "pnp" 0 "2.5e-12" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "450" 0 "250" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.393e-09" 0 "0" 0 "0" 0 "5.59e-10" 0>
+  </Model>
+</Component>
+
+<Component ZXT14P20DX>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXT14P20DX_ 1 0 0 8 -26 0 0 "pnp" 0 "2.3e-12" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "450" 0 "210" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.349e-09" 0 "0" 0 "0" 0 "4.35e-10" 0>
+  </Model>
+</Component>
+
+<Component ZXT1M322>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXT1M322_ 1 0 0 8 -26 0 0 "pnp" 0 "5.5e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "500" 0 "280" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.236e-10" 0 "0" 0 "0" 0 "1.169e-10" 0>
+  </Model>
+</Component>
+
+<Component ZXT2M322>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXT2M322_ 1 0 0 8 -26 0 0 "pnp" 0 "6.8e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "480" 0 "70" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.036e-10" 0 "0" 0 "0" 0 "7.002e-11" 0>
+  </Model>
+</Component>
+
+<Component ZXT3M322>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXT3M322_ 1 0 0 8 -26 0 0 "pnp" 0 "6.261e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "500" 0 "42" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.014e-10" 0 "0" 0 "0" 0 "5.954e-11" 0>
+  </Model>
+</Component>
+
+<Component ZXT4M322>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXT4M322_ 1 0 0 8 -26 0 0 "pnp" 0 "6.261e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "500" 0 "42" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.014e-10" 0 "0" 0 "0" 0 "5.954e-11" 0>
+  </Model>
+</Component>
+
+<Component ZXT790AK>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXT790AK_ 1 0 0 8 -26 0 0 "pnp" 0 "1.09684e-12" 0 "1.0102" 0 "1.00391" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "650" 0 "270" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.75e-10" 0 "0" 0 "0" 0 "9.6e-11" 0>
+  </Model>
+</Component>
+
+<Component ZXT951K>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXT951K_ 1 0 0 8 -26 0 0 "pnp" 0 "1.3766e-12" 0 "1.013" 0 "1.0099" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "187" 0 "56" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.15e-09" 0 "0" 0 "0" 0 "2.87e-10" 0>
+  </Model>
+</Component>
+
+<Component ZXT953K>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXT953K_ 1 0 0 8 -26 0 0 "pnp" 0 "1.6649e-12" 0 "1.0139" 0 "1.0107" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "220" 0 "40" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.1e-09" 0 "0" 0 "0" 0 "2.65e-10" 0>
+  </Model>
+</Component>
+
+<Component ZXTP07012EFF>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP07012EFF_ 1 0 0 8 -26 0 0 "pnp" 0 "1.3e-12" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "660" 0 "230" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.8e-10" 0 "0" 0 "0" 0 "1.45e-10" 0>
+  </Model>
+</Component>
+
+<Component ZXTP07040DFF>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP07040DFF_ 1 0 0 8 -26 0 0 "pnp" 0 "7.5e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "490" 0 "69" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.99e-10" 0 "0" 0 "0" 0 "1.05e-10" 0>
+  </Model>
+</Component>
+
+<Component ZXTP08400BFF>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP08400BFF_ 1 0 0 8 -26 0 0 "pnp" 0 "3.8e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "200" 0 "5" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.7e-10" 0 "0" 0 "0" 0 "6.5e-11" 0>
+  </Model>
+</Component>
+
+<Component ZXTP19020CFF>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP19020CFF_ 1 0 0 8 -26 0 0 "pnp" 0 "6.3e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "400" 0 "140" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.79e-10" 0 "0" 0 "0" 0 "1.45e-10" 0>
+  </Model>
+</Component>
+
+<Component ZXTP19020DFF>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP19020DFF_ 1 0 0 8 -26 0 0 "pnp" 0 "8.5e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "530" 0 "130" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.45e-10" 0 "0" 0 "0" 0 "1.12e-10" 0>
+  </Model>
+</Component>
+
+<Component ZXTP19020DG>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP19020DG_ 1 0 0 8 -26 0 0 "pnp" 0 "8.5e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "530" 0 "130" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.45e-10" 0 "0" 0 "0" 0 "1.12e-10" 0>
+  </Model>
+</Component>
+
+<Component ZXTP19020DZ>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP19020DZ_ 1 0 0 8 -26 0 0 "pnp" 0 "8.5e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "530" 0 "130" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.45e-10" 0 "0" 0 "0" 0 "1.12e-10" 0>
+  </Model>
+</Component>
+
+<Component ZXTP19060CFF>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP19060CFF_ 1 0 0 8 -26 0 0 "pnp" 0 "6e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "385" 0 "43" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.6e-10" 0 "0" 0 "0" 0 "9.8e-11" 0>
+  </Model>
+</Component>
+
+<Component ZXTP19060CG>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP19060CG_ 1 0 0 8 -26 0 0 "pnp" 0 "6e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "385" 0 "43" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.6e-10" 0 "0" 0 "0" 0 "9.8e-11" 0>
+  </Model>
+</Component>
+
+<Component ZXTP19060CZ>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP19060CZ_ 1 0 0 8 -26 0 0 "pnp" 0 "6e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "385" 0 "43" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.6e-10" 0 "0" 0 "0" 0 "9.8e-11" 0>
+  </Model>
+</Component>
+
+<Component ZXTP19100CFF>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP19100CFF_ 1 0 0 8 -26 0 0 "pnp" 0 "5e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "370" 0 "16" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.6e-10" 0 "0" 0 "0" 0 "8e-11" 0>
+  </Model>
+</Component>
+
+<Component ZXTP19100CG>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP19100CG_ 1 0 0 8 -26 0 0 "pnp" 0 "5e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "370" 0 "16" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.6e-10" 0 "0" 0 "0" 0 "8e-11" 0>
+  </Model>
+</Component>
+
+<Component ZXTP19100CZ>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP19100CZ_ 1 0 0 8 -26 0 0 "pnp" 0 "5e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "370" 0 "16" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.6e-10" 0 "0" 0 "0" 0 "8e-11" 0>
+  </Model>
+</Component>
+
+<Component ZXTP2006E6>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP2006E6_ 1 0 0 8 -26 0 0 "pnp" 0 "1.1e-12" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "610" 0 "75" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.6e-10" 0 "0" 0 "0" 0 "1.7e-10" 0>
+  </Model>
+</Component>
+
+<Component ZXTP2008G>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP2008G_ 1 0 0 8 -26 0 0 "pnp" 0 "1.5111e-12" 0 "1.0127" 0 "1.009" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "208" 0 "100" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.96e-10" 0 "0" 0 "0" 0 "2.46e-10" 0>
+  </Model>
+</Component>
+
+<Component ZXTP2008Z>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP2008Z_ 1 0 0 8 -26 0 0 "pnp" 0 "1.5111e-12" 0 "1.0127" 0 "1.009" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "208" 0 "100" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.96e-10" 0 "0" 0 "0" 0 "2.46e-10" 0>
+  </Model>
+</Component>
+
+<Component ZXTP2009Z>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP2009Z_ 1 0 0 8 -26 0 0 "pnp" 0 "2e-12" 0 "1" 0 "0.97" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "600" 0 "105" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.35e-10" 0 "0" 0 "0" 0 "1.65e-10" 0>
+  </Model>
+</Component>
+
+<Component ZXTP2012A>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP2012A_ 1 0 0 8 -26 0 0 "pnp" 0 "5.3e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "220" 0 "45" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.5e-10" 0 "0" 0 "0" 0 "1.7e-10" 0>
+  </Model>
+</Component>
+
+<Component ZXTP2012G>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP2012G_ 1 0 0 8 -26 0 0 "pnp" 0 "5.3e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "220" 0 "45" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.5e-10" 0 "0" 0 "0" 0 "1.7e-10" 0>
+  </Model>
+</Component>
+
+<Component ZXTP2012Z>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP2012Z_ 1 0 0 8 -26 0 0 "pnp" 0 "5.3e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "220" 0 "45" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.5e-10" 0 "0" 0 "0" 0 "1.7e-10" 0>
+  </Model>
+</Component>
+
+<Component ZXTP2013G>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP2013G_ 1 0 0 8 -26 0 0 "pnp" 0 "1e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "200" 0 "22" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.7e-10" 0 "0" 0 "0" 0 "1.36e-10" 0>
+  </Model>
+</Component>
+
+<Component ZXTP2013Z>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP2013Z_ 1 0 0 8 -26 0 0 "pnp" 0 "1e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "200" 0 "22" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.7e-10" 0 "0" 0 "0" 0 "1.36e-10" 0>
+  </Model>
+</Component>
+
+<Component ZXTP2025F>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP2025F_ 1 0 0 8 -26 0 0 "pnp" 0 "6e-13" 0 "0.996" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "340" 0 "45" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.1e-10" 0 "0" 0 "0" 0 "1.3e-10" 0>
+  </Model>
+</Component>
+
+<Component ZXTP2027F>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP2027F_ 1 0 0 8 -26 0 0 "pnp" 0 "6.3e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "270" 0 "120" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.2e-10" 0 "0" 0 "0" 0 "1.8e-10" 0>
+  </Model>
+</Component>
+
+<Component ZXTP2029F>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP2029F_ 1 0 0 8 -26 0 0 "pnp" 0 "4.7e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "270" 0 "22" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.7e-10" 0 "0" 0 "0" 0 "1.3e-10" 0>
+  </Model>
+</Component>
+
+<Component ZXTP2039F>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP2039F_ 1 0 0 8 -26 0 0 "pnp" 0 "3.2e-14" 0 "0.977" 0 "0.986" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "170" 0 "50" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.04e-10" 0 "0" 0 "0" 0 "3.05e-11" 0>
+  </Model>
+</Component>
+
+<Component ZXTP2041F>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP2041F_ 1 0 0 8 -26 0 0 "pnp" 0 "3.0572e-13" 0 "1.0103" 0 "1.007" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "450" 0 "160" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.1e-11" 0 "0" 0 "0" 0 "4.2e-11" 0>
+  </Model>
+</Component>
+
+<Component ZXTP23015CFH>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP23015CFH_ 1 0 0 8 -26 0 0 "pnp" 0 "6.5e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "470" 0 "240" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.4e-10" 0 "0" 0 "0" 0 "2.02e-10" 0>
+  </Model>
+</Component>
+
+<Component ZXTP23140BFH>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP23140BFH_ 1 0 0 8 -26 0 0 "pnp" 0 "4e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "230" 0 "16" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.3e-10" 0 "0" 0 "0" 0 "1.03e-10" 0>
+  </Model>
+</Component>
+
+<Component ZXTP25012EFH>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP25012EFH_ 1 0 0 8 -26 0 0 "pnp" 0 "5.5e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "650" 0 "72" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.68e-10" 0 "0" 0 "0" 0 "5.7e-11" 0>
+  </Model>
+</Component>
+
+<Component ZXTP25012EZ>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP25012EZ_ 1 0 0 8 -26 0 0 "pnp" 0 "5.5e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "650" 0 "72" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.68e-10" 0 "0" 0 "0" 0 "5.7e-11" 0>
+  </Model>
+</Component>
+
+<Component ZXTP25015DFH>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP25015DFH_ 1 0 0 8 -26 0 0 "pnp" 0 "5e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "480" 0 "65" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.91e-10" 0 "0" 0 "0" 0 "6.8e-11" 0>
+  </Model>
+</Component>
+
+<Component ZXTP25020BFH>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP25020BFH_ 1 0 0 8 -26 0 0 "pnp" 0 "1.7e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "220" 0 "44" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.26e-10" 0 "0" 0 "0" 0 "6.2e-11" 0>
+  </Model>
+</Component>
+
+<Component ZXTP25020CFF>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP25020CFF_ 1 0 0 8 -26 0 0 "pnp" 0 "2.5e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "400" 0 "110" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.99e-10" 0 "0" 0 "0" 0 "8e-11" 0>
+  </Model>
+</Component>
+
+<Component ZXTP25020CFH>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP25020CFH_ 1 0 0 8 -26 0 0 "pnp" 0 "2.5e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "400" 0 "110" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.99e-10" 0 "0" 0 "0" 0 "8e-11" 0>
+  </Model>
+</Component>
+
+<Component ZXTP25020DFH>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP25020DFH_ 1 0 0 8 -26 0 0 "pnp" 0 "4e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "510" 0 "97" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.83e-10" 0 "0" 0 "0" 0 "6e-11" 0>
+  </Model>
+</Component>
+
+<Component ZXTP25020DFL>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP25020DFL_ 1 0 0 8 -26 0 0 "pnp" 0 "4e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "510" 0 "97" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.83e-10" 0 "0" 0 "0" 0 "6e-11" 0>
+  </Model>
+</Component>
+
+<Component ZXTP25020DG>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP25020DG_ 1 0 0 8 -26 0 0 "pnp" 0 "4e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "510" 0 "97" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.83e-10" 0 "0" 0 "0" 0 "6e-11" 0>
+  </Model>
+</Component>
+
+<Component ZXTP25020DZ>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP25020DZ_ 1 0 0 8 -26 0 0 "pnp" 0 "4e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "510" 0 "97" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.83e-10" 0 "0" 0 "0" 0 "6e-11" 0>
+  </Model>
+</Component>
+
+<Component ZXTP25040DFH>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP25040DFH_ 1 0 0 8 -26 0 0 "pnp" 0 "4e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "470" 0 "97" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.83e-10" 0 "0" 0 "0" 0 "5.8e-11" 0>
+  </Model>
+</Component>
+
+<Component ZXTP25040DFL>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP25040DFL_ 1 0 0 8 -26 0 0 "pnp" 0 "4e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "470" 0 "97" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.83e-10" 0 "0" 0 "0" 0 "5.8e-11" 0>
+  </Model>
+</Component>
+
+<Component ZXTP25040DZ>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP25040DZ_ 1 0 0 8 -26 0 0 "pnp" 0 "4e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "470" 0 "97" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.83e-10" 0 "0" 0 "0" 0 "5.8e-11" 0>
+  </Model>
+</Component>
+
+<Component ZXTP25060BFH>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP25060BFH_ 1 0 0 8 -26 0 0 "pnp" 0 "1.5e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "230" 0 "15" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.39e-10" 0 "0" 0 "0" 0 "5.9e-11" 0>
+  </Model>
+</Component>
+
+<Component ZXTP25100BFH>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP25100BFH_ 1 0 0 8 -26 0 0 "pnp" 0 "2e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "200" 0 "17" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.31e-10" 0 "0" 0 "0" 0 "4.9e-11" 0>
+  </Model>
+</Component>
+
+<Component ZXTP25100CFH>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP25100CFH_ 1 0 0 8 -26 0 0 "pnp" 0 "2e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "375" 0 "15" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.9e-10" 0 "0" 0 "0" 0 "4.5e-11" 0>
+  </Model>
+</Component>
+
+<Component ZXTP25100CZ>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP25100CZ_ 1 0 0 8 -26 0 0 "pnp" 0 "2e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "375" 0 "15" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.9e-10" 0 "0" 0 "0" 0 "4.5e-11" 0>
+  </Model>
+</Component>
+
+<Component ZXTP25140BFH>
+  <Description>
+    PNP transistor
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP25140BFH_ 1 0 0 8 -26 0 0 "pnp" 0 "1.6e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "210" 0 "12" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.37e-10" 0 "0" 0 "0" 0 "4.2e-11" 0>
+  </Model>
+</Component>
+
+<Component ZXTP26020DMF>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP26020DMF_ 1 0 0 8 -26 0 0 "pnp" 0 "5.5e-13" 0 "1.005" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "590" 0 "52" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.47e-10" 0 "0" 0 "0" 0 "5.1e-11" 0>
+  </Model>
+</Component>
+
+<Component ZXTP5401FL>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP5401FL_ 1 0 0 8 -26 0 0 "pnp" 0 "6e-14" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "130" 0 "6.5" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.3e-11" 0 "0" 0 "0" 0 "1.3e-11" 0>
+  </Model>
+</Component>
+
+<Component ZXTP5401G>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP5401G_ 1 0 0 8 -26 0 0 "pnp" 0 "6e-14" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "130" 0 "6.5" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.3e-11" 0 "0" 0 "0" 0 "1.3e-11" 0>
+  </Model>
+</Component>
+
+<Component ZXTP5401Z>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP5401Z_ 1 0 0 8 -26 0 0 "pnp" 0 "6e-14" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "130" 0 "6.5" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.3e-11" 0 "0" 0 "0" 0 "1.3e-11" 0>
+  </Model>
+</Component>
+
+<Component ZXTP558L>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP558L_ 1 0 0 8 -26 0 0 "pnp" 0 "7.84e-14" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "210" 0 "3.4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.15e-10" 0 "0" 0 "0" 0 "2.05e-11" 0>
+  </Model>
+</Component>
+
+<Component ZXTP717MA>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP717MA_ 1 0 0 8 -26 0 0 "pnp" 0 "5.5e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "500" 0 "280" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.236e-10" 0 "0" 0 "0" 0 "1.169e-10" 0>
+  </Model>
+</Component>
+
+<Component ZXTP718MA>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP718MA_ 1 0 0 8 -26 0 0 "pnp" 0 "6.8e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "480" 0 "70" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.036e-10" 0 "0" 0 "0" 0 "7.002e-11" 0>
+  </Model>
+</Component>
+
+<Component ZXTP720MA>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP720MA_ 1 0 0 8 -26 0 0 "pnp" 0 "6.261e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "500" 0 "42" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.014e-10" 0 "0" 0 "0" 0 "5.954e-11" 0>
+  </Model>
+</Component>
+
+<Component ZXTP722MA>
+  <Description>
+    PNP transistor
+    from DiodesInc_BJT.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <_BJT ZXTP722MA_ 1 0 0 8 -26 0 0 "pnp" 0 "6.348e-13" 0 "1" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "450" 0 "25" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.99e-10" 0 "0" 0 "0" 0 "4.987e-11" 0>
+  </Model>
+</Component>
+

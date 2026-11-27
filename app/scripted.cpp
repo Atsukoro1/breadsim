@@ -39,19 +39,18 @@ int holesNotPickable(const App& app) {
   return bad;
 }
 
-// Takes a part from the inventory the way a player would: open it, type the name, click the tile.
+// Takes a part from the parts panel the way a person would: type its name in the search, click its row.
 bool takeFromInventory(App& app, const char* entry) {
-  app.inventory.setOpen(true);
+  app.inventory.focus(true);
   app.inventory.query = entry;
-  app.inventory.category = "All";
-  const std::vector<size_t>& shown = app.inventory.shown();
   bool found = false;
-  for (int i = 0; i < int(shown.size()) && !found; ++i)
-    if (app.model.catalog().entries()[shown[i]].name == entry) {
-      app.clickHud(ui::centre(app.inventory.tileRect(i)));
+  for (size_t index : app.inventory.shown())
+    if (!found && app.model.catalog().entries()[index].name == entry) {
+      app.clickHud(ui::centre(app.inventory.rowOf(index)));
       found = true;
     }
-  if (app.inventory.open) app.inventory.setOpen(false);
+  app.inventory.query.clear();
+  app.inventory.focus(false);
   return found;
 }
 
@@ -76,9 +75,12 @@ Outcome build(App& app) {
   // `entry` null means a jumper wire, taken from its hotbar slot.
   auto place = [&](const char* entry, const HoleRef& a, const HoleRef& b) {
     if (entry) notFound += !takeFromInventory(app, entry);
-    else app.clickHud(ui::centre(app.hud.slotRect(1)));
+    else app.act({Toolbar::Action::Tool, 1});
+    const size_t had = app.model.parts().size();
     app.editor.click(view, onScreen(app, a));
     app.editor.click(view, onScreen(app, b));
+    if (app.model.parts().size() == had)
+      std::printf("scripted: %s did not go in at %s-%s\n", entry ? entry : "wire", holeToText(a).c_str(), holeToText(b).c_str());
     return app.editor.selected;
   };
 
@@ -88,8 +90,8 @@ Outcome build(App& app) {
   const int pot = place("Potentiometer", H('c', 20), H('c', 22));
   place(nullptr, H('a', 22), H('h', 22));
   place(nullptr, H('j', 22), P(Rail::BottomMinus, 22));
-  const int baseResistor = place("Resistor", H('b', 21), H('b', 26));
-  const int transistor = place("2N2222", H('d', 25), H('d', 27));  // E 25, B 26, C 27
+  const int baseResistor = place("Resistor", H('a', 21), H('a', 26));
+  const int transistor = place("2N2222", H('e', 25), H('e', 27));  // E 25, B 26, C 27
   place(nullptr, H('a', 25), H('g', 25));
   place(nullptr, H('i', 25), P(Rail::BottomMinus, 25));
   place("LED_GREEN", H('c', 28), H('c', 27));
@@ -101,7 +103,7 @@ Outcome build(App& app) {
   place("Capacitor", H('e', 15), H('e', 18));
   place("IRF510", H('h', 4), H('h', 6));     // a power MOSFET, just to look at
   const bool inHand = app.editor.slots[app.editor.activeSlot].entry == "IRF510";  // picking a part puts it in the hotbar
-  place("LED_RED", H('d', 25), H('c', 24));  // d25 is taken: must do nothing
+  place("LED_RED", H('e', 25), H('c', 24));  // e25 is taken: must do nothing
   // A chip goes down with one click anywhere in its first row; a second one on top of it is refused.
   notFound += !takeFromInventory(app, "NE555");
   app.editor.click(view, onScreen(app, H('b', 19)));
@@ -110,7 +112,7 @@ Outcome build(App& app) {
   app.editor.click(view, onScreen(app, H('b', 20)));
   const size_t placed = app.model.parts().size() - before;
 
-  app.clickHud(ui::centre(app.hud.slotRect(0)));  // back to the hand
+  app.act({Toolbar::Action::Tool, 0});  // back to the hand
   app.editor.selected = pot;
   for (int i = 0; i < 6; ++i) app.editor.nudge(-1);  // turn the knob toward the supply end
   app.editor.selected = baseResistor;
@@ -132,14 +134,12 @@ Outcome build(App& app) {
   const Part* t = app.model.find(transistor);
   if (const auto grab = grabPoint(app, transistor, false)) {
     app.editor.beginDrag(view, *grab);
-    app.editor.endDrag(view, Vector2Add(*grab, Vector2Subtract(onScreen(app, H('e', 26)), onScreen(app, H('d', 26)))));
-    bodyMoved = t->a == H('e', 25) && t->mid == H('e', 26) && t->b == H('e', 27);
+    app.editor.endDrag(view, Vector2Add(*grab, Vector2Subtract(onScreen(app, H('d', 26)), onScreen(app, H('e', 26)))));
+    bodyMoved = t->a == H('d', 25) && t->mid == H('d', 26) && t->b == H('d', 27);
   }
 
   // Tabs and typing narrow the inventory.
-  app.inventory.category = "NPN transistors";
-  const size_t npn = app.inventory.shown().size();
-  app.inventory.category = "All";
+  const size_t npn = app.inventory.countIn("NPN transistors");
   app.inventory.query = "zener";
   const size_t zenerHits = app.inventory.shown().size();
   app.inventory.query.clear();
@@ -283,6 +283,104 @@ void useScope(App& app) {
   std::printf("scope: output %.2f to %.2f V at %.2f Hz, on %.0f %%; capacitor %.2f to %.2f V (a third and two thirds of 9 V are 3 and 6)\n",
               out.low, out.high, out.hertz, out.duty * 100, cap.low, cap.high);
   app.scope.handleKeys();
+}
+
+void useTools(App& app) {
+  app.loadExample("blinker");
+  app.history.reset();
+  for (int i = 0; i < 30; ++i) app.frame();
+  const Camera3D view = app.camera.view();
+  auto press = [&](Toolbar::Action wanted) { app.act({wanted, -1}); };
+  const size_t parts = app.model.parts().size();
+
+  // Undo and redo, through the same calls the menus make.
+  const Part* resistor = nullptr;
+  const Part* led = nullptr;
+  const Part* wire = nullptr;
+  auto findParts = [&] {
+    resistor = led = wire = nullptr;
+    for (const Part& p : app.model.parts()) {
+      if (p.kind == PartKind::Resistor && !resistor) resistor = &p;
+      if (p.kind == PartKind::Led && !led) led = &p;
+      if (p.kind == PartKind::Wire && !p.a.onRail && !p.b.onRail && !wire) wire = &p;
+    }
+  };
+  findParts();
+  app.model.remove(led->id);
+  app.frame();
+  const size_t afterRemove = app.model.parts().size();
+  press(Toolbar::Action::Undo);
+  app.frame();
+  const size_t afterUndo = app.model.parts().size();
+  press(Toolbar::Action::Redo);
+  app.frame();
+  const size_t afterRedo = app.model.parts().size();
+  app.undo();
+  app.frame();
+  std::printf("undo: %zu parts, one removed %zu, undone %zu, redone %zu, undone again %zu\n", parts, afterRemove, afterUndo,
+              afterRedo, app.model.parts().size());
+
+  // A typed value.
+  findParts();
+  app.editor.selectSlot(0);
+  app.editor.selected = resistor->id;
+  app.editor.beginTyping();
+  app.editor.typing = "4k7";
+  const auto typed = app.editor.typedValue();
+  if (typed) app.model.setValue(resistor->id, *typed);
+  app.editor.typing.reset();
+  std::printf("typed 4k7: the resistor is now %.0f ohms\n", app.model.find(resistor->id)->value);
+  app.frame();
+
+  // A copy of it, placed on free holes, has the same value.
+  app.editor.duplicateSelected();
+  app.editor.click(view, onScreen(app, H('b', 27)));
+  app.editor.click(view, onScreen(app, H('b', 30)));
+  const Part& copy = app.model.parts().back();
+  std::printf("copy: a %s of %.0f ohms at b27-b30\n", copy.model.c_str(), copy.value);
+  app.model.remove(copy.id);
+  app.editor.selectSlot(0);
+
+  // Flip the LED: it goes dark, flip it back.
+  findParts();
+  for (int i = 0; i < 60; ++i) app.frame();
+  double peakBefore = 0, peakFlipped = 0;
+  for (int i = 0; i < 120; ++i) app.frame(), peakBefore = std::max(peakBefore, app.model.current(led->id));
+  app.editor.selected = led->id;
+  app.editor.flipSelected();
+  for (int i = 0; i < 120; ++i) app.frame(), peakFlipped = std::max(peakFlipped, std::fabs(app.model.current(led->id)));
+  app.editor.flipSelected();
+  std::printf("flip: LED peak %s, flipped %s\n", format::amps(peakBefore).c_str(), format::amps(peakFlipped).c_str());
+
+  // Wire colour.
+  if (wire) {
+    const int before = wire->color;
+    app.editor.selected = wire->id;
+    app.editor.nudge(+1);
+    std::printf("wire colour: %s to %s\n", kWireColorNames[before], kWireColorNames[app.model.find(wire->id)->color]);
+  }
+  app.editor.selected = -1;
+
+  // The clock.
+  const double t0 = app.model.time();
+  press(Toolbar::Action::Pause);
+  for (int i = 0; i < 10; ++i) app.frame();
+  const double paused = app.model.time() - t0;
+  press(Toolbar::Action::Step);
+  app.frame();
+  const double stepped = app.model.time() - t0;
+  press(Toolbar::Action::Pause);
+  press(Toolbar::Action::Speed);
+  const double t1 = app.model.time();
+  for (int i = 0; i < 60; ++i) app.frame();
+  const double slow = app.model.time() - t1;
+  app.setSpeed(0);
+  std::printf("clock: paused 10 frames %.1f ms, one step %.1f ms, a second at %s took %.1f ms of circuit time\n", paused * 1e3,
+              stepped * 1e3, "1/10", slow * 1e3);
+
+  press(Toolbar::Action::Voltage);
+  std::printf("voltage view %s; a plus rail hole reads %.2f V\n", app.showVoltage ? "on" : "off",
+              app.model.holeVoltage(P(Rail::TopPlus, 3)).value_or(-1));
 }
 
 void report(const App& app, const Outcome& o) {

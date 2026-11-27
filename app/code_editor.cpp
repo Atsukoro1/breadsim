@@ -577,7 +577,10 @@ void CodeEditor::draw() const {
 
   heading("FUNCTIONS");
   for (const char* s : {"pinMode(pin, OUTPUT)", "digitalWrite(pin, HIGH)", "digitalRead(pin)   0 or 1", "analogRead(pin)   0..1023",
-                        "analogWrite(pin, 0..255)", "tone(pin, hertz)  noTone(pin)", "delay(ms)  millis()  print(...)"}) {
+                        "analogWrite(pin, 0..255)", "tone(pin, hertz)  noTone(pin)", "delay(ms)  millis()  print(...)",
+                        "servoWrite(pin, 0..180)", "pulseIn(pin, HIGH)   microseconds",
+                        "lcd = LiquidCrystal(rs, en, d4, d5, d6, d7)", "lcd:begin(16, 2)  lcd:print(x)",
+                        "lcd:setCursor(col, row)  lcd:clear()"}) {
     g_.code(s, l.side.x, y, 12, {170, 178, 192, 255});
     y += 16;
   }

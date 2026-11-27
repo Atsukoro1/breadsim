@@ -75,7 +75,7 @@ std::string saveBoard(const BoardModel& board) {
   std::string out = "breadsim-board 1\n";
   for (const Part& p : board.parts()) {
     if (p.kind == PartKind::Wire) {
-      out += "wire a=" + holeToText(p.a) + " b=" + holeToText(p.b) + "\n";
+      out += "wire a=" + holeToText(p.a) + " b=" + holeToText(p.b) + " color=" + kWireColorNames[p.color] + "\n";
       continue;
     }
     out += "part model=" + encode(p.model) + " a=" + holeToText(p.a) + " b=" + holeToText(p.b);
@@ -109,6 +109,7 @@ LoadResult loadBoard(BoardModel& board, std::string_view text) {
       }
       header = true;
       board.clear();
+      board.allowOverlaps(true);  // a board saved before bodies counted may have parts through each other
       continue;
     }
 
@@ -141,9 +142,13 @@ LoadResult loadBoard(BoardModel& board, std::string_view text) {
     if (fields.count("value")) board.setValue(id, std::atof(fields["value"].c_str()));
     if (fields.count("position")) board.setPosition(id, std::atof(fields["position"].c_str()));
     if (fields.count("closed")) board.setClosed(id, fields["closed"] == "1");
+    if (fields.count("color"))
+      for (int c = 0; c < kWireColors; ++c)
+        if (fields["color"] == kWireColorNames[c]) board.setColor(id, c);
     if (fields.count("pinout")) board.setPinout(id, fields["pinout"]);
     if (fields.count("code")) board.setCode(id, decode(fields["code"]));
   }
+  board.allowOverlaps(false);
   result.ok = header;
   if (!header) result.error = "empty file";
   return result;

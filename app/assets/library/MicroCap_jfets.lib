@@ -1,0 +1,3132 @@
+<Qucs Library 0.0.10 "JFETs">
+
+<Component 2N3070>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N3070_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.34244" 0 "0.00295364" 0 "0.01" 0 "0" 0 "286.385" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N3071>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N3071_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.34244" 0 "0.00295364" 0 "0.01" 0 "0" 0 "286.385" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N3329>
+  <Description>
+    p-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N3329_ 1 0 0 8 -26 0 0 "pfet" 0 "-4.26273" 0 "0.00033423" 0 "0.0333333" 0 "0" 0 "121.8" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N3330>
+  <Description>
+    p-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N3330_ 1 0 0 8 -26 0 0 "pfet" 0 "-3.18072" 0 "0.149407" 0 "0.0375" 0 "0" 0 "509.289" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N3331>
+  <Description>
+    p-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N3331_ 1 0 0 8 -26 0 0 "pfet" 0 "-3.18072" 0 "0.149407" 0 "0.0375" 0 "0" 0 "509.289" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N3332>
+  <Description>
+    p-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N3332_ 1 0 0 8 -26 0 0 "pfet" 0 "-3.18072" 0 "0.149407" 0 "0.0375" 0 "0" 0 "509.289" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N3368>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N3368_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.34244" 0 "0.00295364" 0 "0.01" 0 "0" 0 "286.385" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N3369>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N3369_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.34244" 0 "0.00295364" 0 "0.01" 0 "0" 0 "286.385" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N3460>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N3460_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.34244" 0 "0.00295364" 0 "0.01" 0 "0" 0 "286.385" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N3819>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N3819_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.06159" 0 "0.286156" 0 "0.02" 0 "0" 0 "239.291" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N3820>
+  <Description>
+    p-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N3820_ 1 0 0 8 -26 0 0 "pfet" 0 "-3.18072" 0 "0.149407" 0 "0.0375" 0 "0" 0 "509.289" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N3967A>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N3967A_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.71317" 0 "0.0285193" 0 "0.01" 0 "0" 0 "177.128" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N3968>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N3968_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.71317" 0 "0.0285193" 0 "0.01" 0 "0" 0 "177.128" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N3968A>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N3968A_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.71317" 0 "0.0285193" 0 "0.01" 0 "0" 0 "177.128" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N3969>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N3969_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.71317" 0 "0.0285193" 0 "0.01" 0 "0" 0 "177.128" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N3969A>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N3969A_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.71317" 0 "0.0285193" 0 "0.01" 0 "0" 0 "177.128" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N4085>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N4085_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.30031" 0 "0.0015321" 0 "0.002" 0 "0" 0 "137.281" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N4224>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N4224_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.06159" 0 "0.286156" 0 "0.02" 0 "0" 0 "239.291" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5104>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5104_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.76099" 0 "0.00659662" 0 "0.02" 0 "0" 0 "173.517" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5198>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5198_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.25422" 0 "0.00161912" 0 "0.007" 0 "0" 0 "149.945" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5245>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5245_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.34696" 0 "0.937151" 0 "0.0225" 0 "0" 0 "128.318" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5246>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5246_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.34696" 0 "0.937151" 0 "0.0225" 0 "0" 0 "128.318" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5247>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5247_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.34696" 0 "0.937151" 0 "0.0225" 0 "0" 0 "128.318" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5248>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5248_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.06159" 0 "0.286156" 0 "0.02" 0 "0" 0 "239.291" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5359>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5359_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.71317" 0 "0.0285193" 0 "0.01" 0 "0" 0 "177.128" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5360>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5360_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.71317" 0 "0.0285193" 0 "0.01" 0 "0" 0 "177.128" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5361>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5361_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.71317" 0 "0.0285193" 0 "0.01" 0 "0" 0 "177.128" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5362>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5362_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.71317" 0 "0.0285193" 0 "0.01" 0 "0" 0 "177.128" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5363>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5363_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.71317" 0 "0.0285193" 0 "0.01" 0 "0" 0 "177.128" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5364>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5364_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.71317" 0 "0.0285193" 0 "0.01" 0 "0" 0 "177.128" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5453>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5453_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.25422" 0 "0.00161912" 0 "0.007" 0 "0" 0 "149.945" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5457>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5457_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.71317" 0 "0.0285193" 0 "0.01" 0 "0" 0 "177.128" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5458>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5458_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.71317" 0 "0.0285193" 0 "0.01" 0 "0" 0 "177.128" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5459>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5459_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.71317" 0 "0.0285193" 0 "0.01" 0 "0" 0 "177.128" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5461>
+  <Description>
+    p-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5461_ 1 0 0 8 -26 0 0 "pfet" 0 "-3.18072" 0 "0.149407" 0 "0.0375" 0 "0" 0 "509.289" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5462>
+  <Description>
+    p-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5462_ 1 0 0 8 -26 0 0 "pfet" 0 "-3.18072" 0 "0.149407" 0 "0.0375" 0 "0" 0 "509.289" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5484>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5484_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.76099" 0 "0.00659662" 0 "0.02" 0 "0" 0 "173.517" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5486>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5486_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.06159" 0 "0.286156" 0 "0.02" 0 "0" 0 "239.291" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5546>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5546_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.25422" 0 "0.00161912" 0 "0.007" 0 "0" 0 "149.945" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5547>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5547_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.25422" 0 "0.00161912" 0 "0.007" 0 "0" 0 "149.945" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5555>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5555_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.06159" 0 "0.286156" 0 "0.02" 0 "0" 0 "239.291" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5561>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5561_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.66148" 0 "0.00185332" 0 "0.001" 0 "0" 0 "0.0567799" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5562>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5562_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.66148" 0 "0.00185332" 0 "0.001" 0 "0" 0 "0.0567799" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5563>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5563_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.66148" 0 "0.00185332" 0 "0.001" 0 "0" 0 "0.0567799" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5564>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5564_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.14522" 0 "0.00730207" 0 "0.02" 0 "0" 0 "0.00299538" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5584>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5584_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.68847" 0 "0.00158806" 0 "0.01" 0 "0" 0 "0" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5585>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5585_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.68847" 0 "0.00158806" 0 "0.01" 0 "0" 0 "0" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5586>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5586_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.68847" 0 "0.00158806" 0 "0.01" 0 "0" 0 "0" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5638>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5638_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.81041" 0 "0.00464473" 0 "0.01" 0 "0" 0 "2.48309" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5639>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5639_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.81041" 0 "0.00464473" 0 "0.01" 0 "0" 0 "2.48309" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5640>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5640_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.81041" 0 "0.00464473" 0 "0.01" 0 "0" 0 "2.48309" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5653>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5653_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.81041" 0 "0.00464473" 0 "0.01" 0 "0" 0 "2.48309" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5654>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5654_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.81041" 0 "0.00464473" 0 "0.01" 0 "0" 0 "2.48309" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5668>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5668_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.06159" 0 "0.286156" 0 "0.02" 0 "0" 0 "239.291" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5669>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5669_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.06159" 0 "0.286156" 0 "0.02" 0 "0" 0 "239.291" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5670>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5670_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.06159" 0 "0.286156" 0 "0.02" 0 "0" 0 "239.291" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5903>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5903_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.95901" 0 "0.000117845" 0 "0.00125" 0 "0" 0 "999.875" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5908>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5908_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.95901" 0 "0.000117845" 0 "0.00125" 0 "0" 0 "999.875" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5949>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5949_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.06159" 0 "0.286156" 0 "0.02" 0 "0" 0 "239.291" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5950>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5950_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.06159" 0 "0.286156" 0 "0.02" 0 "0" 0 "239.291" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5951>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5951_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.06159" 0 "0.286156" 0 "0.02" 0 "0" 0 "239.291" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5952>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5952_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.76099" 0 "0.00659662" 0 "0.02" 0 "0" 0 "173.517" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2N5953>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET 2N5953_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.76099" 0 "0.00659662" 0 "0.02" 0 "0" 0 "173.517" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component BF244A>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET BF244A_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.06159" 0 "0.286156" 0 "0.02" 0 "0" 0 "239.291" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component BF244B>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET BF244B_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.06159" 0 "0.286156" 0 "0.02" 0 "0" 0 "239.291" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component BF244C>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET BF244C_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.06159" 0 "0.286156" 0 "0.02" 0 "0" 0 "239.291" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component BF246A>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET BF246A_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.81041" 0 "0.00464473" 0 "0.01" 0 "0" 0 "2.48309" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component BF246B>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET BF246B_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.81041" 0 "0.00464473" 0 "0.01" 0 "0" 0 "2.48309" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component BF246C>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET BF246C_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.81041" 0 "0.00464473" 0 "0.01" 0 "0" 0 "2.48309" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component BF247A>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET BF247A_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.81041" 0 "0.00464473" 0 "0.01" 0 "0" 0 "2.48309" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component BF247B>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET BF247B_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.81041" 0 "0.00464473" 0 "0.01" 0 "0" 0 "2.48309" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component BF247C>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET BF247C_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.81041" 0 "0.00464473" 0 "0.01" 0 "0" 0 "2.48309" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component BF256A>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET BF256A_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.06159" 0 "0.286156" 0 "0.02" 0 "0" 0 "239.291" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component BF256B>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET BF256B_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.06159" 0 "0.286156" 0 "0.02" 0 "0" 0 "239.291" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component BF256C>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET BF256C_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.06159" 0 "0.286156" 0 "0.02" 0 "0" 0 "239.291" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component BF410A_PH>
+  <Description>
+    n-channel JFET
+    from ph_fet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET BF410A_PH_ 1 0 0 8 -26 0 0 "nfet" 0 "-0.88094" 0 "0.00201845" 0 "0.0150475" 0 "3.57223" 0 "3.57223" 0 "1.05515e-13" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component BF410B_PH>
+  <Description>
+    n-channel JFET
+    from ph_fet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET BF410B_PH_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.9058" 0 "0.00154719" 0 "0.0172995" 0 "3.06677" 0 "3.06677" 0 "7.0236e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component BF410C_PH>
+  <Description>
+    n-channel JFET
+    from ph_fet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET BF410C_PH_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.3973" 0 "0.00131099" 0 "0.0170958" 0 "3.03493" 0 "3.03493" 0 "5.66111e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component BF410D_PH>
+  <Description>
+    n-channel JFET
+    from ph_fet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET BF410D_PH_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.1715" 0 "0.00122441" 0 "0.0198434" 0 "2.61448" 0 "2.61448" 0 "3.88189e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component BF510_PH>
+  <Description>
+    n-channel JFET
+    from ph_fet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET BF510_PH_ 1 0 0 8 -26 0 0 "nfet" 0 "-0.88094" 0 "0.00201845" 0 "0.0150475" 0 "3.57223" 0 "3.57223" 0 "1.05515e-13" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component BF511_PH>
+  <Description>
+    n-channel JFET
+    from ph_fet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET BF511_PH_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.9058" 0 "0.00154719" 0 "0.0172995" 0 "3.06677" 0 "3.06677" 0 "7.0236e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component BF512_PH>
+  <Description>
+    n-channel JFET
+    from ph_fet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET BF512_PH_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.3973" 0 "0.00131099" 0 "0.0170958" 0 "3.03493" 0 "3.03493" 0 "5.66111e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component BF513_PH>
+  <Description>
+    n-channel JFET
+    from ph_fet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET BF513_PH_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.1715" 0 "0.00122441" 0 "0.0198434" 0 "2.61448" 0 "2.61448" 0 "3.88189e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component BF545A_PH>
+  <Description>
+    n-channel JFET
+    from ph_fet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET BF545A_PH_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.7372" 0 "0.00116621" 0 "0.0177211" 0 "9.01678" 0 "9.01678" 0 "2.91797e-16" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component BF545B_PH>
+  <Description>
+    n-channel JFET
+    from ph_fet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET BF545B_PH_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.3085" 0 "0.00109045" 0 "0.0231754" 0 "7.77648" 0 "7.77648" 0 "2.59121e-16" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component BF545C_PH>
+  <Description>
+    n-channel JFET
+    from ph_fet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET BF545C_PH_ 1 0 0 8 -26 0 0 "nfet" 0 "-5.0014" 0 "0.000543157" 0 "0.0271505" 0 "12.0869" 0 "12.0869" 0 "3.64346e-16" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component BF556A_PH>
+  <Description>
+    n-channel JFET
+    from ph_fet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET BF556A_PH_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.1333" 0 "0.00106491" 0 "0.0168673" 0 "14.1231" 0 "14.1231" 0 "3.50865e-16" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component BF556B_PH>
+  <Description>
+    n-channel JFET
+    from ph_fet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET BF556B_PH_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.3085" 0 "0.00109045" 0 "0.0231754" 0 "7.77648" 0 "7.77648" 0 "2.59121e-16" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component BF861A_PH>
+  <Description>
+    n-channel JFET
+    from ph_fet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET BF861A_PH_ 1 0 0 8 -26 0 0 "nfet" 0 "-0.5111" 0 "0.01519" 0 "0.03593" 0 "4.164" 0 "4.164" 0 "4.102e-16" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component BF861B_PH>
+  <Description>
+    n-channel JFET
+    from ph_fet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET BF861B_PH_ 1 0 0 8 -26 0 0 "nfet" 0 "-0.6391" 0 "0.01393" 0 "0.04702" 0 "3.577" 0 "3.577" 0 "3.769e-16" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component BF861C_PH>
+  <Description>
+    n-channel JFET
+    from ph_fet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET BF861C_PH_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.145" 0 "0.01522" 0 "0.04494" 0 "15.2" 0 "15.2" 0 "4.157e-16" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component BSR56_PH>
+  <Description>
+    n-channel JFET
+    from ph_fet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET BSR56_PH_ 1 0 0 8 -26 0 0 "nfet" 0 "-5.3298" 0 "0.00286527" 0 "0.0619323" 0 "1.62278" 0 "1.62278" 0 "1.18582e-15" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component BSR57_PH>
+  <Description>
+    n-channel JFET
+    from ph_fet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET BSR57_PH_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.1621" 0 "0.00501519" 0 "0.0240112" 0 "1.48485" 0 "1.48485" 0 "9.11151e-16" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component BSR58_PH>
+  <Description>
+    n-channel JFET
+    from ph_fet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET BSR58_PH_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.4397" 0 "0.00609357" 0 "0.0526244" 0 "1.26608" 0 "1.26608" 0 "9.89866e-16" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component J105>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET J105_ 1 0 0 8 -26 0 0 "nfet" 0 "-4.12582" 0 "0.00711543" 0 "0.333333" 0 "0" 0 "2.24883" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component J106>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET J106_ 1 0 0 8 -26 0 0 "nfet" 0 "-4.12582" 0 "0.00711543" 0 "0.333333" 0 "0" 0 "2.24883" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component J107>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET J107_ 1 0 0 8 -26 0 0 "nfet" 0 "-4.12582" 0 "0.00711543" 0 "0.333333" 0 "0" 0 "2.24883" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component J108>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET J108_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.22828" 0 "0.0259106" 0 "0.06" 0 "0" 0 "3.49522" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component J109>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET J109_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.22828" 0 "0.0259106" 0 "0.06" 0 "0" 0 "3.49522" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component J110>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET J110_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.22828" 0 "0.0259106" 0 "0.06" 0 "0" 0 "3.49522" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component J111>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET J111_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.81041" 0 "0.00464473" 0 "0.01" 0 "0" 0 "2.48309" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component J112>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET J112_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.81041" 0 "0.00464473" 0 "0.01" 0 "0" 0 "2.48309" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component J113>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET J113_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.81041" 0 "0.00464473" 0 "0.01" 0 "0" 0 "2.48309" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component J114>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET J114_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.34696" 0 "0.937151" 0 "0.0225" 0 "0" 0 "128.318" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component J174>
+  <Description>
+    p-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET J174_ 1 0 0 8 -26 0 0 "pfet" 0 "-5.03886" 0 "0.00030517" 0 "0.1" 0 "0" 0 "0.278934" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component J175>
+  <Description>
+    p-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET J175_ 1 0 0 8 -26 0 0 "pfet" 0 "-5.03886" 0 "0.00030517" 0 "0.1" 0 "0" 0 "0.278934" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component J176>
+  <Description>
+    p-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET J176_ 1 0 0 8 -26 0 0 "pfet" 0 "-5.03886" 0 "0.00030517" 0 "0.1" 0 "0" 0 "0.278934" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component J177>
+  <Description>
+    p-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET J177_ 1 0 0 8 -26 0 0 "pfet" 0 "-5.03886" 0 "0.00030517" 0 "0.1" 0 "0" 0 "0.278934" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component J201>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET J201_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.34244" 0 "0.00295364" 0 "0.01" 0 "0" 0 "286.385" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component J202>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET J202_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.34244" 0 "0.00295364" 0 "0.01" 0 "0" 0 "286.385" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component J203>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET J203_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.34244" 0 "0.00295364" 0 "0.01" 0 "0" 0 "286.385" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component J210>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET J210_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.34696" 0 "0.937151" 0 "0.0225" 0 "0" 0 "128.318" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component J211>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET J211_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.34696" 0 "0.937151" 0 "0.0225" 0 "0" 0 "128.318" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component J212>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET J212_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.34696" 0 "0.937151" 0 "0.0225" 0 "0" 0 "128.318" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component J270>
+  <Description>
+    p-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET J270_ 1 0 0 8 -26 0 0 "pfet" 0 "-5.03886" 0 "0.00030517" 0 "0.1" 0 "0" 0 "0.278934" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component J271>
+  <Description>
+    p-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET J271_ 1 0 0 8 -26 0 0 "pfet" 0 "-5.03886" 0 "0.00030517" 0 "0.1" 0 "0" 0 "0.278934" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component J300>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET J300_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.34696" 0 "0.937151" 0 "0.0225" 0 "0" 0 "128.318" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component J304>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET J304_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.06159" 0 "0.286156" 0 "0.02" 0 "0" 0 "239.291" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component J305>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET J305_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.06159" 0 "0.286156" 0 "0.02" 0 "0" 0 "239.291" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component J308>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET J308_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.94226" 0 "0.00174758" 0 "0.03" 0 "0" 0 "0.0175361" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component J309>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET J309_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.94226" 0 "0.00174758" 0 "0.03" 0 "0" 0 "0.0175361" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component J310>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET J310_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.94226" 0 "0.00174758" 0 "0.03" 0 "0" 0 "0.0175361" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component J401>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET J401_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.68847" 0 "0.00158806" 0 "0.01" 0 "0" 0 "0" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component J402>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET J402_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.68847" 0 "0.00158806" 0 "0.01" 0 "0" 0 "0" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component J403>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET J403_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.68847" 0 "0.00158806" 0 "0.01" 0 "0" 0 "0" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component J404>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET J404_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.68847" 0 "0.00158806" 0 "0.01" 0 "0" 0 "0" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component J405>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET J405_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.68847" 0 "0.00158806" 0 "0.01" 0 "0" 0 "0" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component J406>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET J406_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.68847" 0 "0.00158806" 0 "0.01" 0 "0" 0 "0" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component J410>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET J410_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.25422" 0 "0.00161912" 0 "0.007" 0 "0" 0 "149.945" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component J411>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET J411_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.25422" 0 "0.00161912" 0 "0.007" 0 "0" 0 "149.945" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component J412>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET J412_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.30031" 0 "0.0015321" 0 "0.002" 0 "0" 0 "137.281" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component LS5911_1>
+  <Description>
+    n-channel JFET
+    from linearsystems.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET LS5911_1_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.64133" 0 "0.00279752" 0 "0.0120615" 0 "7.21684" 0 "8.59822" 0 "2.7118e-15" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component LS5911_3>
+  <Description>
+    n-channel JFET
+    from linearsystems.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET LS5911_3_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.37125" 0 "0.0020382" 0 "0.0102568" 0 "6.95403" 0 "8.37498" 0 "3.98867e-15" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component LS5911_5>
+  <Description>
+    n-channel JFET
+    from linearsystems.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET LS5911_5_ 1 0 0 8 -26 0 0 "nfet" 0 "-4.03039" 0 "0.0014939" 0 "0.0192017" 0 "7.3317" 0 "8.81437" 0 "3.38716e-15" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component LS830_1>
+  <Description>
+    n-channel JFET
+    from linearsystems.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET LS830_1_ 1 0 0 8 -26 0 0 "nfet" 0 "-0.640829" 0 "0.000229499" 0 "0.00383996" 0 "24.7453" 0 "31.8719" 0 "1.79404e-16" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component LS830_3>
+  <Description>
+    n-channel JFET
+    from linearsystems.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET LS830_3_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.42117" 0 "0.000151208" 0 "0.00416753" 0 "16.7332" 0 "20.9372" 0 "1.24366e-15" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component LS830_5>
+  <Description>
+    n-channel JFET
+    from linearsystems.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET LS830_5_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.99992" 0 "0.000104469" 0 "0.00414158" 0 "16.0487" 0 "20.0836" 0 "1.13536e-15" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component LS840_1>
+  <Description>
+    n-channel JFET
+    from linearsystems.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET LS840_1_ 1 0 0 8 -26 0 0 "nfet" 0 "-0.928044" 0 "0.00107105" 0 "0.00674807" 0 "10.4393" 0 "12.0949" 0 "1.71698e-15" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component LS840_3>
+  <Description>
+    n-channel JFET
+    from linearsystems.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET LS840_3_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.81335" 0 "0.000878997" 0 "0.00846869" 0 "10.7808" 0 "12.5251" 0 "2.56078e-15" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component LS840_5>
+  <Description>
+    n-channel JFET
+    from linearsystems.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET LS840_5_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.60317" 0 "0.000807995" 0 "0.0140798" 0 "10.3502" 0 "11.9632" 0 "2.49709e-15" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component LS843_1>
+  <Description>
+    n-channel JFET
+    from linearsystems.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET LS843_1_ 1 0 0 8 -26 0 0 "nfet" 0 "-0.990118" 0 "0.00238151" 0 "0.00413129" 0 "12.7185" 0 "14.1168" 0 "1.19183e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component LS843_3>
+  <Description>
+    n-channel JFET
+    from linearsystems.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET LS843_3_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.34157" 0 "0.00160503" 0 "0.00715184" 0 "10.8744" 0 "12.5231" 0 "1.64746e-15" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component LS843_5>
+  <Description>
+    n-channel JFET
+    from linearsystems.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET LS843_5_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.24654" 0 "0.00146946" 0 "0.0091183" 0 "10.568" 0 "12.3961" 0 "1.7735e-15" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component LSK170A>
+  <Description>
+    n-channel JFET
+    from linearsystems.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET LSK170A_ 1 0 0 8 -26 0 0 "nfet" 0 "-0.402516" 0 "0.0378643" 0 "0.00478372" 0 "10.6565" 0 "6.87905" 0 "3.55773e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component LSK170B>
+  <Description>
+    n-channel JFET
+    from linearsystems.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET LSK170B_ 1 0 0 8 -26 0 0 "nfet" 0 "-0.537558" 0 "0.0350699" 0 "0.004951" 0 "7.82168" 0 "6.95259" 0 "2.76212e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component LSK170C>
+  <Description>
+    n-channel JFET
+    from linearsystems.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET LSK170C_ 1 0 0 8 -26 0 0 "nfet" 0 "-0.800434" 0 "0.0278541" 0 "0.0122435" 0 "12" 0 "5.8" 0 "2.45217e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component LSK389A>
+  <Description>
+    n-channel JFET
+    from linearsystems.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET LSK389A_ 1 0 0 8 -26 0 0 "nfet" 0 "-0.402516" 0 "0.0378643" 0 "0.00478372" 0 "10.6565" 0 "6.87905" 0 "3.55773e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component LSK389B>
+  <Description>
+    n-channel JFET
+    from linearsystems.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET LSK389B_ 1 0 0 8 -26 0 0 "nfet" 0 "-0.537558" 0 "0.0350699" 0 "0.004951" 0 "7.82168" 0 "6.95259" 0 "2.76212e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component LSK389C>
+  <Description>
+    n-channel JFET
+    from linearsystems.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET LSK389C_ 1 0 0 8 -26 0 0 "nfet" 0 "-0.800434" 0 "0.0278541" 0 "0.0122435" 0 "12" 0 "5.8" 0 "2.45217e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component MMBF5460>
+  <Description>
+    p-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET MMBF5460_ 1 0 0 8 -26 0 0 "pfet" 0 "-3.18072" 0 "0.149407" 0 "0.0375" 0 "0" 0 "509.289" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component MMBF5461>
+  <Description>
+    p-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET MMBF5461_ 1 0 0 8 -26 0 0 "pfet" 0 "-3.18072" 0 "0.149407" 0 "0.0375" 0 "0" 0 "509.289" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component MMBF5462>
+  <Description>
+    p-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET MMBF5462_ 1 0 0 8 -26 0 0 "pfet" 0 "-3.18072" 0 "0.149407" 0 "0.0375" 0 "0" 0 "509.289" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component MMBFJ174>
+  <Description>
+    p-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET MMBFJ174_ 1 0 0 8 -26 0 0 "pfet" 0 "-5.03886" 0 "0.00030517" 0 "0.1" 0 "0" 0 "0.278934" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component MMBFJ175>
+  <Description>
+    p-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET MMBFJ175_ 1 0 0 8 -26 0 0 "pfet" 0 "-5.03886" 0 "0.00030517" 0 "0.1" 0 "0" 0 "0.278934" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component MMBFJ176>
+  <Description>
+    p-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET MMBFJ176_ 1 0 0 8 -26 0 0 "pfet" 0 "-5.03886" 0 "0.00030517" 0 "0.1" 0 "0" 0 "0.278934" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component MMBFJ177>
+  <Description>
+    p-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET MMBFJ177_ 1 0 0 8 -26 0 0 "pfet" 0 "-5.03886" 0 "0.00030517" 0 "0.1" 0 "0" 0 "0.278934" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component MMBFJ309>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET MMBFJ309_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.94226" 0 "0.00174758" 0 "0.03" 0 "0" 0 "0.0175361" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component MMBFJ310>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET MMBFJ310_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.94226" 0 "0.00174758" 0 "0.03" 0 "0" 0 "0.0175361" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component MPF102>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET MPF102_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.06159" 0 "0.286156" 0 "0.02" 0 "0" 0 "239.291" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component MPF103>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET MPF103_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.71317" 0 "0.0285193" 0 "0.01" 0 "0" 0 "177.128" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component MPF104>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET MPF104_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.71317" 0 "0.0285193" 0 "0.01" 0 "0" 0 "177.128" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component MPF105>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET MPF105_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.71317" 0 "0.0285193" 0 "0.01" 0 "0" 0 "177.128" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component MPF106>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET MPF106_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.76099" 0 "0.00659662" 0 "0.02" 0 "0" 0 "173.517" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component MPF107>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET MPF107_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.06159" 0 "0.286156" 0 "0.02" 0 "0" 0 "239.291" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component MPF108>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET MPF108_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.71317" 0 "0.0285193" 0 "0.01" 0 "0" 0 "177.128" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component MPF109>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET MPF109_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.71317" 0 "0.0285193" 0 "0.01" 0 "0" 0 "177.128" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component MPF110>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET MPF110_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.06159" 0 "0.286156" 0 "0.02" 0 "0" 0 "239.291" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component MPF111>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET MPF111_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.06159" 0 "0.286156" 0 "0.02" 0 "0" 0 "239.291" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component MPF112>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET MPF112_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.71317" 0 "0.0285193" 0 "0.01" 0 "0" 0 "177.128" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component MPF256>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET MPF256_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.34696" 0 "0.937151" 0 "0.0225" 0 "0" 0 "128.318" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component MPF820>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET MPF820_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.81041" 0 "0.00464473" 0 "0.01" 0 "0" 0 "2.48309" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component NDF5101>
+  <Description>
+    n-channel JFET
+    from fairch.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET NDF5101_ 1 0 0 8 -26 0 0 "nfet" 0 "-0.7414" 0 "0.01242" 0 "0.003" 0 "1" 0 "1" 0 "2.052e-13" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component NDF5102>
+  <Description>
+    n-channel JFET
+    from fairch.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET NDF5102_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.001" 0 "0.01428" 0 "0.008" 0 "1" 0 "1" 0 "2.052e-13" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component NDF5103>
+  <Description>
+    n-channel JFET
+    from fairch.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET NDF5103_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.4" 0 "0.01428" 0 "0.009" 0 "1" 0 "1" 0 "2.052e-13" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component NDF5301>
+  <Description>
+    n-channel JFET
+    from fairch.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET NDF5301_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.887" 0 "6.204e-05" 0 "0.015" 0 "1" 0 "1" 0 "5.261e-15" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component NDF5565>
+  <Description>
+    n-channel JFET
+    from fairch.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET NDF5565_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.447" 0 "0.009109" 0 "0.0075" 0 "1" 0 "1" 0 "9.442e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component NDF5566>
+  <Description>
+    n-channel JFET
+    from fairch.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET NDF5566_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.447" 0 "0.009109" 0 "0.0075" 0 "1" 0 "1" 0 "9.442e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component NDF9406>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET NDF9406_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.11925" 0 "0.00153986" 0 "0.00333333" 0 "0" 0 "112.968" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component NDF9407>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET NDF9407_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.11925" 0 "0.00153986" 0 "0.00333333" 0 "0" 0 "112.968" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component NDF9408>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET NDF9408_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.11925" 0 "0.00153986" 0 "0.00333333" 0 "0" 0 "112.968" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component NDF9409>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET NDF9409_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.11925" 0 "0.00153986" 0 "0.00333333" 0 "0" 0 "112.968" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component NDF9410>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET NDF9410_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.11925" 0 "0.00153986" 0 "0.00333333" 0 "0" 0 "112.968" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component NDP5564>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET NDP5564_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.14522" 0 "0.00730207" 0 "0.02" 0 "0" 0 "0.00299538" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component NDP5565>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET NDP5565_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.14522" 0 "0.00730207" 0 "0.02" 0 "0" 0 "0.00299538" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component NDP5566>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET NDP5566_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.14522" 0 "0.00730207" 0 "0.02" 0 "0" 0 "0.00299538" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component NF5011>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET NF5011_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.30031" 0 "0.0015321" 0 "0.002" 0 "0" 0 "137.281" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component NF5011C>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET NF5011C_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.30031" 0 "0.0015321" 0 "0.002" 0 "0" 0 "137.281" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component NF5012>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET NF5012_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.30031" 0 "0.0015321" 0 "0.002" 0 "0" 0 "137.281" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component NF5301>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET NF5301_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.5845" 0 "7.06987e-05" 0 "0.01" 0 "0" 0 "1000" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component NF5301_1>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET NF5301_1_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.5845" 0 "7.06987e-05" 0 "0.01" 0 "0" 0 "1000" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component NF5301_2>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET NF5301_2_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.5845" 0 "7.06987e-05" 0 "0.01" 0 "0" 0 "1000" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component NF5301_3>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET NF5301_3_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.5845" 0 "7.06987e-05" 0 "0.01" 0 "0" 0 "1000" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component NF5911>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET NF5911_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.90705" 0 "0.0262147" 0 "0.02" 0 "0" 0 "107.778" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component NF5912>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET NF5912_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.90705" 0 "0.0262147" 0 "0.02" 0 "0" 0 "107.778" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component NF5912C>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET NF5912C_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.90705" 0 "0.0262147" 0 "0.02" 0 "0" 0 "107.778" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component NPD5584>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET NPD5584_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.68847" 0 "0.00158806" 0 "0.01" 0 "0" 0 "0" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component NPD5585>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET NPD5585_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.68847" 0 "0.00158806" 0 "0.01" 0 "0" 0 "0" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component NPD5586>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET NPD5586_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.68847" 0 "0.00158806" 0 "0.01" 0 "0" 0 "0" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component NPD8301>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET NPD8301_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.30031" 0 "0.0015321" 0 "0.002" 0 "0" 0 "137.281" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component NPD8302>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET NPD8302_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.30031" 0 "0.0015321" 0 "0.002" 0 "0" 0 "137.281" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component NPD8303>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET NPD8303_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.30031" 0 "0.0015321" 0 "0.002" 0 "0" 0 "137.281" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component NPD8304>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET NPD8304_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.30031" 0 "0.0015321" 0 "0.002" 0 "0" 0 "137.281" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component P1086>
+  <Description>
+    p-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET P1086_ 1 0 0 8 -26 0 0 "pfet" 0 "-5.03886" 0 "0.00030517" 0 "0.1" 0 "0" 0 "0.278934" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component P1087>
+  <Description>
+    p-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET P1087_ 1 0 0 8 -26 0 0 "pfet" 0 "-5.03886" 0 "0.00030517" 0 "0.1" 0 "0" 0 "0.278934" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PF5101>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PF5101_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.81041" 0 "0.00464473" 0 "0.01" 0 "0" 0 "2.48309" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PF5102>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PF5102_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.81041" 0 "0.00464473" 0 "0.01" 0 "0" 0 "2.48309" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PF5103>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PF5103_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.81041" 0 "0.00464473" 0 "0.01" 0 "0" 0 "2.48309" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PF5301>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PF5301_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.5845" 0 "7.06987e-05" 0 "0.01" 0 "0" 0 "1000" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PF5301_1>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PF5301_1_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.5845" 0 "7.06987e-05" 0 "0.01" 0 "0" 0 "1000" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PF5301_2>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PF5301_2_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.5845" 0 "7.06987e-05" 0 "0.01" 0 "0" 0 "1000" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PF5301_3>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PF5301_3_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.5845" 0 "7.06987e-05" 0 "0.01" 0 "0" 0 "1000" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PMBF4391_PH>
+  <Description>
+    n-channel JFET
+    from ph_fet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PMBF4391_PH_ 1 0 0 8 -26 0 0 "nfet" 0 "-8.0337" 0 "0.0015645" 0 "0.01" 0 "0.825115" 0 "0.825115" 0 "6.5462e-16" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PMBF4392_PH>
+  <Description>
+    n-channel JFET
+    from ph_fet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PMBF4392_PH_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.2088" 0 "0.00422567" 0 "0.0640354" 0 "1.14866" 0 "1.14866" 0 "4.90805e-16" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PMBF4393_PH>
+  <Description>
+    n-channel JFET
+    from ph_fet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PMBF4393_PH_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.355" 0 "0.00694457" 0 "0.0397876" 0 "3.51442" 0 "3.51442" 0 "6.91657e-16" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PMBF4416A_PH>
+  <Description>
+    n-channel JFET
+    from ph_fet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PMBF4416A_PH_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.5534" 0 "0.000792667" 0 "0.0184696" 0 "7.6713" 0 "7.6713" 0 "3.33412e-16" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PMBF4416_PH>
+  <Description>
+    n-channel JFET
+    from ph_fet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PMBF4416_PH_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.5534" 0 "0.000792667" 0 "0.0184696" 0 "7.6713" 0 "7.6713" 0 "3.33412e-16" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PMBF5484_PH>
+  <Description>
+    n-channel JFET
+    from ph_fet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PMBF5484_PH_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.2796" 0 "0.00171347" 0 "0.0193292" 0 "4.41873" 0 "4.41873" 0 "1.25479e-16" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PMBF5485_PH>
+  <Description>
+    n-channel JFET
+    from ph_fet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PMBF5485_PH_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.2776" 0 "0.00116245" 0 "0.0174427" 0 "5.28684" 0 "5.28684" 0 "1.71027e-16" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PMBF5486_PH>
+  <Description>
+    n-channel JFET
+    from ph_fet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PMBF5486_PH_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.847" 0 "0.000832666" 0 "0.0191513" 0 "5.71667" 0 "5.71667" 0 "2.03601e-16" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PMBFJ108_PH>
+  <Description>
+    n-channel JFET
+    from ph_fet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PMBFJ108_PH_ 1 0 0 8 -26 0 0 "nfet" 0 "-5.4528" 0 "0.0111439" 0 "0.1" 0 "3.11414" 0 "3.11414" 0 "6.90136e-15" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PMBFJ109_PH>
+  <Description>
+    n-channel JFET
+    from ph_fet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PMBFJ109_PH_ 1 0 0 8 -26 0 0 "nfet" 0 "-5.5556" 0 "0.00761416" 0 "0.141466" 0 "0.711991" 0 "0.711991" 0 "1.77087e-15" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PMBFJ110_PH>
+  <Description>
+    n-channel JFET
+    from ph_fet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PMBFJ110_PH_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.778" 0 "0.0120784" 0 "0.174601" 0 "1.03157" 0 "1.03157" 0 "4.42809e-15" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PMBFJ111_PH>
+  <Description>
+    n-channel JFET
+    from ph_fet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PMBFJ111_PH_ 1 0 0 8 -26 0 0 "nfet" 0 "-5.3638" 0 "0.00325" 0 "0.02" 0 "2.42642" 0 "2.42642" 0 "2.17605e-15" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PMBFJ112_PH>
+  <Description>
+    n-channel JFET
+    from ph_fet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PMBFJ112_PH_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.3303" 0 "0.00597264" 0 "0.0231986" 0 "2.29075" 0 "2.29075" 0 "8.87988e-16" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PMBFJ113_PH>
+  <Description>
+    n-channel JFET
+    from ph_fet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PMBFJ113_PH_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.2854" 0 "0.00925964" 0 "0.0303839" 0 "1.3017" 0 "1.3017" 0 "9.8687e-16" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PMBFJ174_PH>
+  <Description>
+    p-channel JFET
+    from ph_fet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PMBFJ174_PH_ 1 0 0 8 -26 0 0 "pfet" 0 "-7.1507" 0 "0.00124461" 0 "0.0201968" 0 "3.95403" 0 "3.95403" 0 "9.7275e-16" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PMBFJ175_PH>
+  <Description>
+    p-channel JFET
+    from ph_fet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PMBFJ175_PH_ 1 0 0 8 -26 0 0 "pfet" 0 "-3.632" 0 "0.00284523" 0 "0.02" 0 "11.7482" 0 "11.7482" 0 "7.74158e-16" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PMBFJ176_PH>
+  <Description>
+    p-channel JFET
+    from ph_fet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PMBFJ176_PH_ 1 0 0 8 -26 0 0 "pfet" 0 "-2.3" 0 "0.00289414" 0 "0.02" 0 "1.02409" 0 "1.02409" 0 "4.51393e-16" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PMBFJ177_PH>
+  <Description>
+    p-channel JFET
+    from ph_fet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PMBFJ177_PH_ 1 0 0 8 -26 0 0 "pfet" 0 "-1.8" 0 "0.00337432" 0 "0.0241676" 0 "1.4588" 0 "1.4588" 0 "7.27555e-16" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN3684>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN3684_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.34244" 0 "0.00295364" 0 "0.01" 0 "0" 0 "286.385" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN3685>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN3685_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.34244" 0 "0.00295364" 0 "0.01" 0 "0" 0 "286.385" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN3687>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN3687_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.34244" 0 "0.00295364" 0 "0.01" 0 "0" 0 "286.385" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN4091>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN4091_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.81041" 0 "0.00464473" 0 "0.01" 0 "0" 0 "2.48309" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN4092>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN4092_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.81041" 0 "0.00464473" 0 "0.01" 0 "0" 0 "2.48309" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN4093>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN4093_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.81041" 0 "0.00464473" 0 "0.01" 0 "0" 0 "2.48309" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN4117>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN4117_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.5845" 0 "7.06987e-05" 0 "0.01" 0 "0" 0 "1000" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN4117A>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN4117A_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.5845" 0 "7.06987e-05" 0 "0.01" 0 "0" 0 "1000" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN4118>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN4118_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.5845" 0 "7.06987e-05" 0 "0.01" 0 "0" 0 "1000" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN4118A>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN4118A_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.5845" 0 "7.06987e-05" 0 "0.01" 0 "0" 0 "1000" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN4119>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN4119_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.5845" 0 "7.06987e-05" 0 "0.01" 0 "0" 0 "1000" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN4119A>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN4119A_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.5845" 0 "7.06987e-05" 0 "0.01" 0 "0" 0 "1000" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN4120>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN4120_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.5845" 0 "7.06987e-05" 0 "0.01" 0 "0" 0 "1000" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN4120A>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN4120A_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.5845" 0 "7.06987e-05" 0 "0.01" 0 "0" 0 "1000" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN4220>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN4220_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.71317" 0 "0.0285193" 0 "0.01" 0 "0" 0 "177.128" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN4221>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN4221_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.71317" 0 "0.0285193" 0 "0.01" 0 "0" 0 "177.128" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN4222>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN4222_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.71317" 0 "0.0285193" 0 "0.01" 0 "0" 0 "177.128" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN4223>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN4223_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.06159" 0 "0.286156" 0 "0.02" 0 "0" 0 "239.291" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN4224>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN4224_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.06159" 0 "0.286156" 0 "0.02" 0 "0" 0 "239.291" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN4302>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN4302_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.34244" 0 "0.00295364" 0 "0.01" 0 "0" 0 "286.385" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN4303>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN4303_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.34244" 0 "0.00295364" 0 "0.01" 0 "0" 0 "286.385" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN4304>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN4304_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.34244" 0 "0.00295364" 0 "0.01" 0 "0" 0 "286.385" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN4338>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN4338_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.34244" 0 "0.00295364" 0 "0.01" 0 "0" 0 "286.385" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN4339>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN4339_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.34244" 0 "0.00295364" 0 "0.01" 0 "0" 0 "286.385" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN4342>
+  <Description>
+    p-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN4342_ 1 0 0 8 -26 0 0 "pfet" 0 "-3.18072" 0 "0.149407" 0 "0.0375" 0 "0" 0 "509.289" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN4360>
+  <Description>
+    p-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN4360_ 1 0 0 8 -26 0 0 "pfet" 0 "-3.18072" 0 "0.149407" 0 "0.0375" 0 "0" 0 "509.289" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN4391>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN4391_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.81041" 0 "0.00464473" 0 "0.01" 0 "0" 0 "2.48309" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN4392>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN4392_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.81041" 0 "0.00464473" 0 "0.01" 0 "0" 0 "2.48309" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN4393>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN4393_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.81041" 0 "0.00464473" 0 "0.01" 0 "0" 0 "2.48309" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN4416>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN4416_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.06159" 0 "0.286156" 0 "0.02" 0 "0" 0 "239.291" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN4416A_PH>
+  <Description>
+    n-channel JFET
+    from ph_fet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN4416A_PH_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.5534" 0 "0.000792667" 0 "0.0184696" 0 "7.6713" 0 "7.6713" 0 "3.33412e-16" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN4856>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN4856_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.81041" 0 "0.00464473" 0 "0.01" 0 "0" 0 "2.48309" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN4857>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN4857_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.81041" 0 "0.00464473" 0 "0.01" 0 "0" 0 "2.48309" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN4858>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN4858_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.81041" 0 "0.00464473" 0 "0.01" 0 "0" 0 "2.48309" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN4859>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN4859_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.81041" 0 "0.00464473" 0 "0.01" 0 "0" 0 "2.48309" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN4860>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN4860_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.81041" 0 "0.00464473" 0 "0.01" 0 "0" 0 "2.48309" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN4861>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN4861_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.81041" 0 "0.00464473" 0 "0.01" 0 "0" 0 "2.48309" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN5033>
+  <Description>
+    p-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN5033_ 1 0 0 8 -26 0 0 "pfet" 0 "-3.18072" 0 "0.149407" 0 "0.0375" 0 "0" 0 "509.289" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN5163>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN5163_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.06159" 0 "0.286156" 0 "0.02" 0 "0" 0 "239.291" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN5432>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN5432_ 1 0 0 8 -26 0 0 "nfet" 0 "-0.725792" 0 "0.0418188" 0 "0.005" 0 "0" 0 "0.00208646" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN5433>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN5433_ 1 0 0 8 -26 0 0 "nfet" 0 "-0.725792" 0 "0.0418188" 0 "0.005" 0 "0" 0 "0.00208646" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component PN5434>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET PN5434_ 1 0 0 8 -26 0 0 "nfet" 0 "-0.725792" 0 "0.0418188" 0 "0.005" 0 "0" 0 "0.00208646" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component SST108>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET SST108_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.22828" 0 "0.0259106" 0 "0.06" 0 "0" 0 "3.49522" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component SST109>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET SST109_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.22828" 0 "0.0259106" 0 "0.06" 0 "0" 0 "3.49522" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component SST110>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET SST110_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.22828" 0 "0.0259106" 0 "0.06" 0 "0" 0 "3.49522" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component SST174>
+  <Description>
+    p-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET SST174_ 1 0 0 8 -26 0 0 "pfet" 0 "-3.02796" 0 "0.0023836" 0 "0.02" 0 "0" 0 "16.5056" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component SST175>
+  <Description>
+    p-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET SST175_ 1 0 0 8 -26 0 0 "pfet" 0 "-3.02796" 0 "0.0023836" 0 "0.02" 0 "0" 0 "16.5056" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component SST176>
+  <Description>
+    p-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET SST176_ 1 0 0 8 -26 0 0 "pfet" 0 "-3.02796" 0 "0.0023836" 0 "0.02" 0 "0" 0 "16.5056" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component SST177>
+  <Description>
+    p-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET SST177_ 1 0 0 8 -26 0 0 "pfet" 0 "-3.02796" 0 "0.0023836" 0 "0.02" 0 "0" 0 "16.5056" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component SST201>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET SST201_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.201" 0 "0.00140284" 0 "0.0025" 0 "0" 0 "168.115" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component SST202>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET SST202_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.201" 0 "0.00140284" 0 "0.0025" 0 "0" 0 "168.115" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component SST304>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET SST304_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.25756" 0 "0.00115526" 0 "0.001" 0 "0" 0 "34.5302" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component SST305>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET SST305_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.25756" 0 "0.00115526" 0 "0.001" 0 "0" 0 "34.5302" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component SST308>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET SST308_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.63284" 0 "0.0264278" 0 "0.012" 0 "0" 0 "30.5503" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component SST309>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET SST309_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.63284" 0 "0.0264278" 0 "0.012" 0 "0" 0 "30.5503" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component SST310>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET SST310_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.63284" 0 "0.0264278" 0 "0.012" 0 "0" 0 "30.5503" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component SST404>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET SST404_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.41794" 0 "0.00158546" 0 "0.004" 0 "0" 0 "0" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component SST406>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET SST406_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.41794" 0 "0.00158546" 0 "0.004" 0 "0" 0 "0" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component SST440>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET SST440_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.39528" 0 "0.00292061" 0 "0.004" 0 "0" 0 "49.5201" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component SST441>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET SST441_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.39528" 0 "0.00292061" 0 "0.004" 0 "0" 0 "49.5201" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component SST4416>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET SST4416_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.25756" 0 "0.00115526" 0 "0.001" 0 "0" 0 "34.5302" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component TIS58>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET TIS58_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.06159" 0 "0.286156" 0 "0.02" 0 "0" 0 "239.291" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component TIS59>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET TIS59_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.06159" 0 "0.286156" 0 "0.02" 0 "0" 0 "239.291" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component TIS73>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET TIS73_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.81041" 0 "0.00464473" 0 "0.01" 0 "0" 0 "2.48309" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component TIS74>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET TIS74_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.81041" 0 "0.00464473" 0 "0.01" 0 "0" 0 "2.48309" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component TIS75>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET TIS75_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.81041" 0 "0.00464473" 0 "0.01" 0 "0" 0 "2.48309" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component U1897>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET U1897_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.81041" 0 "0.00464473" 0 "0.01" 0 "0" 0 "2.48309" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component U1898>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET U1898_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.81041" 0 "0.00464473" 0 "0.01" 0 "0" 0 "2.48309" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component U1899>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET U1899_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.81041" 0 "0.00464473" 0 "0.01" 0 "0" 0 "2.48309" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component U231>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET U231_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.25422" 0 "0.00161912" 0 "0.007" 0 "0" 0 "149.945" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component U232>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET U232_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.25422" 0 "0.00161912" 0 "0.007" 0 "0" 0 "149.945" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component U233>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET U233_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.25422" 0 "0.00161912" 0 "0.007" 0 "0" 0 "149.945" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component U234>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET U234_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.25422" 0 "0.00161912" 0 "0.007" 0 "0" 0 "149.945" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component U235>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET U235_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.25422" 0 "0.00161912" 0 "0.007" 0 "0" 0 "149.945" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component U287>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET U287_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.30031" 0 "0.0015321" 0 "0.002" 0 "0" 0 "137.281" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component U290>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET U290_ 1 0 0 8 -26 0 0 "nfet" 0 "-4.12582" 0 "0.00711543" 0 "0.333333" 0 "0" 0 "2.24883" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component U291>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET U291_ 1 0 0 8 -26 0 0 "nfet" 0 "-4.12582" 0 "0.00711543" 0 "0.333333" 0 "0" 0 "2.24883" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component U312>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET U312_ 1 0 0 8 -26 0 0 "nfet" 0 "-4.29927" 0 "0.00206331" 0 "0.0133333" 0 "0" 0 "37.8259" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component U421>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET U421_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.06953" 0 "0.0002853" 0 "0.005" 0 "0" 0 "0.3135" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component U423>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET U423_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.06953" 0 "0.0002853" 0 "0.005" 0 "0" 0 "0.3135" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component U430>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET U430_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.63284" 0 "0.0264278" 0 "0.012" 0 "0" 0 "30.5503" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component U431>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET U431_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.63284" 0 "0.0264278" 0 "0.012" 0 "0" 0 "30.5503" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component VCR4N>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET VCR4N_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.201" 0 "0.00140284" 0 "0.0025" 0 "0" 0 "168.115" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component VCR7N>
+  <Description>
+    n-channel JFET
+    from jfet.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <JFET VCR7N_ 1 0 0 8 -26 0 0 "nfet" 0 "-3.15724" 0 "2.53631e-05" 0 "0.024" 0 "0" 0 "1000" 0 "1e-14" 0 "1" 0>
+  </Model>
+</Component>
+

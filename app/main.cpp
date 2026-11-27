@@ -10,7 +10,8 @@
 //   --screenshot  render off-screen, save one frame and exit. Scenarios:
 //                 any example's id (counter is the default; also chaser, binary,
 //                 alarm, dimmer, blinker, switch), build (a scripted play-through),
-//                 tone, code (the program editor), scope, inventory, menu, examples
+//                 tone, code (the program editor), scope, tools (undo, typed values, the clock,
+//                 the voltage view), inventory, menu, examples
 
 #include <string>
 #include <vector>
@@ -82,13 +83,14 @@ void runScreenshot(App& a, const Arguments& args) {
   if (TextIsEqual(args.scenario, "tone")) scripted::playTone(a);
   if (TextIsEqual(args.scenario, "code")) scripted::editCode(a);
   if (TextIsEqual(args.scenario, "scope")) scripted::useScope(a);
+  if (TextIsEqual(args.scenario, "tools")) scripted::useTools(a);
   for (int i = 0; i < args.frames; ++i) a.frame();
   if (TextIsEqual(args.scenario, "inventory")) {
-    a.inventory.setOpen(true);
-    a.inventory.category = "Chips";
+    a.inventory.focus(true);
+    a.inventory.query = "sensor";
   }
-  if (TextIsEqual(args.scenario, "menu") || TextIsEqual(args.scenario, "examples")) a.menu.open = true;
-  a.menu.showingExamples = TextIsEqual(args.scenario, "examples");
+  if (TextIsEqual(args.scenario, "menu")) a.toolbar.openMenu("View");
+  if (TextIsEqual(args.scenario, "examples")) a.toolbar.openMenu("Examples");
   a.frame(args.capture);
   scripted::report(a, outcome);
 }

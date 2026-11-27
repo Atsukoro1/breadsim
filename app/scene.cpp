@@ -6,6 +6,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdio>
 #include <optional>
 #include <vector>
 
@@ -54,6 +55,39 @@ unsigned mixedColor(const std::vector<float>& rgbLevels, float& brightness) {
   return (channel(r) << 16) | (channel(g) << 8) | channel(b);
 }
 
+// Parts drawn by their catalog entry's `shape` rather than by their kind. False if this is not one of them.
+bool drawShaped(shapes::Painter& s, const BoardModel& model, const Part& p, const CatalogEntry& e) {
+  const std::vector<Vector3> pins = pinPositions(p);
+  if (e.shape == "nano") {
+    const std::vector<double> v = model.pinVoltages(p.id);  // pins 27 (5V), 29 (GND) and 16 (D13)
+    const bool powered = v.size() == 30 && v[26] - v[28] > 2.5;
+    s.nano(pins, powered, powered && v[15] - v[28] > 2.5);
+  } else if (e.shape == "servo") {
+    int degrees = 90;
+    std::sscanf(model.chipState(p.id).c_str(), "horn at %d deg", &degrees);
+    s.servo(pins, float(degrees));
+  } else if (e.shape == "hcsr04") {
+    s.ultrasonic(pins);
+  } else if (e.shape == "lcd") {
+    s.lcd(pins, model.displayLit(p.id));
+  } else if (e.shape == "pir") {
+    s.motionSensor(pins, p.closed);
+  } else if (e.shape == "slide") {
+    s.slideSwitch(pins, p.closed);
+  } else if (e.shape == "tilt") {
+    s.tiltSwitch(pins.front(), pins.back(), p.closed);
+  } else if (e.shape == "joystick") {
+    s.joystick(pins, float(p.position), p.closed);
+  } else if (e.shape == "7805") {
+    s.powerTransistor(pins[0], pins[1], pins[2]);
+  } else if (e.shape == "tmp36") {
+    s.transistor(pins[0], pins[1], pins[2]);
+  } else {
+    return false;
+  }
+  return true;
+}
+
 void drawChip(shapes::Painter& s, const BoardModel& model, const Part& p, const CatalogEntry& e) {
   const std::vector<Vector3> pins = pinPositions(p);
   switch (e.chip) {
@@ -72,12 +106,27 @@ float spin(const BoardModel& model, const Part& p, float seconds) {
   return angle;
 }
 
-void drawParts(shapes::Painter& s, const BoardModel& model, float seconds) {
+// The voltage view: a coloured bar along every strip and rail that has something plugged into it.
+void drawStripVoltages(gfx::Renderer& g, const BoardModel& model) {
+  for (const HoleRef& first : model.geometry().strips()) {
+    const auto volts = model.holeVoltage(first);
+    if (!volts) continue;
+    const std::vector<HoleRef> holes = model.geometry().connected(first);
+    const Vector3 a = pos(holes.front()), b = pos(holes.back());
+    const Vector3 size = first.onRail ? Vector3{b.x - a.x + 0.8f, 0.02f, 0.5f} : Vector3{0.5f, 0.02f, std::fabs(b.z - a.z) + 0.8f};
+    g.box(lifted(Vector3Lerp(a, b, 0.5f), 0.02f), size, ui::voltColor(*volts, 215), 1.0f, 0.0f);
+  }
+}
+
+void drawParts(shapes::Painter& s, const BoardModel& model, float seconds, bool showVoltage) {
   for (const Part& p : model.parts()) {
     const Vector3 a = pos(p.a), b = pos(p.b);
     const CatalogEntry* e = model.entryOf(p);
+    if (e && !e->shape.empty() && drawShaped(s, model, p, *e)) continue;
     switch (p.kind) {
-      case PartKind::Wire: s.wire(a, b, shapes::wireColor(p.id)); break;
+      case PartKind::Wire:
+        s.wire(a, b, showVoltage ? ui::voltColor(model.legVoltages(p.id)[0]) : shapes::wireColor(p.color));
+        break;
       case PartKind::Resistor: s.resistor(a, b, p.value); break;
       case PartKind::Capacitor: s.capacitor(a, b, p.value); break;
       case PartKind::Switch:
@@ -133,6 +182,10 @@ void drawEditorMarkers(gfx::Renderer& g, shapes::Painter& s, const BoardModel& m
   if (editor.placingSomething()) {
     const auto hover = pick::holeAt(model, camera, mouse);
     if (editor.first) s.marker(*editor.first, kFits);
+    // The holes the board joins to the one under the cursor: what a leg put here would touch.
+    if (hover && !options.mouseOverHud)
+      for (const HoleRef& mate : model.geometry().connected(*hover))
+        if (!(mate == *hover)) s.marker(mate, {255, 204, 72, 120});
     // A chip in hand: show every hole it would take.
     const auto chipEnds = hover && editor.tool == Tool::Place ? model.chipEnds(editor.placing, *hover) : std::nullopt;
     if (chipEnds && !options.mouseOverHud) {
@@ -157,7 +210,8 @@ void draw(gfx::Renderer& g, const BoardModel& model, const Editor& editor, const
   shapes::Painter s{g};
   s.board(model);
   s.battery(pos(model.batteryPlus()), pos(model.batteryMinus()));
-  drawParts(s, model, options.seconds);
+  if (options.showVoltage) drawStripVoltages(g, model);
+  drawParts(s, model, options.seconds, options.showVoltage);
   drawEditorMarkers(g, s, model, editor, camera, options);
   if (options.showCurrent) flow.draw(g, model, options.seconds);
 
@@ -187,15 +241,43 @@ void draw(gfx::Renderer& g, const BoardModel& model, const Editor& editor, const
   EndBlendMode();
 }
 
+// The text on a character display: each character flat on the screen at its cell, as big as the cell looks from here.
+static void drawDisplayText(const gfx::Renderer& g, const BoardModel& model, const Part& p, const Camera3D& camera) {
+  const std::vector<std::string> lines = model.displayText(p.id);
+  if (lines.empty()) return;
+  const shapes::Painter::RowFrame f = shapes::Painter::rowFrame(pos(p.pins.front()), pos(p.pins.back()));
+  // Seen from behind, or edge on, there is nothing to read.
+  const Vector3 toCamera = Vector3Normalize(Vector3Subtract(camera.position, shapes::Painter::rowPoint(f, 0, shapes::Painter::kLcdFace, shapes::Painter::kLcdScreenY)));
+  if (Vector3DotProduct(toCamera, f.front) < 0.12f) return;
+  const Color ink = model.displayLit(p.id) ? Color{28, 40, 12, 255} : Color{34, 44, 26, 230};
+  const float half = shapes::Painter::kLcdCharHeight / 2;
+  for (int row = 0; row < int(lines.size()); ++row)
+    for (int column = 0; column < int(lines[size_t(row)].size()); ++column) {
+      const char text[2] = {lines[size_t(row)][size_t(column)], 0};
+      if (text[0] == ' ') continue;
+      const Vector2 top = GetWorldToScreen(shapes::Painter::lcdCell(f, column, row, half), camera);
+      const Vector2 bottom = GetWorldToScreen(shapes::Painter::lcdCell(f, column, row, -half), camera);
+      const float size = bottom.y - top.y;  // the font's height is the cell's height on screen
+      if (size < 3.0f || size > 400.0f) continue;
+      g.code(text, (top.x + bottom.x) / 2 - g.codeAdvance(size) / 2, top.y, size, ink);
+    }
+}
+
 void drawChipLabels(const gfx::Renderer& g, const BoardModel& model, const Camera3D& camera, float cameraDistance) {
   const float size = std::clamp(700.0f / cameraDistance, 9.0f, 16.0f);
   for (const Part& p : model.parts()) {
     const CatalogEntry* e = model.entryOf(p);
     if (p.kind != PartKind::Chip || e->chip == ChipType::SevenSegment || e->chip == ChipType::BarGraph) continue;
+    if (e->legs > 0) {  // a module: no part number on top, but a display has its text
+      drawDisplayText(g, model, p, camera);
+      continue;
+    }
     const size_t n = p.pins.size();
     const Vector3 centre = Vector3Lerp(Vector3Lerp(pos(p.pins[0]), pos(p.pins[n / 2 - 1]), 0.5f),
                                        Vector3Lerp(pos(p.pins[n - 1]), pos(p.pins[n / 2]), 0.5f), 0.5f);
-    const Vector2 at = GetWorldToScreen(lifted(centre, 1.3f), camera);
+    // The Nano's name goes on the clear end of its board, past the processor.
+    const Vector3 where = e->shape == "nano" ? Vector3Lerp(centre, Vector3Lerp(pos(p.pins[0]), pos(p.pins[n - 1]), 0.5f), 0.55f) : centre;
+    const Vector2 at = GetWorldToScreen(lifted(where, e->shape == "nano" ? 0.95f : 1.3f), camera);
     g.text(e->name.c_str(), at.x - g.width(e->name.c_str(), size, true) / 2, at.y - size / 2, size, {214, 216, 222, 255}, true);
   }
 }

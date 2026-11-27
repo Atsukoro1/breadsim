@@ -28,7 +28,7 @@ constexpr int kHandlerInstructions = 20000;   // an interrupt handler that runs 
 
 // Functions written in Lua itself, on top of the pin functions. delay(0) waits one step,
 // which is how long a pin takes to change and the chip at the other end to notice.
-const char* const kPrelude = R"(
+const char* const kPrelude = R"lua(
 MSBFIRST, LSBFIRST = 1, 0
 function delayMicroseconds(us) delay(us / 1000) end
 function shiftOut(data, clock, order, value)
@@ -57,15 +57,83 @@ function shiftIn(data, clock, order)
 end
 function pulseIn(pin, level, timeout)
   timeout = timeout or 1000
-  local start = millis()
-  local function late() return millis() - start > timeout end
-  while digitalRead(pin) == level do if late() then return 0 end delay(0) end
-  while digitalRead(pin) ~= level do if late() then return 0 end delay(0) end
-  local began = micros()
-  while digitalRead(pin) == level do if late() then return 0 end delay(0) end
-  return micros() - began
+  local start, called = millis(), micros()
+  local seen = __pulse(pin, level)
+  while true do
+    local count, width, began = __pulse(pin, level)
+    if count ~= seen then
+      if began >= called then return width end  -- a pulse already under way when asked does not count
+      seen = count
+    end
+    if millis() - start > timeout then return 0 end
+    delay(0)
+  end
 end
-)";
+
+-- A character display with the HD44780 controller, driven through four data wires (or eight).
+local Lcd = {}
+Lcd.__index = Lcd
+function LiquidCrystal(rs, en, ...)
+  local data = {...}
+  if #data ~= 4 and #data ~= 8 then error("LiquidCrystal(rs, en, d4, d5, d6, d7)", 2) end
+  return setmetatable({rs = rs, en = en, data = data, control = 0x0C}, Lcd)
+end
+function Lcd:_put(bits)
+  for i, pin in ipairs(self.data) do digitalWrite(pin, (bits >> (i - 1)) & 1) end
+  digitalWrite(self.en, HIGH)
+  delay(0)
+  digitalWrite(self.en, LOW)  -- the display takes the byte as E falls
+  delay(0)
+end
+function Lcd:_send(value, rs)
+  value = math.floor(value) & 255
+  digitalWrite(self.rs, rs)
+  if #self.data == 8 then self:_put(value) else self:_put(value >> 4) self:_put(value & 15) end
+end
+function Lcd:command(value) self:_send(value, LOW) end
+function Lcd:write(value) self:_send(value, HIGH) end
+function Lcd:begin(columns, rows)
+  pinMode(self.rs, OUTPUT)
+  pinMode(self.en, OUTPUT)
+  for _, pin in ipairs(self.data) do pinMode(pin, OUTPUT) end
+  digitalWrite(self.rs, LOW)
+  digitalWrite(self.en, LOW)
+  delay(1)
+  -- Whatever state the controller is in, three "8-bit" requests bring it to a known one.
+  if #self.data == 4 then
+    self:_put(3) self:_put(3) self:_put(3) self:_put(2)
+    self:command(0x28)
+  else
+    self:command(0x38) self:command(0x38) self:command(0x38)
+  end
+  self.control = 0x0C
+  self:command(self.control)
+  self:command(0x01)
+  self:command(0x06)
+end
+function Lcd:clear() self:command(0x01) end
+function Lcd:home() self:command(0x02) end
+function Lcd:setCursor(column, row)
+  self:command(0x80 + (math.floor(row) == 1 and 0x40 or 0) + math.floor(column))
+end
+function Lcd:print(value)
+  local text = tostring(value)
+  for i = 1, #text do self:write(text:byte(i)) end
+  return #text
+end
+function Lcd:_control(bit, on)
+  self.control = on and (self.control | bit) or (self.control & ~bit)
+  self:command(self.control)
+end
+function Lcd:display() self:_control(4, true) end
+function Lcd:noDisplay() self:_control(4, false) end
+function Lcd:cursor() self:_control(2, true) end
+function Lcd:noCursor() self:_control(2, false) end
+function Lcd:blink() self:_control(1, true) end
+function Lcd:noBlink() self:_control(1, false) end
+function Lcd:scrollDisplayLeft() self:command(0x18) end
+function Lcd:scrollDisplayRight() self:command(0x1C) end
+)lua";
 
 // Runs the program: its top level, then setup() once, then loop() for ever.
 const char* const kMainLoop = R"(
@@ -166,6 +234,39 @@ struct Microcontroller::Runtime {
     p.mode = Mode::Output;
     p.high = false;
     return 0;
+  }
+  // servoWrite(pin, 0..180): a control pulse of 1 to 2 ms every 20 ms, as a hobby servo wants.
+  static void servo(Pin& p, double micros) {
+    if (p.mode != Mode::Servo) p.servoPhase = 0.0;
+    p.mode = Mode::Servo;
+    p.servoMicros = std::clamp(micros, 400.0, 2600.0);
+  }
+  static int servoWrite(lua_State* L) {
+    servo(pin(L, 1), 1000.0 + std::clamp(double(luaL_checknumber(L, 2)), 0.0, 180.0) / 180.0 * 1000.0);
+    return 0;
+  }
+  static int servoWriteMicroseconds(lua_State* L) {
+    servo(pin(L, 1), double(luaL_checknumber(L, 2)));
+    return 0;
+  }
+  static int servoDetach(lua_State* L) {
+    Pin& p = pin(L, 1);
+    if (p.mode == Mode::Servo) {
+      p.mode = Mode::Output;
+      p.high = false;
+    }
+    return 0;
+  }
+  // For pulseIn: how many pulses of that level the pin has seen, and the width and start of the last, in microseconds.
+  static int pulse(lua_State* L) {
+    Pin& p = pin(L, 1);
+    const bool high = lua_isboolean(L, 2) ? lua_toboolean(L, 2) : luaL_optinteger(L, 2, 1) != 0;
+    p.metering = true;
+    const PulseMeter& m = p.meter[high ? 1 : 0];
+    lua_pushinteger(L, m.count);
+    lua_pushinteger(L, lua_Integer(std::llround(m.micros)));
+    lua_pushinteger(L, lua_Integer(m.startedAt * 1e6));
+    return 3;
   }
   static int delay(lua_State* L) {
     Microcontroller& mc = chip(L);
@@ -303,6 +404,10 @@ struct Microcontroller::Runtime {
     define(mc, "serialWrite", serialWrite);
     define(mc, "serialAvailable", serialAvailable);
     define(mc, "serialRead", serialRead);
+    define(mc, "servoWrite", servoWrite);
+    define(mc, "servoWriteMicroseconds", servoWriteMicroseconds);
+    define(mc, "servoDetach", servoDetach);
+    define(mc, "__pulse", pulse);
     define("RISING", kRising);
     define("FALLING", kFalling);
     define("CHANGE", kChange);
@@ -347,6 +452,18 @@ Microcontroller::Layout Microcontroller::big() {
   // ATmega328: D0-D4 on pins 2-6, D5-D13 on pins 11-19, A0-A5 (also D14-D19) on pins 23-28. 7 VCC, 8 GND.
   Layout l{7, 8, {2, 3, 4, 5, 6, 11, 12, 13, 14, 15, 16, 17, 18, 19, 23, 24, 25, 26, 27, 28}, {}};
   for (int i = 0; i < 6; ++i) l.names.push_back({"A" + std::to_string(i), 14 + i});
+  return l;
+}
+
+Microcontroller::Layout Microcontroller::nano() {
+  // Arduino Nano, numbered as a DIP: 1 TX1 (D1), 2 RX0 (D0), 3 RST, 4 GND, 5-15 D2-D12, then back up the
+  // other side 16 D13, 17 3V3, 18 AREF, 19-26 A0-A7, 27 5V, 28 RST, 29 GND, 30 VIN. It runs from its 5V pin.
+  Layout l{27, 29, {2, 1}, {}};
+  for (int d = 2; d <= 13; ++d) l.digital.push_back(d + 3);
+  for (int a = 0; a < 8; ++a) {
+    l.digital.push_back(19 + a);
+    l.names.push_back({"A" + std::to_string(a), 14 + a});
+  }
   return l;
 }
 
@@ -399,19 +516,41 @@ void Microcontroller::update(const Solution& sol, double dt) {
   wasPowered_ = true;
   clock_ += dt;
   reading_ = &sol;
-  if (error_.empty() && !fresh_) watchPins(sol);
+  if (error_.empty() && !fresh_) watchPins(sol, dt);
   if (error_.empty() && clock_ >= wakeAt_) {
     error_ = runtime_->resume(fresh_);  // the first time, this passes the program to the main loop
     fresh_ = false;
   }
   reading_ = nullptr;
-  applyOutputs();
+  applyOutputs(dt);
 }
 
 // Once a step, before the program runs: receive serial bits and call interrupt handlers.
-void Microcontroller::watchPins(const Solution& sol) {
+void Microcontroller::watchPins(const Solution& sol, double dt) {
   for (Pin& p : io_) {
     const bool level = isHigh(sol, p.physical);
+    if (p.metering) {
+      const double fraction = std::clamp(volts(sol, p.physical) / supply(sol), 0.0, 1.0);
+      for (int which = 0; which < 2; ++which) {
+        PulseMeter& m = p.meter[which];
+        const double part = which == 1 ? fraction : 1.0 - fraction;  // how much of this step was at that level
+        if (m.in) {
+          m.sum += part;
+          if (part <= 0.5) {  // over; a last step partly at the level has been counted for that part
+            m.in = false;
+            ++m.count;
+            m.micros = m.sum * dt * 1e6;
+            m.startedAt = m.began;
+          }
+        } else if (part <= 0.5) {
+          m.armed = true;  // seen away from the level, so the next pulse is a whole one
+        } else if (m.armed) {
+          m.in = true;
+          m.sum = part;
+          m.began = clock_;
+        }
+      }
+    }
     if (p.listening) {
       if (p.receiveStep < 0) {
         if (p.was && !level) {  // the start bit begins
@@ -440,8 +579,18 @@ void Microcontroller::watchPins(const Solution& sol) {
 }
 
 // Turns each pin's mode into what the Chip base drives.
-void Microcontroller::applyOutputs() {
+void Microcontroller::applyOutputs(double dt) {
   for (Pin& p : io_) {
+    if (p.mode == Mode::Servo) {
+      // High from the start of each 20 ms frame for the pulse's width. A step is 0.1 ms, far coarser than a
+      // servo resolves, so the step the pulse ends in is driven to the fraction of it the pulse covers:
+      // the area under the pulse is right, and that is what the servo measures.
+      drive(p.physical, true);
+      setLevel(p.physical, std::clamp((p.servoMicros * 1e-6 - p.servoPhase) / dt, 0.0, 1.0));
+      p.servoPhase += dt;
+      if (p.servoPhase >= 0.020 - 1e-9) p.servoPhase = 0.0;
+      continue;
+    }
     const bool driven = p.mode != Mode::Input && p.mode != Mode::InputPullUp;
     drive(p.physical, driven);
     bool high = p.high;

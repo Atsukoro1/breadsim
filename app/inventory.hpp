@@ -1,15 +1,14 @@
-// The full parts inventory: a window with category tabs, a search box and a
-// grid of part tiles. Opens over the bench; picking a tile hands the part back.
+// The parts panel, docked at the left: a search box over a tree of the
+// catalog's categories. Clicking a part takes it in hand.
 #pragma once
 
-#include <array>
+#include <set>
 #include <string>
 #include <vector>
 
 #include <raylib.h>
 
 #include "bsim/catalog/catalog.hpp"
-#include "editor.hpp"
 #include "gfx.hpp"
 #include "part_pictures.hpp"
 
@@ -17,44 +16,49 @@ class Inventory {
  public:
   Inventory(const gfx::Renderer& g, const bsim::Catalog& catalog) : g_(g), catalog_(catalog) {}
 
-  bool open = false;
-  std::string query;             // whatever has been typed filters the grid
-  std::string category = "All";
+  bool focused = false;  // the search box has the keyboard
+  std::string query;     // whatever has been typed filters the list
 
-  void setOpen(bool isOpen);
-  // Typing and scrolling while open. Call once per frame.
-  void handleKeys();
+  void focus(bool on);
+  // Typing while the search box has the keyboard. True if Enter chose the first match, named in `chosenPart`.
+  bool handleKeys(std::string& chosenPart);
+  void scroll(float wheel);
 
   // What a click did.
-  enum class Click { Nothing, ChoseTab, ChosePart, Outside };
+  enum class Click { Nothing, ChosePart, Search, Category };
   Click click(Vector2 mouse, std::string& chosenPart);
 
-  // `equipped` highlights the parts already in the hotbar.
-  void draw(const PartPictures& pictures, const std::array<Slot, Editor::kSlots>& equipped);
+  // `inHand` is the catalog name of the part being placed, to mark its row.
+  void draw(const PartPictures& pictures, const std::string& inHand);
 
-  // The catalog entries currently shown, as indices into the catalog.
+  // The catalog entries matching the search, as indices into the catalog.
   const std::vector<size_t>& shown();
-  Rectangle tileRect(int i) const;  // where the i-th shown part is on screen
+  size_t countIn(const std::string& category) const;
+  // Where a part's row is on screen, opening its category and scrolling to it if need be.
+  Rectangle rowOf(size_t catalogIndex);
 
  private:
-  struct Tab {
-    std::string category;
-    Rectangle r;
+  struct Row {
+    bool heading = false;
+    std::string category;  // for a heading
+    size_t entry = 0;      // for a part
+    int count = 0;         // for a heading: parts in it
   };
-  void refilter();
-  Rectangle window() const;
-  std::vector<Tab> tabs() const;
-  Rectangle gridArea() const;
-  int columns() const;
-  float contentHeight() const;
+  void rebuild();
+  Rectangle searchBox() const;
+  Rectangle listArea() const;
+  Rectangle rowRect(int i) const;
 
   const gfx::Renderer& g_;
   const bsim::Catalog& catalog_;
   float scroll_ = 0.0f;
 
-  // The filter result, redone only when its inputs change.
-  std::vector<size_t> rows_;
-  std::vector<std::string> categories_{"All"};
-  std::string filteredQuery_, filteredCategory_;
-  size_t filteredCatalogSize_ = 0;
+  // Redone only when the catalog, the search or what is open changes.
+  std::vector<Row> rows_;
+  std::vector<size_t> matches_;
+  std::set<std::string> open_;  // the categories showing their parts
+  bool openDefaults_ = false;
+  bool stale_ = true;
+  std::string builtQuery_;
+  size_t builtCatalogSize_ = 0;
 };

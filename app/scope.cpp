@@ -60,9 +60,9 @@ double Scope::secondsPerDivision() const {
 }
 
 Rectangle Scope::rect() const {
-  const float W = float(GetScreenWidth());
-  const float w = std::min(470.0f, W - 36.0f);
-  return {W - 18 - w, 84, w, 390};
+  const Rectangle view = ui::viewport();
+  const float h = 208.0f;  // docked along the bottom of the bench view
+  return {view.x, view.y + view.height - h, view.width, h};
 }
 
 void Scope::handleKeys() {
@@ -116,14 +116,15 @@ Scope::Reading Scope::reading(int channel) const {
 void Scope::draw() const {
   if (!open) return;
   const Rectangle panel = rect();
-  ui::fillRound(panel, 10, {24, 27, 34, 244});
-  ui::strokeRound(panel, 10, 2, ui::kSlotEdge);
-  g_.text("Scope", panel.x + 14, panel.y + 10, 17, ui::kText, true);
+  DrawRectangleRec(panel, ui::kPanel);
+  DrawRectangleRec({panel.x, panel.y, panel.width, 1}, ui::kPanelEdge);
+  const float side = std::min(280.0f, panel.width * 0.42f);  // the readouts, right of the screen
+  g_.text("OSCILLOSCOPE", panel.x + 12, panel.y + 10, 11, ui::kFaint, true);
   const char* base = TextFormat(secondsPerDivision() < 1e-3 ? "%.1f ms / div%s" : "%.0f ms / div%s", secondsPerDivision() * 1e3,
                                 timeBase_ < 0 ? "  (auto)" : "");
-  g_.text(base, panel.x + panel.width - 14 - g_.width(base, 13), panel.y + 13, 13, ui::kDim);
+  g_.text(base, panel.x + panel.width - side - 14 - g_.width(base, 12), panel.y + 9, 12, ui::kDim);
 
-  const Rectangle screen = {panel.x + 14, panel.y + 38, panel.width - 28, 190};
+  const Rectangle screen = {panel.x + 12, panel.y + 30, panel.width - side - 26, 152};
   DrawRectangleRec(screen, kScreen);
   for (int i = 0; i <= kColumns; ++i) {
     const float x = std::round(screen.x + screen.width * float(i) / kColumns);
@@ -193,11 +194,12 @@ void Scope::draw() const {
   g_.text(scale, screen.x, screen.y + screen.height + 5, 12, ui::kDim);
 
   // ---- the readouts: one column per channel, as a voltmeter and a frequency counter ----
-  float y = screen.y + screen.height + 28;
-  const float column = (panel.width - 28) / 2;
+  float y = panel.y + 12;
+  const float sideX = panel.x + panel.width - side;
   Reading readings[BoardModel::kProbes];
   for (int ch = 0; ch < BoardModel::kProbes; ++ch) {
-    const float x = panel.x + 14 + column * float(ch);
+    const float x = sideX;
+    if (ch > 0) y += 78;
     const std::optional<HoleRef> hole = model_.probe(ch);
     const Reading r = readings[ch] = reading(ch);
     DrawRectangleRec({x, y + 3, 10, 10}, colourOf(ch));
@@ -208,16 +210,14 @@ void Scope::draw() const {
     g_.text(TextFormat("%s   %s", holeToText(*hole).c_str(), r.connected ? volts(r.now).c_str() : "not connected"), x + 16, y, 14,
             ui::kText, true);
     if (!r.connected) continue;
-    g_.text(TextFormat("%s to %s", volts(r.low).c_str(), volts(r.high).c_str()), x, y + 22, 13, ui::kDim);
-    g_.text(TextFormat("average %s", volts(r.mean).c_str()), x, y + 40, 13, ui::kDim);
-    if (r.hertz > 0) g_.text(TextFormat("%s   on %.0f %%", hertz(r.hertz).c_str(), r.duty * 100), x, y + 58, 13, ui::kText);
-    else g_.text("steady", x, y + 58, 13, ui::kDim);
+    g_.text(TextFormat("%s to %s   average %s", volts(r.low).c_str(), volts(r.high).c_str(), volts(r.mean).c_str()), x, y + 21, 12, ui::kDim);
+    if (r.hertz > 0) g_.text(TextFormat("%s   on %.0f %%", hertz(r.hertz).c_str(), r.duty * 100), x, y + 39, 12, ui::kText);
+    else g_.text("steady", x, y + 39, 12, ui::kDim);
   }
-  y += 82;
   if (readings[0].connected && readings[1].connected) {
     const char* between = TextFormat("between the probes   %s", volts(readings[0].now - readings[1].now).c_str());
-    g_.text(between, panel.x + 14, y, 13, ui::kText);
+    g_.text(between, sideX, panel.y + 164, 12, ui::kText);
   }
-  const std::string keys = g_.fit(",  .   time base     /   auto     click a probe's hole to take it away", 12, panel.width - 28);
-  g_.text(keys.c_str(), panel.x + 14, panel.y + panel.height - 21, 12, {120, 126, 140, 255});
+  const char* keys = ",  .  time base    /  auto";
+  g_.text(keys, sideX, panel.y + panel.height - 22, 12, ui::kFaint);
 }

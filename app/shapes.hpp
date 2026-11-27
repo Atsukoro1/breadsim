@@ -51,9 +51,11 @@ inline float bodyHeight(PartKind kind) {
 // A radial (upright) capacitor is drawn when the legs are close together.
 inline bool radialCapacitor(Vector3 a, Vector3 b) { return Vector3Distance(a, b) < 3.5f; }
 
-inline Color wireColor(int id) {
-  static const unsigned palette[] = {0xE8862A, 0x34A853, 0x4078E6, 0xEBCB3A, 0xA05AC8, 0xE8E8EC, 0x3CC3C8, 0xE86A8C};
-  return rgb(palette[id % 8]);
+// In the order of bsim::kWireColorNames.
+inline Color wireColor(int index) {
+  static const unsigned palette[] = {0xD9362E, 0x26282E, 0xE8862A, 0xEBCB3A, 0x34A853,
+                                     0x4078E6, 0xA05AC8, 0xE8E8EC, 0x3CC3C8, 0xE86A8C};
+  return rgb(palette[((index % 10) + 10) % 10]);
 }
 
 inline Color bandColor(int digit) {
@@ -502,6 +504,149 @@ struct Painter {
       g.rod(lifted(pin, 0.4f), lifted(Vector3Lerp(pin, mid, 0.75f), 0.8f), kLeg, kMetal, 0.0f, kMetalGloss);
     }
     g.rod(lifted(mid, 0.7f), lifted(mid, 0.86f), 0.84f, {214, 216, 222, 255}, 0.0f, 0.5f);  // flange
+  }
+
+  // ---- modules: boards and cases standing on a row of legs ----
+  // Their sizes are repeated in core/src/board/footprint.cpp, which keeps bodies from overlapping.
+
+  // Where a module sits, from its first and last leg.
+  struct RowFrame {
+    Vector3 mid;    // on the board, the middle of the row of legs
+    Vector3 along;  // unit vector from the first leg to the last
+    Vector3 front;  // unit vector the module faces: toward the viewer when the legs run left to right
+  };
+  static RowFrame rowFrame(Vector3 a, Vector3 b) {
+    RowFrame f;
+    f.mid = Vector3Lerp(a, b, 0.5f);
+    f.along = Vector3Distance(a, b) > 1e-4f ? Vector3Normalize(Vector3Subtract(b, a)) : Vector3{1, 0, 0};
+    f.front = {-f.along.z, 0.0f, f.along.x};
+    return f;
+  }
+  // A point on the module: u along the legs, v out of its face, at height y.
+  static Vector3 rowPoint(const RowFrame& f, float u, float v, float y) {
+    return lifted(Vector3Add(f.mid, Vector3Add(Vector3Scale(f.along, u), Vector3Scale(f.front, v))), y);
+  }
+  // A box centred there: `length` along the legs, `depth` front to back.
+  void rowBox(const RowFrame& f, float u, float v, float y, float length, float height, float depth, Color c, float emissive = 0.0f,
+              float gloss = 0.25f) {
+    g.draw(g.cube, gfx::Renderer::place({length, height, depth}, gfx::Renderer::heading({0, 0, 0}, f.along), rowPoint(f, u, v, y)), c,
+           emissive, gloss);
+  }
+
+  // Hobby servo: a blue case on three legs with its horn turned to `degrees` (0 along the legs, 90 forward).
+  void servo(const std::vector<Vector3>& pins, float degrees) {
+    const RowFrame f = rowFrame(pins.front(), pins.back());
+    for (const Vector3& pin : pins) leg(pin, 0.5f);
+    const Color blue = {38, 96, 190, 255}, dark = {30, 76, 156, 255}, white = {238, 238, 232, 255};
+    rowBox(f, 0, 0, 2.1f, 4.6f, 3.4f, 2.4f, blue, 0.0f, 0.4f);
+    rowBox(f, 0, 0, 2.95f, 6.0f, 0.22f, 2.4f, dark, 0.0f, 0.4f);  // mounting ears
+    rowBox(f, 0, 1.205f, 2.0f, 2.8f, 1.5f, 0.02f, {226, 228, 232, 255});  // label
+    const float shaft = 0.9f;
+    g.rod(rowPoint(f, shaft, 0, 3.8f), rowPoint(f, shaft, 0, 4.12f), 1.1f, blue, 0.0f, 0.4f);
+    g.rod(rowPoint(f, -0.5f, 0, 3.8f), rowPoint(f, -0.5f, 0, 3.98f), 0.6f, blue, 0.0f, 0.4f);
+    g.rod(rowPoint(f, shaft, 0, 4.12f), rowPoint(f, shaft, 0, 4.42f), 0.3f, white, 0.0f, 0.4f);
+    const float angle = degrees * DEG2RAD;
+    const Vector3 hub = rowPoint(f, shaft, 0, 4.36f);
+    const Vector3 dir = Vector3Add(Vector3Scale(f.along, std::cos(angle)), Vector3Scale(f.front, std::sin(angle)));
+    const Vector3 tip = Vector3Add(hub, Vector3Scale(dir, 2.0f));
+    g.boxAlong(hub, tip, 4.36f, {2.0f, 0.14f, 0.5f}, white, 0.4f);
+    g.rod(lifted(hub, 4.28f), lifted(hub, 4.5f), 0.46f, white, 0.0f, 0.4f);
+    g.rod(lifted(tip, 4.29f), lifted(tip, 4.43f), 0.25f, white, 0.0f, 0.4f);
+    g.rod(lifted(hub, 4.5f), lifted(hub, 4.54f), 0.14f, {60, 60, 66, 255}, 0.0f, kMetalGloss);  // screw
+  }
+
+  // Ultrasonic sensor: a board on edge with two round transducers looking forward.
+  void ultrasonic(const std::vector<Vector3>& pins) {
+    const RowFrame f = rowFrame(pins.front(), pins.back());
+    for (const Vector3& pin : pins) leg(pin, 0.9f);
+    rowBox(f, 0, 0, 0.62f, float(pins.size()) + 0.2f, 0.4f, 0.4f, {24, 24, 27, 255});  // the header the legs come out of
+    rowBox(f, 0, 0, 2.5f, 7.6f, 3.4f, 0.16f, {28, 84, 150, 255}, 0.0f, 0.35f);
+    for (float u : {-2.1f, 2.1f}) {
+      g.rod(rowPoint(f, u, 0.08f, 2.55f), rowPoint(f, u, 1.2f, 2.55f), 1.3f, {198, 200, 206, 255}, 0.0f, kMetalGloss);
+      g.rod(rowPoint(f, u, 1.2f, 2.55f), rowPoint(f, u, 1.215f, 2.55f), 1.08f, {36, 36, 40, 255});
+    }
+    rowBox(f, 0, 0.2f, 3.75f, 1.1f, 0.4f, 0.3f, {190, 192, 198, 255}, 0.0f, kMetalGloss);  // crystal
+  }
+
+  // Character display 16 x 2: a board on edge, legs along its bottom, the screen on its face.
+  // The characters themselves are drawn afterwards, flat on the screen (see scene::drawChipLabels).
+  static constexpr float kLcdCellWidth = 0.95f, kLcdLineHeight = 1.8f, kLcdCharHeight = 1.5f, kLcdScreenY = 4.6f, kLcdFace = 0.83f;
+  static Vector3 lcdCell(const RowFrame& f, int column, int row, float dy = 0.0f) {
+    return rowPoint(f, (float(column) - 7.5f) * kLcdCellWidth, kLcdFace, kLcdScreenY + (0.5f - float(row)) * kLcdLineHeight + dy);
+  }
+  void lcd(const std::vector<Vector3>& pins, bool lit) {
+    const RowFrame f = rowFrame(pins.front(), pins.back());
+    for (const Vector3& pin : pins) leg(pin, 0.7f);
+    rowBox(f, 0, 0, 4.2f, 18.0f, 7.2f, 0.16f, {22, 104, 62, 255}, 0.0f, 0.35f);
+    rowBox(f, 0, 0.45f, kLcdScreenY, 16.6f, 5.0f, 0.7f, {24, 24, 27, 255}, 0.0f, 0.4f);  // frame
+    rowBox(f, 0, 0.805f, kLcdScreenY, 15.6f, 3.9f, 0.02f, lit ? Color{164, 208, 52, 255} : Color{92, 108, 62, 255}, lit ? 0.8f : 0.0f, 0.5f);
+    for (float u : {-8.3f, 8.3f})
+      for (float y : {1.3f, 7.1f}) g.rod(rowPoint(f, u, -0.09f, y), rowPoint(f, u, 0.09f, y), 0.3f, {200, 202, 208, 255}, 0.0f, kMetalGloss);
+  }
+
+  // PIR motion sensor: a white dome on a small board. It glows a little while it sees motion.
+  void motionSensor(const std::vector<Vector3>& pins, bool motion) {
+    const RowFrame f = rowFrame(pins.front(), pins.back());
+    for (const Vector3& pin : pins) leg(pin, 0.85f);
+    rowBox(f, 0, 0, 0.9f, 3.3f, 0.14f, 3.3f, {26, 110, 66, 255}, 0.0f, 0.35f);
+    const Color dome = motion ? Color{255, 176, 150, 255} : Color{236, 236, 230, 255};
+    g.rod(lifted(f.mid, 0.97f), lifted(f.mid, 1.2f), 1.6f, {226, 226, 220, 255}, 0.0f, 0.3f);
+    g.halfBall(lifted(f.mid, 1.2f), 1.5f, dome, motion ? 0.45f : 0.0f, 0.6f);
+  }
+
+  // Slide switch: a metal case on three legs; the knob sits toward the leg the middle one is joined to.
+  void slideSwitch(const std::vector<Vector3>& pins, bool towardLast) {
+    const RowFrame f = rowFrame(pins.front(), pins.back());
+    for (const Vector3& pin : pins) leg(pin, 0.4f);
+    rowBox(f, 0, 0, 0.8f, 3.3f, 0.9f, 1.1f, {172, 174, 182, 255}, 0.0f, kMetalGloss);
+    rowBox(f, 0, 0, 1.26f, 2.1f, 0.03f, 0.5f, {34, 34, 38, 255});  // the slot
+    rowBox(f, towardLast ? 0.6f : -0.6f, 0, 1.5f, 0.75f, 0.56f, 0.6f, {28, 28, 32, 255}, 0.0f, 0.4f);
+  }
+
+  // Tilt switch: a small can on two legs. Tipped over, the ball inside joins the contacts.
+  void tiltSwitch(Vector3 a, Vector3 b, bool tipped) {
+    const Vector3 mid = Vector3Lerp(a, b, 0.5f);
+    for (const Vector3& hole : {a, b}) {
+      leg(hole, 0.3f);
+      g.rod(lifted(hole, 0.3f), lifted(Vector3Lerp(hole, mid, 0.85f), 0.55f), kLeg, kMetal, 0.0f, kMetalGloss);
+    }
+    const Vector3 across = Vector3Normalize(Vector3{-(b.z - a.z), 0.0f, b.x - a.x});
+    const Vector3 top = tipped ? Vector3Add(lifted(mid, 2.0f), Vector3Scale(across, 0.95f)) : lifted(mid, 2.4f);
+    g.rod(lifted(mid, 0.5f), top, 0.5f, {188, 160, 84, 255}, 0.0f, kMetalGloss);
+    g.ball(top, 0.5f, {188, 160, 84, 255}, 0.0f, kMetalGloss);
+    g.rod(lifted(mid, 0.45f), lifted(mid, 0.6f), 0.54f, {40, 40, 44, 255});
+  }
+
+  // Joystick module: a board with a black housing and a stick, pushed along the legs by `x` (0..1).
+  void joystick(const std::vector<Vector3>& pins, float x, bool pressed) {
+    const RowFrame f = rowFrame(pins.front(), pins.back());
+    for (const Vector3& pin : pins) leg(pin, 0.8f);
+    rowBox(f, 0, 0, 0.8f, 5.2f, 0.14f, 4.4f, {150, 34, 40, 255}, 0.0f, 0.35f);
+    rowBox(f, 0, 0, 1.6f, 3.2f, 1.5f, 3.2f, {30, 30, 34, 255}, 0.0f, 0.4f);
+    const float lean = (x - 0.5f) * 2.0f * 25.0f * DEG2RAD, reach = pressed ? 1.0f : 1.3f;
+    const Vector3 base = rowPoint(f, 0, 0, 2.3f);
+    const Vector3 top = Vector3Add(base, Vector3Add(Vector3Scale(f.along, std::sin(lean) * reach), Vector3{0, std::cos(lean) * reach, 0}));
+    g.rod(base, top, 0.3f, {48, 48, 54, 255}, 0.0f, 0.4f);
+    g.rod(top, Vector3Add(top, {0, 0.3f, 0}), 1.0f, {36, 36, 40, 255}, 0.0f, 0.3f);
+    g.halfBall(Vector3Add(top, {0, 0.3f, 0}), 1.0f, {36, 36, 40, 255}, 0.0f, 0.3f);
+  }
+
+  // Arduino Nano: a blue board on two rows of pins, with its processor, USB socket, reset button and two lamps.
+  void nano(const std::vector<Vector3>& pins, bool powered, bool pin13) {
+    const DipFrame f = dipFrame(pins);
+    for (const Vector3& pin : pins) leg(pin, 0.75f);
+    for (float side : {-0.5f, 0.5f}) dipBox(f, 0, side * f.rowGap, 0.5f, f.rowLength + 1.0f, 0.5f, 0.8f, {24, 24, 27, 255});
+    const float length = f.rowLength + 2.4f;
+    dipBox(f, 0, 0, 0.82f, length, 0.14f, f.rowGap + 0.9f, {22, 72, 146, 255}, 0.0f, 0.4f);
+    for (const Vector3& pin : pins) g.rod(lifted(pin, 0.89f), lifted(pin, 0.905f), 0.2f, {214, 190, 120, 255}, 0.0f, kMetalGloss);  // solder pads
+    g.draw(g.cube, gfx::Renderer::place({2.6f, 0.3f, 2.6f}, MatrixMultiply(MatrixRotateY(PI / 4.0f), gfx::Renderer::heading({0, 0, 0}, f.along)),
+                                        dipPoint(f, -0.8f, 0, 1.04f)), {28, 28, 31, 255}, 0.0f, 0.45f);  // the processor, set cornerwise
+    dipBox(f, length / 2 - 1.2f, 0, 1.33f, 2.4f, 0.9f, 3.0f, {196, 198, 206, 255}, 0.0f, kMetalGloss);   // USB socket, at the D12/D13 end
+    dipBox(f, -length / 2 + 0.9f, 0, 1.2f, 0.9f, 0.65f, 1.9f, {24, 24, 27, 255});                         // programming header
+    dipBox(f, 2.4f, 0, 1.02f, 1.1f, 0.28f, 1.1f, {196, 198, 206, 255}, 0.0f, kMetalGloss);                 // reset button
+    g.rod(dipPoint(f, 2.4f, 0, 1.16f), dipPoint(f, 2.4f, 0, 1.3f), 0.28f, {230, 230, 226, 255});
+    dipBox(f, 4.0f, -0.9f, 0.95f, 0.5f, 0.14f, 0.32f, powered ? Color{90, 255, 120, 255} : Color{40, 84, 50, 255}, powered ? 1.0f : 0.0f);
+    dipBox(f, 4.0f, 0.9f, 0.95f, 0.5f, 0.14f, 0.32f, pin13 ? Color{255, 190, 70, 255} : Color{96, 72, 34, 255}, pin13 ? 1.0f : 0.0f);
   }
 
   // A scope probe: a coloured pin standing in its hole.

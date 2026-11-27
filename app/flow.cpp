@@ -46,6 +46,7 @@ void FlowBeads::draw(gfx::Renderer& g, const BoardModel& model, float seconds) {
 
   for (const Part& p : model.parts()) {
     if (p.kind == PartKind::Chip || p.kind == PartKind::RgbLed) continue;  // too many legs to tell a story with beads
+    if (p.pins.size() > 2 && !threeLegged(p.kind)) continue;               // modules: likewise
     const Vector3 a = pos(p.a), b = pos(p.b);
     const auto legs = model.legCurrents(p.id);
     if (p.kind == PartKind::Wire) {

@@ -1,6 +1,7 @@
 #include "bsim/board/board_circuit.hpp"
 
 #include <algorithm>
+#include <cstdio>
 
 namespace bsim {
 
@@ -53,12 +54,21 @@ BoardCircuit::BoardCircuit(const std::vector<Part>& parts, const Catalog& catalo
   for (const Part& p : parts) {
     Wiring& w = wiring_[p.id];
     const CatalogEntry* entry = entryOf(catalog, p);
+    const Wiring* old = previous ? previous->wiringOf(p.id) : nullptr;
+    if (entry && entry->isModule()) {
+      addModule(p, *entry, w);
+      if (w.chip && old && old->chip) w.chip->inherit(*old->chip);
+      if (w.chip) {
+        w.chip->setKnob(p.position);
+        w.chip->setContact(p.closed);
+      }
+      continue;
+    }
     switch (p.kind) {
       case PartKind::Wire: w.main = &circuit_.add<Switch>(w.a, w.b, true); break;
       case PartKind::Resistor: w.main = &circuit_.add<Resistor>(w.a, w.b, p.value); break;
       case PartKind::Switch: w.main = &circuit_.add<Switch>(w.a, w.b, p.closed); break;
       case PartKind::Capacitor: {
-        const Wiring* old = previous ? previous->wiringOf(p.id) : nullptr;
         const double charge = old && old->main ? static_cast<const Capacitor*>(old->main)->storedVoltage() : 0.0;
         w.main = &circuit_.add<Capacitor>(w.a, w.b, p.value, charge);
         break;
@@ -76,7 +86,6 @@ BoardCircuit::BoardCircuit(const std::vector<Part>& parts, const Catalog& catalo
       case PartKind::RgbLed: addRgbLed(catalog, *entry, w); break;
       case PartKind::Chip: {
         addChip(p, *entry, w);
-        const Wiring* old = previous ? previous->wiringOf(p.id) : nullptr;
         if (w.chip && old && old->chip) w.chip->inherit(*old->chip);  // an edit elsewhere must not reset a counter
         break;
       }
@@ -197,13 +206,29 @@ void BoardCircuit::addChip(const Part& part, const CatalogEntry& entry, Wiring& 
     case ChipType::BarGraph:
       for (int i = 1; i <= 10; ++i) addLight(w, pin(i), pin(21 - i), entry.diode);  // anode i, cathode opposite
       break;
-    case ChipType::Logic: w.chip = makeChip(circuit_, entry.chipModel, entry.chipSpec, w.pins); break;
+    case ChipType::Logic:
+      if (entry.chipModel == "l293d")
+        for (int ground : {5, 12, 13}) circuit_.add<Switch>(pin(ground), pin(4), true);  // the four ground pins are one
+      w.chip = makeChip(circuit_, entry.chipModel, entry.chipSpec, w.pins);
+      if (w.chip && entry.legs > 0) w.main = w.chip;  // a module: its own consumption is its current
+      break;
+    case ChipType::Regulator: {  // legs IN, GND, OUT
+      Regulator::Model model;
+      model.volts = entry.value > 0.0 ? entry.value : 5.0;
+      w.regulator = &circuit_.add<Regulator>(pin(1), pin(3), pin(2), model);
+      w.main = const_cast<Regulator*>(w.regulator);
+      break;
+    }
     case ChipType::OpAmpDual: addOpAmpPair(w); break;
     case ChipType::Relay:  // 1 and 8 the coil, 4 common, 5 normally open, 6 normally closed
       w.relay = &circuit_.add<Relay>(pin(1), pin(8), pin(4), pin(5), pin(6));
       w.main = const_cast<Relay*>(w.relay);
       break;
     case ChipType::Microcontroller: {
+      if (entry.chipModel == "nano") {
+        addNano(part, w);
+        break;
+      }
       const bool big = entry.chipModel == "micro28";
       if (big) {
         // The 28-pin part has a second supply pin and a second ground pin, joined inside.
@@ -215,6 +240,38 @@ void BoardCircuit::addChip(const Part& part, const CatalogEntry& entry, Wiring& 
     }
     case ChipType::None: break;
   }
+}
+
+// An Arduino Nano: the microcontroller runs from the 5V pin, which the board's regulator feeds from VIN.
+// Fed at the 5V pin instead, the regulator stands aside. A second small regulator makes the 3V3 pin.
+void BoardCircuit::addNano(const Part& part, Wiring& w) {
+  auto pin = [&](int number) { return w.pins[number - 1]; };
+  const NodeId vin = pin(30), five = pin(27), three = pin(17), ground = pin(29);
+  circuit_.add<Switch>(pin(4), ground, true);  // the two ground pins are one
+  Regulator::Model main;
+  main.volts = 5.0;
+  main.dropout = 1.1;
+  main.outputOhms = 0.5;
+  main.quiescentOhms = 3000.0;
+  circuit_.add<Regulator>(vin, five, ground, main);
+  Regulator::Model small;
+  small.volts = 3.3;
+  small.dropout = 0.3;
+  small.outputOhms = 3.0;
+  small.quiescentOhms = 0.0;
+  circuit_.add<Regulator>(five, three, ground, small);
+  w.chip = &circuit_.add<Microcontroller>(Microcontroller::nano(), w.pins, part.code);
+}
+
+void BoardCircuit::addModule(const Part& part, const CatalogEntry& entry, Wiring& w) {
+  if (entry.chipModel == "spdt") {  // legs A, COM, B: the contact is "closed" when COM is over at B
+    w.changeOver = true;
+    w.main = &circuit_.add<Switch>(w.pins[0], w.pins[1], !part.closed);
+    w.aux = &circuit_.add<Switch>(w.pins[1], w.pins[2], part.closed);
+    return;
+  }
+  w.chip = makeChip(circuit_, entry.chipModel, entry.chipSpec, w.pins);
+  w.main = w.chip;
 }
 
 // LM358 layout: A is out 1, in- 2, in+ 3; B is out 7, in- 6, in+ 5; 8 supply, 4 ground.
@@ -237,7 +294,16 @@ bool BoardCircuit::stepBy(double dt, int depth) {
 bool BoardCircuit::step(double dt) { return stepBy(dt, 0); }
 
 void BoardCircuit::setSwitch(int id, bool closed) {
-  if (const Wiring* w = wiringOf(id); w && w->main) static_cast<Switch*>(w->main)->closed = closed;
+  const Wiring* w = wiringOf(id);
+  if (!w || !w->main) return;
+  if (w->chip) {
+    w->chip->setContact(closed);
+  } else if (w->changeOver) {
+    static_cast<Switch*>(w->main)->closed = !closed;
+    static_cast<Switch*>(w->aux)->closed = closed;
+  } else {
+    static_cast<Switch*>(w->main)->closed = closed;
+  }
 }
 
 void BoardCircuit::setValue(const Part& part) {
@@ -251,7 +317,9 @@ void BoardCircuit::setValue(const Part& part) {
       static_cast<Resistor*>(w->aux)->ohms = halfOf(part.value, 1.0 - part.position);
       break;
     case PartKind::Sensor:
-      if (w->sensor != CatalogEntry::Sensor::None) {
+      if (w->chip) {
+        w->chip->setKnob(part.position);
+      } else if (w->sensor != CatalogEntry::Sensor::None) {
         CatalogEntry law;
         law.sensor = w->sensor;
         static_cast<Resistor*>(w->main)->ohms = law.sensorOhms(part.position);
@@ -275,6 +343,7 @@ double BoardCircuit::current(const Part& part) const {
   // A diode in breakdown carries current backwards through its second junction.
   const bool diode = part.kind == PartKind::Diode || part.kind == PartKind::Led;
   if (diode && w->aux) return w->main->current(s) - w->aux->current(s);
+  if (w->changeOver) return static_cast<const Switch*>(w->aux)->closed ? w->aux->current(s) : w->main->current(s);
   return w->main->current(s);
 }
 
@@ -342,6 +411,14 @@ std::optional<double> BoardCircuit::holeVoltage(const HoleRef& h) const {
 std::string BoardCircuit::chipState(int id) const {
   const Wiring* w = wiringOf(id);
   if (w && w->relay) return w->relay->energised() ? "pulled in: COM to NO" : "released: COM to NC";
+  if (w && w->regulator) {
+    char text[48];
+    const Regulator::Mode mode = w->regulator->mode();
+    if (mode == Regulator::Mode::Off && w->regulator->outputVolts() < 0.05) return "off";
+    std::snprintf(text, sizeof text, mode == Regulator::Mode::Regulating ? "regulating: %.2f V out" : mode == Regulator::Mode::Dropout ? "input too low: %.2f V out" : "held from outside: %.2f V", w->regulator->outputVolts());
+    return text;
+  }
+  if (w && w->changeOver) return static_cast<const Switch*>(w->aux)->closed ? "COM to B" : "COM to A";
   return w && w->chip ? w->chip->state() : "";
 }
 
@@ -349,6 +426,11 @@ std::vector<std::string> BoardCircuit::chipConsole(int id) const {
   const Wiring* w = wiringOf(id);
   const std::vector<std::string>* lines = w && w->chip ? w->chip->console() : nullptr;
   return lines ? *lines : std::vector<std::string>{};
+}
+
+bool BoardCircuit::displayText(int id, Chip::DisplayText& out) const {
+  const Wiring* w = wiringOf(id);
+  return w && w->chip && w->chip->display(out);
 }
 
 double BoardCircuit::batteryCurrent() const { return -battery_->current(sim_.solution()); }

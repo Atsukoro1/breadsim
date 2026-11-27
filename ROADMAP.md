@@ -171,6 +171,30 @@ builds natively as a desktop app.
 - [ ] Sound, saving and the code editor are still unchecked in a real browser
 - [ ] The tests are still one file with hand-written macros
 
+### M7f — What other simulators have (done)
+
+Taken from a look at Tinkercad Circuits, Wokwi, Fritzing, Falstad, EveryCircuit,
+CRUMB, Multisim Live and Proteus: what nearly all of them have and breadsim did not.
+
+- [x] A toolbar: run/pause, single step, speed, clock, undo, redo, view switches, menu
+- [x] Undo and redo of every board change
+- [x] Slow motion (1/10, 1/100) and single stepping
+- [x] Voltage view: strips, rails and wires coloured by voltage; hole voltage on hover
+- [x] Typed values with unit suffixes (`4k7`, `100n`)
+- [x] Duplicate (Ctrl+D) and flip (F)
+- [x] Wire colours, red and black by default on the rails
+- [x] The joined holes light up while placing
+- [x] Pin number, name and voltage on hover; a badge on burnt parts
+- [x] A desktop layout instead of a game HUD: menu bar, docked parts tree, inspector, status bar, docked scope
+- [x] Part bodies cannot overlap
+- [x] Arduino parts: Nano, servo, HC-SR04, 16x2 LCD, TMP36, PIR, joystick, slide and tilt switches, L293D, 7805
+- [x] 10,000 parts: the Micro-Cap and UGR model collections and Qucs-S's power MOSFETs (tools/import_models.py)
+- [ ] Multi-select, with copy and paste of a group
+- [ ] Ratings (and so burn-out) for imported parts; a second joystick axis; I2C parts
+- [ ] Adjustable supply, function generator, multimeter with a resistance range
+- [ ] Serial monitor and logic analyser
+- [ ] Scope cursors while paused
+
 ### Code structure
 - [x] Core split into `solver/`, `devices/`, `catalog/` and `board/`, one concern per file (see ARCHITECTURE.md)
 - [x] `BoardModel` (what is plugged in) separated from `BoardCircuit` (the solver circuit built from it)

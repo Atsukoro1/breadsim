@@ -72,21 +72,41 @@ CatalogEntry transistor(const char* name, const char* description, const char* p
   return e;
 }
 
-// A DIP part. `pinNames` is a space-separated list, pin 1 first.
-CatalogEntry dip(const char* name, const char* label, const char* category, const char* description, ChipType type,
-                 const char* pinNames) {
-  CatalogEntry e = part(name, label, category, description, PartKind::Chip);
-  e.chip = type;
+// Splits "A B C" into its words.
+std::vector<std::string> words(const char* text) {
+  std::vector<std::string> out;
   std::string word;
-  for (const char* c = pinNames;; ++c) {
+  for (const char* c = text;; ++c) {
     if (*c == ' ' || *c == 0) {
-      if (!word.empty()) e.pinNames.push_back(word);
+      if (!word.empty()) out.push_back(word);
       word.clear();
       if (*c == 0) break;
     } else {
       word += *c;
     }
   }
+  return out;
+}
+
+// A module: legs in a row (`pinNames`, first leg first), played by the behavioural model `model`
+// and drawn as `shape`.
+CatalogEntry module(const char* name, const char* label, const char* category, const char* description, PartKind kind,
+                    const char* model, const char* shape, const char* pinNames) {
+  CatalogEntry e = part(name, label, category, description, kind);
+  e.pinNames = words(pinNames);
+  e.legs = e.pinCount = int(e.pinNames.size());
+  e.chipModel = model;
+  e.shape = shape;
+  if (kind == PartKind::Chip) e.chip = ChipType::Logic;
+  return e;
+}
+
+// A DIP part. `pinNames` is a space-separated list, pin 1 first.
+CatalogEntry dip(const char* name, const char* label, const char* category, const char* description, ChipType type,
+                 const char* pinNames) {
+  CatalogEntry e = part(name, label, category, description, PartKind::Chip);
+  e.chip = type;
+  e.pinNames = words(pinNames);
   e.pinCount = int(e.pinNames.size());
   return e;
 }
@@ -150,6 +170,31 @@ void Catalog::addBuiltInParts() {
   water.sensor = CatalogEntry::Sensor::Water;
   add(water);
 
+  // Switches with a different action.
+  CatalogEntry slide = module("Slide switch", "Slide switch", "Basics", "the middle leg joins one side or the other; click to slide",
+                              PartKind::Switch, "spdt", "slide", "A COM B");
+  add(slide);
+  CatalogEntry tilt = part("Tilt switch", "Tilt switch", "Sound and sensors", "closes when tipped over; click to tip it", PartKind::Switch);
+  tilt.shape = "tilt";
+  add(tilt);
+
+  // Modules: sensors and movers with electronics of their own. Legs are named in the order they stand.
+  CatalogEntry sonar = module("HC-SR04", "Ultrasonic sensor", "Sound and sensors",
+                              "distance: pulse TRIG, ECHO answers 58 us per cm; [ ] sets the distance", PartKind::Sensor, "hcsr04",
+                              "hcsr04", "VCC TRIG ECHO GND");
+  sonar.sensor = CatalogEntry::Sensor::Distance;
+  add(sonar);
+  CatalogEntry tmp36 = module("TMP36", "TMP36 temperature", "Sound and sensors",
+                              "legs V+ - Vout - GND: 0.5 V plus 10 mV per C; [ ] sets the temperature", PartKind::Sensor, "tmp36",
+                              "tmp36", "V+ VOUT GND");
+  tmp36.sensor = CatalogEntry::Sensor::Temperature;
+  add(tmp36);
+  add(module("PIR sensor", "PIR motion sensor", "Sound and sensors", "legs VCC - OUT - GND: OUT is 3.3 V while there is motion; click for motion",
+             PartKind::Switch, "pir", "pir", "VCC OUT GND"));
+  CatalogEntry joystick = module("Joystick", "Joystick", "Sound and sensors", "GND +5V VRx VRy SW; [ ] pushes it along X", PartKind::Sensor,
+                                 "joystick", "joystick", "GND +5V VRx VRy SW");
+  joystick.sensor = CatalogEntry::Sensor::Joystick;
+  add(joystick);
   add(diode("1N4148", "small signal diode", 0xC8641E, 0.45));
   add(diode("1N4007", "rectifier diode, 1 A", 0x202020, 0.0));
   add(diode("1N5819", "Schottky diode, low drop", 0x202020, 0.0));
@@ -218,6 +263,32 @@ void Catalog::addBuiltInParts() {
   micro28.defaultCode = blink;
   add(micro28);
 
+  // An Arduino Nano: the same programs, on a board with its own 5 V regulator. Pin 1 is TX1; the
+  // rows are six holes apart, like the 7-segment display's.
+  const char* const nanoBlink =
+      "-- Blinks the LED on the board (pin 13).\n"
+      "function setup()\n"
+      "  pinMode(13, OUTPUT)\n"
+      "end\n"
+      "\n"
+      "function loop()\n"
+      "  digitalWrite(13, HIGH)\n"
+      "  delay(500)\n"
+      "  digitalWrite(13, LOW)\n"
+      "  delay(500)\n"
+      "end\n";
+  CatalogEntry nano = dip("Nano", "Arduino Nano", "Chips", "programmable board: 7-12 V on VIN, 5 V logic, write its code with E",
+                          ChipType::Microcontroller,
+                          "TX1 RX0 RST GND D2 D3 D4 D5 D6 D7 D8 D9 D10 D11 D12 D13 3V3 AREF A0 A1 A2 A3 A4 A5 A6 A7 5V RST GND VIN");
+  nano.chipModel = "nano";
+  nano.shape = "nano";
+  nano.dipBottom = 'g';
+  nano.dipTop = 'c';
+  nano.defaultCode = nanoBlink;
+  add(nano);
+  add(module("LCD 16x2", "LCD 16x2", "Displays", "HD44780 character display; LiquidCrystal(rs, en, d4, d5, d6, d7) writes to it",
+             PartKind::Chip, "hd44780", "lcd", "VSS VDD V0 RS RW E D0 D1 D2 D3 D4 D5 D6 D7 A K"));
+
   add(logic("NE555", "555 timer", "timer: blinkers, pulses, oscillators", "555", "GND TRIG OUT RESET CTRL THRES DISCH VCC"));
 
   // Counters.
@@ -268,6 +339,19 @@ void Catalog::addBuiltInParts() {
   add(gates("CD4071", "four OR gates", "or", kQuad40Layout, kQuadGates40));
   add(gates("CD4081", "four AND gates", "and", kQuad40Layout, kQuadGates40));
   add(gates("CD4093", "four Schmitt NAND gates", "schmitt-nand", kQuad40Layout, kQuadGates40));
+
+  CatalogEntry driver = logic("L293D", "L293D motor driver", "four half-bridges: two motors, either way round", "l293d",
+                              "EN1 IN1 OUT1 GND GND OUT2 IN2 VS EN2 IN3 OUT3 GND GND OUT4 IN4 VSS");
+  driver.category = "Motors and power";
+  add(driver);
+
+  add(module("Servo SG90", "Servo", "Motors and power", "legs GND - V+ - signal: a 1 to 2 ms pulse sets the angle", PartKind::Chip, "servo",
+             "servo", "GND V+ SIG"));
+  CatalogEntry reg = module("7805", "5 V regulator", "Motors and power", "legs IN - GND - OUT: 5 V out from 7 V or more in", PartKind::Chip,
+                            "", "7805", "IN GND OUT");
+  reg.chip = ChipType::Regulator;
+  reg.value = 5.0;
+  add(reg);
 
   // Analogue.
   add(dip("LM358", "LM358 op-amp", "Chips", "two op-amps, single supply", ChipType::OpAmpDual,

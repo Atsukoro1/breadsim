@@ -1,0 +1,112 @@
+<Qucs Library 0.0.10 "P-MOSFETs">
+
+<Component BS208>
+  <Description>
+    p-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET BS208_ 1 0 0 8 -26 0 0 "pfet" 0 "-1.9" 0 "0.01" 0 "0" 0 "0" 0 "0.000375" 0 "1.4" 0 "1.4" 0 "0" 0 "1.25e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component BS250>
+  <Description>
+    p-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET BS250_ 1 0 0 8 -26 0 0 "pfet" 0 "-2" 0 "0.125" 0 "0" 0 "0" 0 "0.00166" 0 "0.84" 0 "0.84" 0 "0" 0 "5e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component CD4011BP>
+  <Description>
+    p-channel MOSFET
+    from DIGITAL.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET CD4011BP_ 1 0 0 8 -26 0 0 "pfet" 0 "-3" 0 "0.002" 0 "0" 0 "0" 0 "0.00187" 0 "28.2" 0 "145.2" 0 "0" 0 "3.12e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component IRF9130>
+  <Description>
+    p-channel MOSFET
+    from rf9130.lib (UGR)
+  </Description>
+  <Model>
+    <_MOSFET IRF9130_ 1 0 0 8 -26 0 0 "pfet" 0 "-3.418" 0 "9.899e-06" 0 "0" 0 "0" 0 "0" 0 "0.07402" 0 "0.1429" 0 "0" 0 "1e-30" 0 "1" 0 "1.1" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component MN155>
+  <Description>
+    p-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET MN155_ 1 0 0 8 -26 0 0 "pfet" 0 "-2.2" 0 "0.0025" 0 "0" 0 "0" 0 "0.00214" 0 "56" 0 "56" 0 "0" 0 "1.07e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component MN156>
+  <Description>
+    p-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET MN156_ 1 0 0 8 -26 0 0 "pfet" 0 "-4.2" 0 "0.0025" 0 "0" 0 "0" 0 "0.00214" 0 "56" 0 "56" 0 "0" 0 "1.07e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component MN157>
+  <Description>
+    p-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET MN157_ 1 0 0 8 -26 0 0 "pfet" 0 "-2.2" 0 "0.0025" 0 "0" 0 "0" 0 "0.00214" 0 "56" 0 "56" 0 "0" 0 "1.07e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component MN158>
+  <Description>
+    p-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET MN158_ 1 0 0 8 -26 0 0 "pfet" 0 "-4.2" 0 "0.0025" 0 "0" 0 "0" 0 "0.00214" 0 "56" 0 "56" 0 "0" 0 "1.07e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component VP0610E>
+  <Description>
+    p-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET VP0610E_ 1 0 0 8 -26 0 0 "pfet" 0 "-2" 0 "0.00907" 0 "0" 0 "0" 0 "0.00036" 0 "0" 0 "0.225" 0 "0" 0 "3.01e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component VP0610L>
+  <Description>
+    p-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET VP0610L_ 1 0 0 8 -26 0 0 "pfet" 0 "-2" 0 "0.00907" 0 "0" 0 "0" 0 "0.0005" 0 "0" 0 "0.225" 0 "0" 0 "2.75e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component VP0610T>
+  <Description>
+    p-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET VP0610T_ 1 0 0 8 -26 0 0 "pfet" 0 "-2.3" 0 "0.0095" 0 "0" 0 "0" 0 "0.00075" 0 "0" 0 "0.225" 0 "0" 0 "2.5e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+

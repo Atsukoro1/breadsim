@@ -1,0 +1,1252 @@
+<Qucs Library 0.0.10 "Z-Diodes">
+
+<Component 1N5226>
+  <Description>
+    Zener diode, 3.3 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N5226_ 1 0 0 8 -26 0 0 "3.147e-14" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.494" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.3" 0 "0.045862" 0>
+  </Model>
+</Component>
+
+<Component 1N5227>
+  <Description>
+    Zener diode, 3.6 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N5227_ 1 0 0 8 -26 0 0 "1.242e-15" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.137" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.6" 0 "0.013987" 0>
+  </Model>
+</Component>
+
+<Component 1N5228>
+  <Description>
+    Zener diode, 3.9 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N5228_ 1 0 0 8 -26 0 0 "1.252e-15" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.156" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.9" 0 "0.017244" 0>
+  </Model>
+</Component>
+
+<Component 1N5229>
+  <Description>
+    Zener diode, 4.3 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N5229_ 1 0 0 8 -26 0 0 "8.805e-16" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.25" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.3" 0 "0.016748" 0>
+  </Model>
+</Component>
+
+<Component 1N5230>
+  <Description>
+    Zener diode, 4.7 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N5230_ 1 0 0 8 -26 0 0 "8.805e-16" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.25" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.7" 0 "0.020245" 0>
+  </Model>
+</Component>
+
+<Component 1N5231>
+  <Description>
+    Zener diode, 5.1 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N5231_ 1 0 0 8 -26 0 0 "1.004e-15" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.5875" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.1" 0 "0.027721" 0>
+  </Model>
+</Component>
+
+<Component 1N5232>
+  <Description>
+    Zener diode, 5.6 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N5232_ 1 0 0 8 -26 0 0 "1.154e-15" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.9471" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.6" 0 "0.062583" 0>
+  </Model>
+</Component>
+
+<Component 1N5233>
+  <Description>
+    Zener diode, 6 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N5233_ 1 0 0 8 -26 0 0 "6.29e-16" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.176" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6" 0 "0.10969" 0>
+  </Model>
+</Component>
+
+<Component 1N5234>
+  <Description>
+    Zener diode, 6.2 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N5234_ 1 0 0 8 -26 0 0 "1.536e-15" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.687" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.2" 0 "1.9685" 0>
+  </Model>
+</Component>
+
+<Component 1N5235>
+  <Description>
+    Zener diode, 6.8 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N5235_ 1 0 0 8 -26 0 0 "1.616e-15" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.818" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.8" 0 "2.8814" 0>
+  </Model>
+</Component>
+
+<Component 1N5236>
+  <Description>
+    Zener diode, 7.5 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N5236_ 1 0 0 8 -26 0 0 "2.077e-15" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.467" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.5" 0 "2.5701" 0>
+  </Model>
+</Component>
+
+<Component 1N5237>
+  <Description>
+    Zener diode, 8.2 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N5237_ 1 0 0 8 -26 0 0 "2.453e-15" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.9" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "8.2" 0 "1.5593" 0>
+  </Model>
+</Component>
+
+<Component 1N5238>
+  <Description>
+    Zener diode, 8.7 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N5238_ 1 0 0 8 -26 0 0 "2.463e-15" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.907" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "8.7" 0 "1.1648" 0>
+  </Model>
+</Component>
+
+<Component 1N5239>
+  <Description>
+    Zener diode, 9.1 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N5239_ 1 0 0 8 -26 0 0 "2.453e-15" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.9" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.1" 0 "0.48516" 0>
+  </Model>
+</Component>
+
+<Component 1N5240>
+  <Description>
+    Zener diode, 10 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N5240_ 1 0 0 8 -26 0 0 "1.953e-15" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.305" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "10" 0 "0.16597" 0>
+  </Model>
+</Component>
+
+<Component 1N5241>
+  <Description>
+    Zener diode, 11 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N5241_ 1 0 0 8 -26 0 0 "1.609e-15" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.7386" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "11" 0 "0.067039" 0>
+  </Model>
+</Component>
+
+<Component 1N5242>
+  <Description>
+    Zener diode, 12 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N5242_ 1 0 0 8 -26 0 0 "1.773e-15" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.06" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "12" 0 "0.079489" 0>
+  </Model>
+</Component>
+
+<Component 1N5243>
+  <Description>
+    Zener diode, 13 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N5243_ 1 0 0 8 -26 0 0 "2.253e-15" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.678" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "13" 0 "0.021761" 0>
+  </Model>
+</Component>
+
+<Component 1N5244>
+  <Description>
+    Zener diode, 14 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N5244_ 1 0 0 8 -26 0 0 "2.579e-15" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.025" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "14" 0 "0.022862" 0>
+  </Model>
+</Component>
+
+<Component 1N5245>
+  <Description>
+    Zener diode, 15 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N5245_ 1 0 0 8 -26 0 0 "3.142e-15" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.536" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "15" 0 "0.024573" 0>
+  </Model>
+</Component>
+
+<Component 1N5246>
+  <Description>
+    Zener diode, 16 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N5246_ 1 0 0 8 -26 0 0 "5.461e-15" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.975" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "16" 0 "0.03207" 0>
+  </Model>
+</Component>
+
+<Component 1N5247>
+  <Description>
+    Zener diode, 17 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N5247_ 1 0 0 8 -26 0 0 "5.398e-15" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.945" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "17" 0 "0.025923" 0>
+  </Model>
+</Component>
+
+<Component 1N5248>
+  <Description>
+    Zener diode, 18 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N5248_ 1 0 0 8 -26 0 0 "7.021e-15" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.619" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "18" 0 "0.023333" 0>
+  </Model>
+</Component>
+
+<Component 1N5249>
+  <Description>
+    Zener diode, 19 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N5249_ 1 0 0 8 -26 0 0 "7.946e-15" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.936" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "19" 0 "0.023157" 0>
+  </Model>
+</Component>
+
+<Component 1N5250>
+  <Description>
+    Zener diode, 20 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N5250_ 1 0 0 8 -26 0 0 "1.018e-14" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.578" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "20" 0 "0.021603" 0>
+  </Model>
+</Component>
+
+<Component 1N5251>
+  <Description>
+    Zener diode, 22 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N5251_ 1 0 0 8 -26 0 0 "1.749e-14" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.976" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "22" 0 "0.020578" 0>
+  </Model>
+</Component>
+
+<Component 1N5252>
+  <Description>
+    Zener diode, 24 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N5252_ 1 0 0 8 -26 0 0 "2.564e-14" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "8.973" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "24" 0 "0.019386" 0>
+  </Model>
+</Component>
+
+<Component 1N5253>
+  <Description>
+    Zener diode, 25 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N5253_ 1 0 0 8 -26 0 0 "3.48e-14" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.761" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "25" 0 "0.016176" 0>
+  </Model>
+</Component>
+
+<Component 1N5254>
+  <Description>
+    Zener diode, 27 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N5254_ 1 0 0 8 -26 0 0 "8.147e-14" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "11.96" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "27" 0 "0.08712" 0>
+  </Model>
+</Component>
+
+<Component 1N957A>
+  <Description>
+    Zener diode, 6.8 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N957A_ 1 0 0 8 -26 0 0 "1.616e-15" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.82" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.8" 0 "1.8441" 0>
+  </Model>
+</Component>
+
+<Component 1N958A>
+  <Description>
+    Zener diode, 7.5 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N958A_ 1 0 0 8 -26 0 0 "2.077e-15" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.467" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.5" 0 "0.90645" 0>
+  </Model>
+</Component>
+
+<Component 1N959A>
+  <Description>
+    Zener diode, 8.2 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N959A_ 1 0 0 8 -26 0 0 "2.491e-15" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.938" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "8.2" 0 "0.41558" 0>
+  </Model>
+</Component>
+
+<Component 1N960A>
+  <Description>
+    Zener diode, 9.1 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N960A_ 1 0 0 8 -26 0 0 "2.168e-15" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.578" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.1" 0 "0.097714" 0>
+  </Model>
+</Component>
+
+<Component 1N961A>
+  <Description>
+    Zener diode, 10 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N961A_ 1 0 0 8 -26 0 0 "1.953e-15" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.305" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "10" 0 "0.046912" 0>
+  </Model>
+</Component>
+
+<Component 1N962A>
+  <Description>
+    Zener diode, 11 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N962A_ 1 0 0 8 -26 0 0 "1.609e-15" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.813" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "11" 0 "0.024084" 0>
+  </Model>
+</Component>
+
+<Component 1N963A>
+  <Description>
+    Zener diode, 12 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N963A_ 1 0 0 8 -26 0 0 "1.773e-15" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.061" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "12" 0 "0.0217" 0>
+  </Model>
+</Component>
+
+<Component 1N964A>
+  <Description>
+    Zener diode, 13 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N964A_ 1 0 0 8 -26 0 0 "2.253e-15" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.678" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "13" 0 "0.021761" 0>
+  </Model>
+</Component>
+
+<Component 1N965A>
+  <Description>
+    Zener diode, 15 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N965A_ 1 0 0 8 -26 0 0 "3.142e-15" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.536" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "15" 0 "0.024573" 0>
+  </Model>
+</Component>
+
+<Component 1N966A>
+  <Description>
+    Zener diode, 16 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N966A_ 1 0 0 8 -26 0 0 "5.461e-15" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.975" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "16" 0 "0.03207" 0>
+  </Model>
+</Component>
+
+<Component 1N967A>
+  <Description>
+    Zener diode, 18 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N967A_ 1 0 0 8 -26 0 0 "7.021e-15" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.619" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "18" 0 "0.023333" 0>
+  </Model>
+</Component>
+
+<Component 1N968A>
+  <Description>
+    Zener diode, 20 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N968A_ 1 0 0 8 -26 0 0 "1.018e-14" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.578" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "20" 0 "0.021603" 0>
+  </Model>
+</Component>
+
+<Component 1N969A>
+  <Description>
+    Zener diode, 22 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N969A_ 1 0 0 8 -26 0 0 "1.749e-14" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.976" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "22" 0 "0.020578" 0>
+  </Model>
+</Component>
+
+<Component 1N970A>
+  <Description>
+    Zener diode, 24 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N970A_ 1 0 0 8 -26 0 0 "2.564e-14" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "8.973" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "24" 0 "0.019386" 0>
+  </Model>
+</Component>
+
+<Component 1N971A>
+  <Description>
+    Zener diode, 27 V
+    from cadlab.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N971A_ 1 0 0 8 -26 0 0 "8.147e-14" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "11.96" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "27" 0 "0.08712" 0>
+  </Model>
+</Component>
+
+<Component BZD2310>
+  <Description>
+    Zener diode, 9.93 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZD2310_ 1 0 0 8 -26 0 0 "3.2e-13" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.48" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.93" 0 "0.05" 0>
+  </Model>
+</Component>
+
+<Component BZD2311>
+  <Description>
+    Zener diode, 10.8 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZD2311_ 1 0 0 8 -26 0 0 "8.3e-10" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.48" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "10.83" 0 "0.05" 0>
+  </Model>
+</Component>
+
+<Component BZD2312>
+  <Description>
+    Zener diode, 11.8 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZD2312_ 1 0 0 8 -26 0 0 "8.3e-10" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.48" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "11.83" 0 "0.05" 0>
+  </Model>
+</Component>
+
+<Component BZD2313>
+  <Description>
+    Zener diode, 12.8 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZD2313_ 1 0 0 8 -26 0 0 "8.3e-10" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.48" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "12.78" 0 "0.05" 0>
+  </Model>
+</Component>
+
+<Component BZD2315>
+  <Description>
+    Zener diode, 14.8 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZD2315_ 1 0 0 8 -26 0 0 "8.3e-10" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.48" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "14.78" 0 "0.05" 0>
+  </Model>
+</Component>
+
+<Component BZD2316>
+  <Description>
+    Zener diode, 15.9 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZD2316_ 1 0 0 8 -26 0 0 "8.3e-10" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.96" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "15.88" 0 "0.025" 0>
+  </Model>
+</Component>
+
+<Component BZD2318>
+  <Description>
+    Zener diode, 17.9 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZD2318_ 1 0 0 8 -26 0 0 "8.3e-10" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.96" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "17.88" 0 "0.025" 0>
+  </Model>
+</Component>
+
+<Component BZD2320>
+  <Description>
+    Zener diode, 19.9 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZD2320_ 1 0 0 8 -26 0 0 "8.3e-10" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.96" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "19.88" 0 "0.025" 0>
+  </Model>
+</Component>
+
+<Component BZD2322>
+  <Description>
+    Zener diode, 21.9 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZD2322_ 1 0 0 8 -26 0 0 "8.3e-10" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.96" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "21.88" 0 "0.025" 0>
+  </Model>
+</Component>
+
+<Component BZD2324>
+  <Description>
+    Zener diode, 23.9 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZD2324_ 1 0 0 8 -26 0 0 "8.3e-10" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.96" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "23.86" 0 "0.025" 0>
+  </Model>
+</Component>
+
+<Component BZD2327>
+  <Description>
+    Zener diode, 26.9 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZD2327_ 1 0 0 8 -26 0 0 "8.3e-10" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.96" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "26.86" 0 "0.025" 0>
+  </Model>
+</Component>
+
+<Component BZD2330>
+  <Description>
+    Zener diode, 29.8 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZD2330_ 1 0 0 8 -26 0 0 "8.3e-10" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.96" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "29.84" 0 "0.025" 0>
+  </Model>
+</Component>
+
+<Component BZD2333>
+  <Description>
+    Zener diode, 32.8 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZD2333_ 1 0 0 8 -26 0 0 "8.3e-10" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.96" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "32.84" 0 "0.025" 0>
+  </Model>
+</Component>
+
+<Component BZD2336>
+  <Description>
+    Zener diode, 35.8 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZD2336_ 1 0 0 8 -26 0 0 "8.3e-10" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "18.4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "35.83" 0 "0.01" 0>
+  </Model>
+</Component>
+
+<Component BZD2339>
+  <Description>
+    Zener diode, 38.8 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZD2339_ 1 0 0 8 -26 0 0 "8.3e-10" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "18.4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "38.83" 0 "0.01" 0>
+  </Model>
+</Component>
+
+<Component BZD2343>
+  <Description>
+    Zener diode, 42.8 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZD2343_ 1 0 0 8 -26 0 0 "8.3e-10" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "21.4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "42.8" 0 "0.01" 0>
+  </Model>
+</Component>
+
+<Component BZD2347>
+  <Description>
+    Zener diode, 46.8 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZD2347_ 1 0 0 8 -26 0 0 "8.3e-10" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "21.4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "46.8" 0 "0.01" 0>
+  </Model>
+</Component>
+
+<Component BZD2351>
+  <Description>
+    Zener diode, 50.8 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZD2351_ 1 0 0 8 -26 0 0 "8.3e-10" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "22.4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "50.8" 0 "0.01" 0>
+  </Model>
+</Component>
+
+<Component BZD2356>
+  <Description>
+    Zener diode, 55.8 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZD2356_ 1 0 0 8 -26 0 0 "8.3e-10" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "22.4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "55.8" 0 "0.01" 0>
+  </Model>
+</Component>
+
+<Component BZD237V5>
+  <Description>
+    Zener diode, 7.44 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZD237V5_ 1 0 0 8 -26 0 0 "4.94e-16" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.643" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.439" 0 "0.1" 0>
+  </Model>
+</Component>
+
+<Component BZD238V2>
+  <Description>
+    Zener diode, 8.12 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZD238V2_ 1 0 0 8 -26 0 0 "1.66e-15" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.8" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "8.124" 0 "0.1" 0>
+  </Model>
+</Component>
+
+<Component BZD239V1>
+  <Description>
+    Zener diode, 9.03 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZD239V1_ 1 0 0 8 -26 0 0 "3.2e-13" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.48" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.03" 0 "0.05" 0>
+  </Model>
+</Component>
+
+<Component BZT0310>
+  <Description>
+    Zener diode, 9.93 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZT0310_ 1 0 0 8 -26 0 0 "3.72e-13" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.48" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.93" 0 "0.05" 0>
+  </Model>
+</Component>
+
+<Component BZT0311>
+  <Description>
+    Zener diode, 10.8 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZT0311_ 1 0 0 8 -26 0 0 "8.38e-10" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.48" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "10.83" 0 "0.05" 0>
+  </Model>
+</Component>
+
+<Component BZT0312>
+  <Description>
+    Zener diode, 11.8 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZT0312_ 1 0 0 8 -26 0 0 "8.38e-10" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.48" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "11.83" 0 "0.05" 0>
+  </Model>
+</Component>
+
+<Component BZT0313>
+  <Description>
+    Zener diode, 12.8 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZT0313_ 1 0 0 8 -26 0 0 "1.1e-08" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.48" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "12.78" 0 "0.05" 0>
+  </Model>
+</Component>
+
+<Component BZT0315>
+  <Description>
+    Zener diode, 14.8 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZT0315_ 1 0 0 8 -26 0 0 "1.1e-08" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.48" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "14.78" 0 "0.05" 0>
+  </Model>
+</Component>
+
+<Component BZT0316>
+  <Description>
+    Zener diode, 15.9 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZT0316_ 1 0 0 8 -26 0 0 "1.1e-08" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.96" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "15.88" 0 "0.025" 0>
+  </Model>
+</Component>
+
+<Component BZT0318>
+  <Description>
+    Zener diode, 17.9 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZT0318_ 1 0 0 8 -26 0 0 "1.1e-08" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.96" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "17.88" 0 "0.025" 0>
+  </Model>
+</Component>
+
+<Component BZT0320>
+  <Description>
+    Zener diode, 19.9 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZT0320_ 1 0 0 8 -26 0 0 "1.1e-08" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.96" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "19.88" 0 "0.025" 0>
+  </Model>
+</Component>
+
+<Component BZT0322>
+  <Description>
+    Zener diode, 21.9 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZT0322_ 1 0 0 8 -26 0 0 "1.1e-08" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.96" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "21.88" 0 "0.025" 0>
+  </Model>
+</Component>
+
+<Component BZT0324>
+  <Description>
+    Zener diode, 23.9 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZT0324_ 1 0 0 8 -26 0 0 "1.1e-08" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.96" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "23.86" 0 "0.025" 0>
+  </Model>
+</Component>
+
+<Component BZT0327>
+  <Description>
+    Zener diode, 26.9 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZT0327_ 1 0 0 8 -26 0 0 "1.1e-08" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.96" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "26.86" 0 "0.025" 0>
+  </Model>
+</Component>
+
+<Component BZT0330>
+  <Description>
+    Zener diode, 29.8 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZT0330_ 1 0 0 8 -26 0 0 "1.1e-08" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.96" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "29.84" 0 "0.025" 0>
+  </Model>
+</Component>
+
+<Component BZT0333>
+  <Description>
+    Zener diode, 32.8 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZT0333_ 1 0 0 8 -26 0 0 "1.1e-08" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.96" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "32.84" 0 "0.025" 0>
+  </Model>
+</Component>
+
+<Component BZT0336>
+  <Description>
+    Zener diode, 35.8 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZT0336_ 1 0 0 8 -26 0 0 "1.1e-08" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "18.4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "35.83" 0 "0.01" 0>
+  </Model>
+</Component>
+
+<Component BZT0339>
+  <Description>
+    Zener diode, 38.8 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZT0339_ 1 0 0 8 -26 0 0 "1.1e-08" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "18.4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "38.83" 0 "0.01" 0>
+  </Model>
+</Component>
+
+<Component BZT0343>
+  <Description>
+    Zener diode, 42.8 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZT0343_ 1 0 0 8 -26 0 0 "1.1e-08" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "21.4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "42.8" 0 "0.01" 0>
+  </Model>
+</Component>
+
+<Component BZT0347>
+  <Description>
+    Zener diode, 46.8 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZT0347_ 1 0 0 8 -26 0 0 "1.1e-08" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "21.4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "46.8" 0 "0.01" 0>
+  </Model>
+</Component>
+
+<Component BZT0351>
+  <Description>
+    Zener diode, 50.8 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZT0351_ 1 0 0 8 -26 0 0 "1.1e-08" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "22.4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "50.8" 0 "0.01" 0>
+  </Model>
+</Component>
+
+<Component BZT0356>
+  <Description>
+    Zener diode, 55.8 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZT0356_ 1 0 0 8 -26 0 0 "1.1e-08" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "22.4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "55.8" 0 "0.01" 0>
+  </Model>
+</Component>
+
+<Component BZT037V5>
+  <Description>
+    Zener diode, 7.43 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZT037V5_ 1 0 0 8 -26 0 0 "2.13e-14" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.741" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.429" 0 "0.1" 0>
+  </Model>
+</Component>
+
+<Component BZT038V2>
+  <Description>
+    Zener diode, 8.13 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZT038V2_ 1 0 0 8 -26 0 0 "2.13e-14" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.741" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "8.129" 0 "0.1" 0>
+  </Model>
+</Component>
+
+<Component BZT039V1>
+  <Description>
+    Zener diode, 9.03 V
+    from DIODE2.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZT039V1_ 1 0 0 8 -26 0 0 "3.72e-13" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.48" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.03" 0 "0.05" 0>
+  </Model>
+</Component>
+
+<Component BZX792V4>
+  <Description>
+    Zener diode, 2.1 V
+    from DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZX792V4_ 1 0 0 8 -26 0 0 "1e-10" 0 "1.27" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "15.156" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.0969" 0 "0.006" 0>
+  </Model>
+</Component>
+
+<Component BZX792V7>
+  <Description>
+    Zener diode, 2.4 V
+    from DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZX792V7_ 1 0 0 8 -26 0 0 "1e-10" 0 "1.27" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "14.877" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.4025" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX793V0>
+  <Description>
+    Zener diode, 2.61 V
+    from DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZX793V0_ 1 0 0 8 -26 0 0 "1e-10" 0 "1.27" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "14.556" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.6089" 0 "0.006" 0>
+  </Model>
+</Component>
+
+<Component BZX793V3>
+  <Description>
+    Zener diode, 3.03 V
+    from DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZX793V3_ 1 0 0 8 -26 0 0 "1e-10" 0 "1.27" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "13.65" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.027" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX793V6>
+  <Description>
+    Zener diode, 3.24 V
+    from DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZX793V6_ 1 0 0 8 -26 0 0 "1e-10" 0 "1.27" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "13.094" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.2381" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX793V9>
+  <Description>
+    Zener diode, 3.66 V
+    from DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZX793V9_ 1 0 0 8 -26 0 0 "1e-10" 0 "1.27" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "11.838" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.6632" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX794V3>
+  <Description>
+    Zener diode, 4.09 V
+    from DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZX794V3_ 1 0 0 8 -26 0 0 "1e-10" 0 "1.27" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "10.467" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.0907" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX794V7>
+  <Description>
+    Zener diode, 4.52 V
+    from DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZX794V7_ 1 0 0 8 -26 0 0 "1e-10" 0 "1.27" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.0662" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.5187" 0 "0.01" 0>
+  </Model>
+</Component>
+
+<Component BZX795V1>
+  <Description>
+    Zener diode, 4.95 V
+    from DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZX795V1_ 1 0 0 8 -26 0 0 "1e-10" 0 "1.27" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.7083" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.9458" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX795V6>
+  <Description>
+    Zener diode, 5.48 V
+    from DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZX795V6_ 1 0 0 8 -26 0 0 "1e-10" 0 "1.27" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.1685" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.4766" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX796V2>
+  <Description>
+    Zener diode, 6.11 V
+    from DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZX796V2_ 1 0 0 8 -26 0 0 "1e-10" 0 "1.27" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.6846" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.1063" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX796V8>
+  <Description>
+    Zener diode, 6.73 V
+    from DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZX796V8_ 1 0 0 8 -26 0 0 "3.8e-09" 0 "1.27" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.7207" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.7256" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX797V5>
+  <Description>
+    Zener diode, 7.46 V
+    from DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZX797V5_ 1 0 0 8 -26 0 0 "3.8e-09" 0 "2" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.6167" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.4564" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX798V2>
+  <Description>
+    Zener diode, 8.15 V
+    from DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZX798V2_ 1 0 0 8 -26 0 0 "3.8e-09" 0 "2" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.1128" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "8.1525" 0 "0.004" 0>
+  </Model>
+</Component>
+
+<Component BZX799V1>
+  <Description>
+    Zener diode, 9.05 V
+    from DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZX799V1_ 1 0 0 8 -26 0 0 "3.8e-09" 0 "2" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.7754" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.0481" 0 "0.003" 0>
+  </Model>
+</Component>
+
+<Component BZX79A10>
+  <Description>
+    Zener diode, 9.94 V
+    from DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZX79A10_ 1 0 0 8 -26 0 0 "3.8e-09" 0 "2" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.4645" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.9442" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component BZX79A11>
+  <Description>
+    Zener diode, 10.9 V
+    from DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZX79A11_ 1 0 0 8 -26 0 0 "3.8e-09" 0 "2" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.26" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "10.94" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component BZX79A12>
+  <Description>
+    Zener diode, 11.9 V
+    from DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZX79A12_ 1 0 0 8 -26 0 0 "3.8e-09" 0 "2" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.0855" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "11.937" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component BZX79A13>
+  <Description>
+    Zener diode, 12.9 V
+    from DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZX79A13_ 1 0 0 8 -26 0 0 "3.8e-09" 0 "2" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.9397" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "12.933" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component BZX79A15>
+  <Description>
+    Zener diode, 14.9 V
+    from DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZX79A15_ 1 0 0 8 -26 0 0 "3.8e-09" 0 "2" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "8.7297" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "14.927" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component BZX79A16>
+  <Description>
+    Zener diode, 15.9 V
+    from DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZX79A16_ 1 0 0 8 -26 0 0 "3.8e-09" 0 "2" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.6639" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "15.925" 0 "0.0009" 0>
+  </Model>
+</Component>
+
+<Component BZX79A18>
+  <Description>
+    Zener diode, 17.9 V
+    from DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZX79A18_ 1 0 0 8 -26 0 0 "3.8e-09" 0 "2" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "11.607" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "17.919" 0 "0.0008" 0>
+  </Model>
+</Component>
+
+<Component BZX79A20>
+  <Description>
+    Zener diode, 19.9 V
+    from DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZX79A20_ 1 0 0 8 -26 0 0 "3.8e-09" 0 "2" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "13.647" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "19.915" 0 "0.0007" 0>
+  </Model>
+</Component>
+
+<Component BZX79A22>
+  <Description>
+    Zener diode, 21.9 V
+    from DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZX79A22_ 1 0 0 8 -26 0 0 "3.8e-09" 0 "2" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "15.783" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "21.91" 0 "0.0006" 0>
+  </Model>
+</Component>
+
+<Component BZX79A24>
+  <Description>
+    Zener diode, 23.9 V
+    from DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZX79A24_ 1 0 0 8 -26 0 0 "3.8e-09" 0 "2" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "18.014" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "23.906" 0 "0.0005" 0>
+  </Model>
+</Component>
+
+<Component BZX79A27>
+  <Description>
+    Zener diode, 26.9 V
+    from DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZX79A27_ 1 0 0 8 -26 0 0 "3.8e-09" 0 "2" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "21.545" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "26.9" 0 "0.0004" 0>
+  </Model>
+</Component>
+
+<Component BZX79A30>
+  <Description>
+    Zener diode, 29.9 V
+    from DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZX79A30_ 1 0 0 8 -26 0 0 "3.8e-09" 0 "2" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "25.311" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "29.895" 0 "0.0003" 0>
+  </Model>
+</Component>
+
+<Component BZX79A33>
+  <Description>
+    Zener diode, 32.9 V
+    from DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZX79A33_ 1 0 0 8 -26 0 0 "3.8e-09" 0 "2" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "29.333" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "32.889" 0 "0.0002" 0>
+  </Model>
+</Component>
+
+<Component BZX79A36>
+  <Description>
+    Zener diode, 35.9 V
+    from DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZX79A36_ 1 0 0 8 -26 0 0 "3.8e-09" 0 "2" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "33.64" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "35.883" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component BZX79A39>
+  <Description>
+    Zener diode, 38.9 V
+    from DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZX79A39_ 1 0 0 8 -26 0 0 "3.8e-09" 0 "2" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "38.266" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "38.877" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component BZX79A43>
+  <Description>
+    Zener diode, 42.9 V
+    from DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZX79A43_ 1 0 0 8 -26 0 0 "3.8e-09" 0 "2" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "44.998" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "42.869" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component BZX79A47>
+  <Description>
+    Zener diode, 46.9 V
+    from DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZX79A47_ 1 0 0 8 -26 0 0 "3.8e-09" 0 "2" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "52.468" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "46.86" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component BZX79A51>
+  <Description>
+    Zener diode, 50.9 V
+    from DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZX79A51_ 1 0 0 8 -26 0 0 "3.8e-09" 0 "2" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "60.79" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "50.851" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component BZX79A56>
+  <Description>
+    Zener diode, 55.8 V
+    from DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BZX79A56_ 1 0 0 8 -26 0 0 "3.8e-09" 0 "2" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "72.57" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "55.838" 0 "5e-05" 0>
+  </Model>
+</Component>
+
+<Component DZ6_8>
+  <Description>
+    Zener diode, 6.8 V
+    from diode.lib (UGR)
+  </Description>
+  <Model>
+    <Diode DZ6_8_ 1 0 0 8 -26 0 0 "1e-16" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.25" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.8" 0 "2e-05" 0>
+  </Model>
+</Component>
+
+<Component ZMS2811>
+  <Description>
+    Zener diode, 27 V
+    from zmodels.lib (UGR)
+  </Description>
+  <Model>
+    <Diode ZMS2811_ 1 0 0 8 -26 0 0 "9.5e-10" 0 "1.03" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.6" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "27" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component ZMS54>
+  <Description>
+    Zener diode, 50 V
+    from zmodels.lib (UGR)
+  </Description>
+  <Model>
+    <Diode ZMS54_ 1 0 0 8 -26 0 0 "6.49e-07" 0 "1.04" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.09" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "50" 0 "0.0001" 0>
+  </Model>
+</Component>
+

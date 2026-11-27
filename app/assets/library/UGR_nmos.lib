@@ -1,0 +1,512 @@
+<Qucs Library 0.0.10 "N-MOSFETs">
+
+<Component 2SK241>
+  <Description>
+    n-channel MOSFET
+    from 2sk241.lib (UGR)
+  </Description>
+  <Model>
+    <_MOSFET 2SK241_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.5" 0 "0.01" 0 "0" 0 "0" 0 "0" 0 "25" 0 "25" 0 "0" 0 "1e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component 2SK408>
+  <Description>
+    n-channel MOSFET
+    from 2sk408.lib (UGR)
+  </Description>
+  <Model>
+    <_MOSFET 2SK408_ 1 0 0 8 -26 0 0 "nfet" 0 "1.7" 0 "2.5e-05" 0 "0" 0 "0" 0 "0" 0 "2.5" 0 "2.5" 0 "0" 0 "6e-18" 0 "1" 0 "1" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component BS107>
+  <Description>
+    n-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET BS107_ 1 0 0 8 -26 0 0 "nfet" 0 "2.5" 0 "0.48" 0 "0" 0 "0" 0 "0.000375" 0 "2.1" 0 "2.1" 0 "0" 0 "1.56e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component BS107A>
+  <Description>
+    n-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET BS107A_ 1 0 0 8 -26 0 0 "nfet" 0 "2.5" 0 "0.48" 0 "0" 0 "0" 0 "0.000375" 0 "0.63" 0 "0.63" 0 "0" 0 "1.56e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component CD4011BN>
+  <Description>
+    n-channel MOSFET
+    from DIGITAL.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET CD4011BN_ 1 0 0 8 -26 0 0 "nfet" 0 "3.5" 0 "0.0029" 0 "0" 0 "0" 0 "0.00187" 0 "20.2" 0 "184.1" 0 "0" 0 "3.12e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component HLLNMOSF>
+  <Description>
+    n-channel MOSFET
+    from LVT.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET HLLNMOSF_ 1 0 0 8 -26 0 0 "nfet" 0 "0.46" 0 "0.000134" 0 "0" 0 "0" 0 "0" 0 "10" 0 "10" 0 "0" 0 "1e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component HLLNMOSN>
+  <Description>
+    n-channel MOSFET
+    from LVT.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET HLLNMOSN_ 1 0 0 8 -26 0 0 "nfet" 0 "0.57" 0 "0.000114" 0 "0" 0 "0" 0 "0" 0 "20" 0 "20" 0 "0" 0 "1e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component HLLNMOSS>
+  <Description>
+    n-channel MOSFET
+    from LVT.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET HLLNMOSS_ 1 0 0 8 -26 0 0 "nfet" 0 "0.66" 0 "9.6e-05" 0 "0" 0 "0" 0 "0" 0 "30" 0 "30" 0 "0" 0 "1e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component IRF150>
+  <Description>
+    n-channel MOSFET
+    from rf150.lib (UGR)
+  </Description>
+  <Model>
+    <_MOSFET IRF150_ 1 0 0 8 -26 0 0 "nfet" 0 "2.759" 0 "2.076e-05" 0 "0" 0 "0" 0 "0" 0 "0.0026" 0 "0.005724" 0 "0" 0 "6.482e-16" 0 "1" 0 "0.31" 0 "2e-06" 0>
+  </Model>
+</Component>
+
+<Component MN128>
+  <Description>
+    n-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET MN128_ 1 0 0 8 -26 0 0 "nfet" 0 "-2.65" 0 "0.007" 0 "0" 0 "0" 0 "0.00375" 0 "10.4" 0 "9.8" 0 "0" 0 "3.12e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component MN7000>
+  <Description>
+    n-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET MN7000_ 1 0 0 8 -26 0 0 "nfet" 0 "2.4" 0 "0.17" 0 "0" 0 "0" 0 "0.00125" 0 "0.35" 0 "0.448" 0 "0" 0 "4.16e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component MN7104>
+  <Description>
+    n-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET MN7104_ 1 0 0 8 -26 0 0 "nfet" 0 "1.1" 0 "0.00727" 0 "0" 0 "0" 0 "0.022" 0 "13" 0 "16" 0 "0" 0 "3.25e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component MN7105>
+  <Description>
+    n-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET MN7105_ 1 0 0 8 -26 0 0 "nfet" 0 "1.2" 0 "0.00716" 0 "0" 0 "0" 0 "0.022" 0 "12" 0 "15" 0 "0" 0 "3.25e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component MN7106>
+  <Description>
+    n-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET MN7106_ 1 0 0 8 -26 0 0 "nfet" 0 "1.1" 0 "0.00727" 0 "0" 0 "0" 0 "0.022" 0 "13" 0 "16" 0 "0" 0 "3.25e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component MN7107>
+  <Description>
+    n-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET MN7107_ 1 0 0 8 -26 0 0 "nfet" 0 "1.2" 0 "0.00716" 0 "0" 0 "0" 0 "0.022" 0 "12" 0 "15" 0 "0" 0 "3.25e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component MN7108>
+  <Description>
+    n-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET MN7108_ 1 0 0 8 -26 0 0 "nfet" 0 "1.1" 0 "0.00727" 0 "0" 0 "0" 0 "0.022" 0 "13" 0 "16" 0 "0" 0 "3.25e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component MN7109>
+  <Description>
+    n-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET MN7109_ 1 0 0 8 -26 0 0 "nfet" 0 "1.2" 0 "0.00716" 0 "0" 0 "0" 0 "0.022" 0 "12" 0 "15" 0 "0" 0 "3.25e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component MN7116>
+  <Description>
+    n-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET MN7116_ 1 0 0 8 -26 0 0 "nfet" 0 "1.2" 0 "0.00705" 0 "0" 0 "0" 0 "0.0225" 0 "10" 0 "12" 0 "0" 0 "3.25e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component MN7117>
+  <Description>
+    n-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET MN7117_ 1 0 0 8 -26 0 0 "nfet" 0 "1.2" 0 "0.00705" 0 "0" 0 "0" 0 "0.0225" 0 "10" 0 "12" 0 "0" 0 "3.25e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component MN7118>
+  <Description>
+    n-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET MN7118_ 1 0 0 8 -26 0 0 "nfet" 0 "1.2" 0 "0.00705" 0 "0" 0 "0" 0 "0.0225" 0 "10" 0 "12" 0 "0" 0 "3.25e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component MNEF>
+  <Description>
+    n-channel MOSFET
+    from LVT.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET MNEF_ 1 0 0 8 -26 0 0 "nfet" 0 "0.46" 0 "0.000134" 0 "0" 0 "0" 0 "0" 0 "10" 0 "10" 0 "0" 0 "1e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component MNEN>
+  <Description>
+    n-channel MOSFET
+    from LVT.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET MNEN_ 1 0 0 8 -26 0 0 "nfet" 0 "0.57" 0 "0.000114" 0 "0" 0 "0" 0 "0" 0 "20" 0 "20" 0 "0" 0 "1e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component MNES>
+  <Description>
+    n-channel MOSFET
+    from LVT.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET MNES_ 1 0 0 8 -26 0 0 "nfet" 0 "0.66" 0 "9.6e-05" 0 "0" 0 "0" 0 "0" 0 "30" 0 "30" 0 "0" 0 "1e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component MPF990>
+  <Description>
+    n-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET MPF990_ 1 0 0 8 -26 0 0 "nfet" 0 "2" 0 "0.32" 0 "0" 0 "0" 0 "4.5e-05" 0 "0" 0 "1.42" 0 "0" 0 "2.78e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component MSUB>
+  <Description>
+    n-channel MOSFET
+    from IR.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET MSUB_ 1 0 0 8 -26 0 0 "nfet" 0 "5.8" 0 "1.14091" 0 "0" 0 "0" 0 "0.0961203" 0 "0" 0 "0" 0 "0" 0 "1e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component SD2100>
+  <Description>
+    n-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET SD2100_ 1 0 0 8 -26 0 0 "nfet" 0 "-1.5" 0 "0.00864" 0 "0" 0 "0" 0 "0.0118" 0 "1.2" 0 "18" 0 "0" 0 "2.5e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component SD210DE>
+  <Description>
+    n-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET SD210DE_ 1 0 0 8 -26 0 0 "nfet" 0 "1.15" 0 "0.00715" 0 "0" 0 "0" 0 "0.0225" 0 "12" 0 "15" 0 "0" 0 "3.25e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component SD211DE>
+  <Description>
+    n-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET SD211DE_ 1 0 0 8 -26 0 0 "nfet" 0 "1.1" 0 "0.0072" 0 "0" 0 "0" 0 "0.0225" 0 "11" 0 "13" 0 "0" 0 "3.25e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component SD212DE>
+  <Description>
+    n-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET SD212DE_ 1 0 0 8 -26 0 0 "nfet" 0 "1.15" 0 "0.00715" 0 "0" 0 "0" 0 "0.0225" 0 "12" 0 "15" 0 "0" 0 "3.25e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component SD213DE>
+  <Description>
+    n-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET SD213DE_ 1 0 0 8 -26 0 0 "nfet" 0 "1.1" 0 "0.0072" 0 "0" 0 "0" 0 "0.0225" 0 "11" 0 "13" 0 "0" 0 "3.25e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component SD214DE>
+  <Description>
+    n-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET SD214DE_ 1 0 0 8 -26 0 0 "nfet" 0 "1.15" 0 "0.00715" 0 "0" 0 "0" 0 "0.0225" 0 "12" 0 "15" 0 "0" 0 "3.25e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component SD215DE>
+  <Description>
+    n-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET SD215DE_ 1 0 0 8 -26 0 0 "nfet" 0 "1.1" 0 "0.0072" 0 "0" 0 "0" 0 "0.0225" 0 "11" 0 "13" 0 "0" 0 "3.25e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component SD5000>
+  <Description>
+    n-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET SD5000_ 1 0 0 8 -26 0 0 "nfet" 0 "0.98" 0 "0.00625" 0 "0" 0 "0" 0 "0.039" 0 "47" 0 "40" 0 "0" 0 "2.5e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component SD5001>
+  <Description>
+    n-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET SD5001_ 1 0 0 8 -26 0 0 "nfet" 0 "0.98" 0 "0.00625" 0 "0" 0 "0" 0 "0.052" 0 "47" 0 "40" 0 "0" 0 "2.5e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component SD5002>
+  <Description>
+    n-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET SD5002_ 1 0 0 8 -26 0 0 "nfet" 0 "0.98" 0 "0.00625" 0 "0" 0 "0" 0 "0.045" 0 "47" 0 "40" 0 "0" 0 "2.5e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component SD5400>
+  <Description>
+    n-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET SD5400_ 1 0 0 8 -26 0 0 "nfet" 0 "1" 0 "0.00605" 0 "0" 0 "0" 0 "0.00521" 0 "14.9" 0 "29.25" 0 "0" 0 "2.5e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component SD5401>
+  <Description>
+    n-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET SD5401_ 1 0 0 8 -26 0 0 "nfet" 0 "1" 0 "0.00605" 0 "0" 0 "0" 0 "0.02521" 0 "14.9" 0 "29.25" 0 "0" 0 "2.5e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component SD5402>
+  <Description>
+    n-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET SD5402_ 1 0 0 8 -26 0 0 "nfet" 0 "1" 0 "0.00605" 0 "0" 0 "0" 0 "0.01521" 0 "14.9" 0 "29.25" 0 "0" 0 "2.5e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component SST211>
+  <Description>
+    n-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET SST211_ 1 0 0 8 -26 0 0 "nfet" 0 "0.8" 0 "0.01" 0 "0" 0 "0" 0 "0.014" 0 "30" 0 "36" 0 "0" 0 "3.25e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component SST215>
+  <Description>
+    n-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET SST215_ 1 0 0 8 -26 0 0 "nfet" 0 "0.8" 0 "0.01" 0 "0" 0 "0" 0 "0.014" 0 "30" 0 "36" 0 "0" 0 "1.12e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component VN0300B>
+  <Description>
+    n-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET VN0300B_ 1 0 0 8 -26 0 0 "nfet" 0 "1.7" 0 "0.4" 0 "0" 0 "0" 0 "0.0025" 0 "0.468" 0 "0.368" 0 "0" 0 "6.29e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component VN0300M>
+  <Description>
+    n-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET VN0300M_ 1 0 0 8 -26 0 0 "nfet" 0 "1.9" 0 "0.32" 0 "0" 0 "0" 0 "0.000194" 0 "0.28" 0 "0.2" 0 "0" 0 "3.5e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component VN0603L>
+  <Description>
+    n-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET VN0603L_ 1 0 0 8 -26 0 0 "nfet" 0 "1.9" 0 "0.115" 0 "0" 0 "0" 0 "0.0005" 0 "0.49" 0 "0.49" 0 "0" 0 "1.5e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component VN0603T>
+  <Description>
+    n-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET VN0603T_ 1 0 0 8 -26 0 0 "nfet" 0 "1.9" 0 "0.115" 0 "0" 0 "0" 0 "0.0005" 0 "0.49" 0 "0.49" 0 "0" 0 "1.1e-13" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component VN0605T>
+  <Description>
+    n-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET VN0605T_ 1 0 0 8 -26 0 0 "nfet" 0 "1.9" 0 "0.142" 0 "0" 0 "0" 0 "0.00125" 0 "0.7" 0 "0.7" 0 "0" 0 "9e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component VN0610L>
+  <Description>
+    n-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET VN0610L_ 1 0 0 8 -26 0 0 "nfet" 0 "2.3" 0 "0.27" 0 "0" 0 "0" 0 "0.00125" 0 "1.8" 0 "1.8" 0 "0" 0 "5.62e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component VN0610LL>
+  <Description>
+    n-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET VN0610LL_ 1 0 0 8 -26 0 0 "nfet" 0 "1.95" 0 "0.2" 0 "0" 0 "0" 0 "0.00125" 0 "1.05" 0 "0.85" 0 "0" 0 "6.66e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component VN10KE>
+  <Description>
+    n-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET VN10KE_ 1 0 0 8 -26 0 0 "nfet" 0 "2.3" 0 "0.27" 0 "0" 0 "0" 0 "0.00125" 0 "1.7" 0 "1.1" 0 "0" 0 "3.54e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component VN10KM>
+  <Description>
+    n-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET VN10KM_ 1 0 0 8 -26 0 0 "nfet" 0 "1.4" 0 "0.155" 0 "0" 0 "0" 0 "0.00029" 0 "0.76" 0 "0.76" 0 "0" 0 "6.46e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component VN10LE>
+  <Description>
+    n-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET VN10LE_ 1 0 0 8 -26 0 0 "nfet" 0 "1.8" 0 "0.3" 0 "0" 0 "0" 0 "0.00125" 0 "1.65" 0 "1.35" 0 "0" 0 "7.91e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+
+<Component VN10LM>
+  <Description>
+    n-channel MOSFET
+    from MOSFET.LIB (UGR)
+  </Description>
+  <Model>
+    <_MOSFET VN10LM_ 1 0 0 8 -26 0 0 "nfet" 0 "2.4" 0 "0.2" 0 "0" 0 "0" 0 "0.00125" 0 "1.822" 0 "1.322" 0 "0" 0 "5.83e-14" 0 "1" 0 "1" 0 "1" 0>
+  </Model>
+</Component>
+

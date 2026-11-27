@@ -69,7 +69,7 @@ and knows as little about the others as it can.
 main.cpp        command line, window, main loop
 app             App: routes input, runs the simulation, draws a frame
 
-editor          Editor: the tool in hand, hotbar slots, selection, placing and dragging.
+editor          Editor: the tool in hand, selection, placing and dragging.
                 Every change to the board goes through it.
 picking         screen position -> hole or part (free functions)
 camera          OrbitCamera
@@ -79,14 +79,16 @@ shapes          Painter: how each part is drawn
 gfx             Renderer: meshes, the lit shader, text
 flow            FlowBeads: the beads that show current
 audio           AudioOut: the bench's recorded sound, out through the speakers
-part_pictures   PartPictures: small 3D pictures for the hotbar and inventory
+part_pictures   PartPictures: small 3D pictures for the parts panel and the inspector
 
 code_editor     CodeEditor: a microcontroller's program, its status and console
 scope           Scope: two probes on holes, their traces and voltmeter readouts
 
-hud             Hud: hotbar, battery gauge, notices, floating tags
-inventory       Inventory: the parts window, its filter and its layout
-pause_menu      PauseMenu
+hud             Hud: status bar, notices, floating tags, what a part says about itself
+inventory       Inventory: the parts panel docked left, a search over a tree of categories
+inspector       Inspector: docked right; the selected part's controls, readings and actions
+toolbar         Toolbar: the menu bar, the three tools, the clock, the battery meter
+history         History: undo and redo, as saved-board text kept per revision
 style           colours and the two shapes the HUD is made of; Toast
 format          numbers as text; standard part values
 
@@ -97,7 +99,7 @@ scripted        the scripted play-through behind --screenshot
 Who may change what:
 
 - Only `Editor` (and `BenchFiles`, when loading) changes the `BoardModel`.
-- `scene`, `Hud`, `Inventory` and `PauseMenu` only read and draw. They report
+- `scene`, `Hud`, `Inventory`, `Inspector` and `Toolbar` only read and draw. They report
   what was clicked; `App` decides what that means.
 - `App::frame` is the one place where the order of things is decided: input,
   then simulation, then drawing.

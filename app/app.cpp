@@ -14,6 +14,9 @@ namespace {
 constexpr double kTimeStep = 100e-6;      // seconds of simulated time per solver step
 constexpr int kMaxStepsPerFrame = 400;
 constexpr float kDragThreshold = 5.0f;    // pixels of mouse travel before a press becomes a drag
+constexpr int kStepsPerSingleStep = 10;   // N advances a millisecond
+constexpr double kSpeedFactors[Toolbar::kSpeeds] = {1.0, 0.1, 0.01};
+constexpr int kSpeedCount = Toolbar::kSpeeds;
 }  // namespace
 
 void App::start(const std::string& assetsDirectory) {
@@ -22,7 +25,9 @@ void App::start(const std::string& assetsDirectory) {
   const int library = files.loadLibraries(assetsDirectory + "/library");
   loadExample("counter");  // a 555, a 4026 and a display
   pictures.ensure(model.catalog());
-  if (library > 0) toast.say(TextFormat("%d parts in the inventory.  Press Tab", int(model.catalog().entries().size())));
+  history.reset();
+  (void)library;
+  camera.distance = 58.0f;  // the bench view is the window less the panels
 }
 
 void App::loadExample(int index) {
@@ -37,34 +42,82 @@ void App::boardReplaced() {
   flow.clear();
 }
 
+const char* App::speedLabel() const { return Toolbar::speedLabel(speed); }
+
+void App::setSpeed(int index) {
+  speed = std::clamp(index, 0, kSpeedCount - 1);
+  stepCarry_ = 0.0;
+}
+
+void App::undo() {
+  if (history.undo()) boardReplaced();
+}
+
+void App::redo() {
+  if (history.redo()) boardReplaced();
+}
+
 // ---- input ------------------------------------------------------------------
 
 bool App::mouseOverHud(Vector2 mouse) const {
-  return menu.open || inventory.open || code.open || (scope.open && CheckCollisionPointRec(mouse, scope.rect())) || CheckCollisionPointRec(mouse, hud.hotbarRect());
+  return code.open || toolbar.captures(mouse) || !CheckCollisionPointRec(mouse, ui::viewport()) ||
+         (scope.open && CheckCollisionPointRec(mouse, scope.rect()));
 }
 
-void App::act(PauseMenu::Choice choice) {
-  using A = PauseMenu::Action;
+void App::takeInHand(const std::string& part) {
+  editor.equip(part);
+  inventory.focus(false);
+}
+
+void App::act(Toolbar::Choice choice) {
+  using A = Toolbar::Action;
   switch (choice.action) {
-    // These keep the menu open.
-    case A::None: return;  // a click between buttons
-    case A::ToggleCurrent: showCurrent = !showCurrent; return;
-    case A::ShowExamples: menu.showingExamples = true; return;
-    case A::ShowMain: menu.showingExamples = false; return;
-    // The rest do their thing and close it.
-    case A::Resume: break;
-    case A::Save: files.save(); break;
-    case A::Load:
-      if (files.load()) boardReplaced();
-      break;
-    case A::LoadExample: loadExample(choice.example); break;
-    case A::ClearBench:
+    case A::None: break;
+    case A::New:
       model.clear();
       boardReplaced();
       break;
+    case A::Open:
+      if (files.load()) boardReplaced();
+      break;
+    case A::Save: files.save(); break;
     case A::Quit: wantsQuit = true; break;
+    case A::Undo: undo(); break;
+    case A::Redo: redo(); break;
+    case A::Duplicate: editor.duplicateSelected(); break;
+    case A::Flip: editor.flipSelected(); break;
+    case A::Remove: editor.removeSelected(); break;
+    case A::FindPart: inventory.focus(true); break;
+    case A::Flow: showCurrent = !showCurrent; break;
+    case A::Voltage: showVoltage = !showVoltage; break;
+    case A::Scope: scope.open = !scope.open; break;
+    case A::Sound: audio.muted = !audio.muted; break;
+    case A::Pause: paused = !paused; break;
+    case A::Step: stepOnce(); break;
+    case A::Speed: setSpeed(choice.arg >= 0 ? choice.arg : (speed + 1) % kSpeedCount); break;
+    case A::Example: loadExample(choice.arg); break;
+    case A::Tool: editor.selectSlot(choice.arg); break;
   }
-  menu.close();
+}
+
+void App::act(Inspector::Choice choice) {
+  using A = Inspector::Action;
+  const Part* p = editor.selectedPart();
+  if (!p) return;
+  switch (choice.action) {
+    case A::None: break;
+    case A::ValueDown: editor.nudge(-1); break;
+    case A::ValueUp: editor.nudge(+1); break;
+    case A::TypeValue: editor.beginTyping(); break;
+    case A::Colour: model.setColor(p->id, choice.arg); break;
+    case A::Flip: editor.flipSelected(); break;
+    case A::Duplicate: editor.duplicateSelected(); break;
+    case A::Remove: editor.removeSelected(); break;
+    case A::Program: code.show(p->id); break;
+    case A::SwapLegs: model.cyclePinout(p->id); break;
+    case A::Toggle: model.setClosed(p->id, !p->closed); break;
+    case A::Position: model.setPosition(p->id, choice.amount); break;
+  }
 }
 
 void App::clickHud(Vector2 mouse) {
@@ -72,73 +125,20 @@ void App::clickHud(Vector2 mouse) {
     code.click(mouse);
     return;
   }
-  if (menu.open) {
-    act(menu.click(mouse));
+  if (toolbar.captures(mouse)) {
+    act(toolbar.click(mouse));
     return;
   }
-  if (inventory.open) {
+  if (CheckCollisionPointRec(mouse, ui::leftPanel())) {
     std::string part;
-    switch (inventory.click(mouse, part)) {
-      case Inventory::Click::ChosePart:
-        editor.equip(part);
-        inventory.setOpen(false);
-        return;
-      case Inventory::Click::ChoseTab: return;
-      case Inventory::Click::Outside:
-        if (!CheckCollisionPointRec(mouse, hud.hotbarRect())) {
-          inventory.setOpen(false);
-          return;
-        }
-        break;  // a click on the hotbar still picks a slot
-      case Inventory::Click::Nothing: break;
-    }
+    if (inventory.click(mouse, part) == Inventory::Click::ChosePart) takeInHand(part);
   }
-  for (int i = 0; i < Editor::kSlots; ++i)
-    if (CheckCollisionPointRec(mouse, hud.slotRect(i))) editor.selectSlot(i);
 }
 
 void App::handleKeys() {
-  if (IsKeyPressed(KEY_F5)) files.save();
-  if (IsKeyPressed(KEY_F9) && files.load()) boardReplaced();
-  if (IsKeyPressed(KEY_TAB) && !code.open) {
-    inventory.setOpen(!inventory.open);
-    if (inventory.open) menu.close();
-  }
-
-  if (code.open) {
-    code.handleKeys();  // every key is text
-  } else if (inventory.open) {
-    inventory.handleKeys();  // typing filters the parts
-    if (IsKeyPressed(KEY_ESCAPE)) inventory.setOpen(false);
-  } else if (menu.open) {
-    if (IsKeyPressed(KEY_ESCAPE)) {  // back out of the examples page first, then out of the menu
-      if (menu.showingExamples) menu.showingExamples = false;
-      else menu.close();
-    }
-    if (IsKeyPressed(KEY_C)) showCurrent = !showCurrent;
-  } else {
-    for (int i = 0; i < 9; ++i)
-      if (IsKeyPressed(KEY_ONE + i)) editor.selectSlot(i);
-    if (IsKeyPressed(KEY_ZERO)) editor.selectSlot(9);
-    if (IsKeyPressed(KEY_C)) showCurrent = !showCurrent;
-    if (IsKeyPressed(KEY_DELETE) || IsKeyPressed(KEY_BACKSPACE)) editor.removeSelected();
-    if (IsKeyPressed(KEY_LEFT_BRACKET)) editor.nudge(-1);
-    if (IsKeyPressed(KEY_RIGHT_BRACKET)) editor.nudge(+1);
-    if (IsKeyPressed(KEY_SPACE)) editor.switchKeyDown();
-    if (IsKeyPressed(KEY_M)) audio.muted = !audio.muted;
-    if (IsKeyPressed(KEY_O)) scope.open = !scope.open;
-    if (scope.open) scope.handleKeys();
-    if (IsKeyPressed(KEY_E)) code.show(editor.selected);
-    if (IsKeyPressed(KEY_R)) model.cyclePinout(editor.selected);  // only a transistor has legs to re-order  // only a microcontroller has a program to open
-    // Esc backs out one step at a time; with nothing left to back out of, it opens the menu.
-    if (IsKeyPressed(KEY_ESCAPE) && !editor.cancel()) menu.open = true;
-    if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
-      if (editor.first) editor.first.reset();
-      else editor.selectSlot(0);
-    }
-  }
-
-  if (IsKeyReleased(KEY_SPACE)) editor.switchKeyUp();  // even if a menu opened meanwhile: never leave a button stuck down
+  const bool ctrl = IsKeyDown(KEY_LEFT_CONTROL) || IsKeyDown(KEY_RIGHT_CONTROL) || IsKeyDown(KEY_LEFT_SUPER) || IsKeyDown(KEY_RIGHT_SUPER);
+  const bool shift = IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT);
+  if (IsKeyReleased(KEY_SPACE)) editor.switchKeyUp();  // whatever has the keyboard: never leave a button stuck down
 
   if (IsFileDropped()) {
     const FilePathList dropped = LoadDroppedFiles();
@@ -146,28 +146,99 @@ void App::handleKeys() {
       if (files.open(dropped.paths[i])) boardReplaced();
     UnloadDroppedFiles(dropped);
   }
+
+  if (code.open) {
+    code.handleKeys();  // every key is text
+    return;
+  }
+  if (IsKeyPressed(KEY_F5)) files.save();
+  if (IsKeyPressed(KEY_F9) && files.load()) boardReplaced();
+  if (toolbar.menuOpen()) {
+    if (IsKeyPressed(KEY_ESCAPE)) toolbar.closeMenu();
+    return;
+  }
+  if (editor.typing) {
+    editor.handleTyping();  // every key is part of the value
+    return;
+  }
+  if (inventory.focused) {  // every key is part of the search
+    std::string part;
+    if (inventory.handleKeys(part)) {
+      takeInHand(part);
+      inventory.query.clear();
+    }
+    if (IsKeyPressed(KEY_ESCAPE)) {
+      if (inventory.query.empty()) inventory.focus(false);
+      else inventory.query.clear();
+    }
+    if (IsKeyPressed(KEY_TAB)) inventory.focus(false);
+    return;
+  }
+
+  if (ctrl) {
+    if (IsKeyPressed(KEY_Z) && !shift) undo();
+    if (IsKeyPressed(KEY_Y) || (IsKeyPressed(KEY_Z) && shift)) redo();
+    if (IsKeyPressed(KEY_D)) editor.duplicateSelected();
+    if (IsKeyPressed(KEY_F)) inventory.focus(true);
+    if (IsKeyPressed(KEY_S)) files.save();
+    return;  // no plain key means anything with Ctrl held
+  }
+  if (IsKeyPressed(KEY_TAB) || IsKeyPressed(KEY_SLASH)) inventory.focus(true);
+  for (int i = 0; i < Editor::kFirstPartSlot; ++i)
+    if (IsKeyPressed(KEY_ONE + i)) editor.selectSlot(i);  // select, wire, erase
+  if (IsKeyPressed(KEY_C)) showCurrent = !showCurrent;
+  if (IsKeyPressed(KEY_V)) showVoltage = !showVoltage;
+  if (IsKeyPressed(KEY_P)) paused = !paused;
+  if (IsKeyPressed(KEY_N)) stepOnce();
+  if (IsKeyPressed(KEY_MINUS)) setSpeed(speed + 1);
+  if (IsKeyPressed(KEY_EQUAL)) setSpeed(speed - 1);
+  if (IsKeyPressed(KEY_F)) editor.flipSelected();
+  if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_KP_ENTER)) editor.beginTyping();
+  if (IsKeyPressed(KEY_DELETE) || IsKeyPressed(KEY_BACKSPACE)) editor.removeSelected();
+  if (IsKeyPressed(KEY_LEFT_BRACKET) || IsKeyPressedRepeat(KEY_LEFT_BRACKET)) editor.nudge(-1);
+  if (IsKeyPressed(KEY_RIGHT_BRACKET) || IsKeyPressedRepeat(KEY_RIGHT_BRACKET)) editor.nudge(+1);
+  if (IsKeyPressed(KEY_SPACE)) editor.switchKeyDown();
+  if (IsKeyPressed(KEY_M)) audio.muted = !audio.muted;
+  if (IsKeyPressed(KEY_O)) scope.open = !scope.open;
+  if (scope.open) scope.handleKeys();
+  if (IsKeyPressed(KEY_E)) code.show(editor.selected);
+  // R turns a part round: a transistor steps through its leg orders, a two-legged part swaps ends.
+  if (IsKeyPressed(KEY_R)) {
+    if (editor.selectedPart() && editor.selectedPart()->kind == PartKind::Transistor) model.cyclePinout(editor.selected);
+    else editor.flipSelected();
+  }
+  if (IsKeyPressed(KEY_ESCAPE)) editor.cancel();  // backs out one step at a time
+  if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
+    if (editor.first) editor.first.reset();
+    else editor.selectSlot(0);
+  }
 }
 
 void App::handleMouse() {
   const Vector2 mouse = GetMousePosition();
   const Camera3D view = camera.view();
+  const bool onInspector = !code.open && !toolbar.captures(mouse) && CheckCollisionPointRec(mouse, ui::rightPanel());
 
   if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
     dragged_ = 0.0f;
     pressOnHud_ = mouseOverHud(mouse);
     editor.dragId = -1;
+    if (onInspector) act(inspector.press(mouse));  // its buttons act as they go down
     // With the hand: a push button is held down, anything else may be dragged.
     if (!pressOnHud_ && editor.tool == Tool::Select && !editor.pressButtonAt(view, mouse)) editor.beginDrag(view, mouse);
   }
   if (IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
     const Vector2 delta = GetMouseDelta();
     dragged_ += std::fabs(delta.x) + std::fabs(delta.y);
+    act(inspector.drag(mouse));  // a slider follows the mouse wherever it goes
     // Dragging empty bench turns the view; dragging a part moves it (see the release below).
     if (!pressOnHud_ && dragged_ >= kDragThreshold && editor.dragId < 0 && !editor.holdingButton()) camera.orbit(delta);
   }
-  if (!mouseOverHud(mouse)) camera.zoom(GetMouseWheelMove());
+  if (CheckCollisionPointRec(mouse, ui::leftPanel()) && !code.open) inventory.scroll(GetMouseWheelMove());
+  else if (!mouseOverHud(mouse)) camera.zoom(GetMouseWheelMove());
 
   if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) {
+    inspector.release();
     const bool wasDrag = dragged_ >= kDragThreshold && !pressOnHud_;
     if (editor.holdingButton()) {
       editor.releaseButton();  // that press was the button being worked: not a click, not a drag
@@ -178,6 +249,7 @@ void App::handleMouse() {
     } else if (editor.tool == Tool::Select && scope.clickBench(view, mouse)) {
       // the click moved a probe
     } else {
+      inventory.focus(false);
       editor.click(view, mouse);
     }
     editor.dragId = -1;
@@ -188,14 +260,25 @@ void App::handleMouse() {
 
 void App::frame(const char* capture) {
   pictures.ensure(model.catalog());  // must happen outside BeginDrawing
+  camera.raise = scope.open ? 0.2f : 0.0f;  // keep the bench clear of the scope docked below it
   handleKeys();
   handleMouse();
 
   frameSeconds_ = fixedStep ? 1.0f / 60.0f : std::min(GetFrameTime(), 0.1f);
-  const int steps = std::clamp(int(std::lround(frameSeconds_ / kTimeStep)), 1, kMaxStepsPerFrame);
-  if (!menu.open) model.advance(kTimeStep, steps);  // the menu pauses the bench
+  history.watch();
+
+  int steps = std::clamp(int(std::lround(frameSeconds_ / kTimeStep)), 1, kMaxStepsPerFrame);
+  if (speed > 0) {  // slow motion: often less than one step a frame, so carry the remainder
+    const double wanted = frameSeconds_ / kTimeStep * kSpeedFactors[speed] + stepCarry_;
+    steps = std::min(int(wanted), kMaxStepsPerFrame);
+    stepCarry_ = wanted - int(wanted);
+  }
+  if (paused) steps = stepOnce_ ? kStepsPerSingleStep : 0;
+  stepOnce_ = false;
+  if (steps > 0) model.advance(kTimeStep, steps);
+  if (speed > 0 || paused) model.sound().clear();  // slowed sound would only be a rumble
   audio.feed(model.sound());
-  hud.sample();
+  inspector.sample();
 
   draw(capture);
 }
@@ -203,7 +286,7 @@ void App::frame(const char* capture) {
 void App::draw(const char* capture) {
   const Vector2 mouse = GetMousePosition();
   const Camera3D view = camera.view();
-  const bool overlay = inventory.open || menu.open || code.open;  // something covers the bench
+  const bool overHud = mouseOverHud(mouse);
 
   BeginDrawing();
   ClearBackground({20, 21, 26, 255});
@@ -213,7 +296,8 @@ void App::draw(const char* capture) {
   g.begin(view);
   scene::Options options;
   options.showCurrent = showCurrent;
-  options.mouseOverHud = mouseOverHud(mouse);
+  options.showVoltage = showVoltage;
+  options.mouseOverHud = overHud;
   options.dragging = editor.dragId >= 0 && dragged_ >= kDragThreshold;
   options.seconds = frameSeconds_;
   options.soundLevel = audio.level();
@@ -221,20 +305,38 @@ void App::draw(const char* capture) {
   scene::draw(g, model, editor, view, flow, options);
   EndMode3D();
 
+  // Over the bench: labels, tags, notices, the scope.
   scene::drawBoardLabels(g, model, view, camera.distance);
   scene::drawChipLabels(g, model, view, camera.distance);
-  if (!overlay) {
-    hud.drawNameTags(view, mouseOverHud(mouse));
-    hud.drawSelectedTag(view);
+  hud.showVoltage = showVoltage;
+  if (!code.open) {
+    hud.drawWarnings(view);
+    hud.drawNameTags(view, overHud);
   }
-  hud.drawBattery();
-  hud.drawCorner(showCurrent, !audio.muted && audio.playing(), scope.open);
-  hud.drawHotbar(!menu.open);
+  if (showVoltage) hud.drawVoltageScale();
   hud.drawNotices(toast);
-  if (!overlay) scope.draw();
-  inventory.draw(pictures, editor.slots);
+  if (!code.open) scope.draw();
+
+  // Around it: the panels and bars.
+  inventory.draw(pictures, editor.tool == Tool::Place ? editor.placing : std::string());
+  inspector.draw();
+  hud.drawStatus(view, overHud);
+  Toolbar::State bar;
+  bar.paused = paused;
+  bar.speed = speed;
+  bar.seconds = model.time();
+  bar.canUndo = history.canUndo();
+  bar.canRedo = history.canRedo();
+  bar.hasSelection = editor.selectedPart() != nullptr;
+  bar.flow = showCurrent;
+  bar.voltage = showVoltage;
+  bar.scope = scope.open;
+  bar.sound = !audio.muted && audio.playing();
+  bar.hasSound = model.hasSounders();
+  bar.tool = editor.tool == Tool::Select ? 0 : editor.tool == Tool::Wire ? 1 : editor.tool == Tool::Erase ? 2 : 3;
+  bar.batteryAmps = model.batteryCurrent();
+  toolbar.draw(bar);
   code.draw();
-  menu.draw(showCurrent);
 
   if (capture) {
     rlDrawRenderBatchActive();  // flush the pending 2D drawing first

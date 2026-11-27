@@ -51,6 +51,17 @@ class Editor {
   const bsim::Part* selectedPart() const { return model_.find(selected); }
   void nudge(int direction);  // [ and ]: a value for most parts, the knob for a potentiometer, the level of a sensor
   void removeSelected();
+  // Turns a two-legged part end for end (an LED or diode then faces the other way).
+  void flipSelected();
+  // Takes another of the selected part in hand, with the same value, colour or program.
+  void duplicateSelected();
+
+  // ---- typing a value ----
+  // Enter on a resistor, capacitor or potentiometer: what has been typed so far, while typing.
+  std::optional<std::string> typing;
+  void beginTyping();
+  void handleTyping();  // every key is text; Enter sets the value, Esc gives up
+  std::optional<double> typedValue() const;
 
   // ---- switches ----
   // Space works the selected switch, or the first one on the board: a push
@@ -87,4 +98,12 @@ class Editor {
   int heldButton_ = -1;  // push button held by the mouse
   int keyButton_ = -1;   // push button held by Space
   bool isPushButton(const bsim::Part* p) const;
+  // What the next part placed takes over from the one it was copied from.
+  struct Carry {
+    bool active = false;
+    double value = 0.0, position = 0.5;
+    int color = 0;
+    std::string code, pinout;
+  } carry_;
+  void applyCarry(int id);
 };

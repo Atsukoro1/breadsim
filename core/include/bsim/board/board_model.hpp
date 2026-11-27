@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "bsim/board/board_circuit.hpp"
+#include "bsim/board/footprint.hpp"
 #include "bsim/board/geometry.hpp"
 #include "bsim/board/part.hpp"
 
@@ -42,16 +43,25 @@ class BoardModel {
 
   // ---- placement rules ----
   bool isFree(const HoleRef& h) const { return isFree(h, -1); }
-  // The holes exist and are empty, and the part's legs can reach. Three-legged
-  // parts need a and b exactly two holes apart with a free hole between.
+  // The holes exist and are empty, the part's legs can reach, and its body would not sit
+  // inside another part's body (see footprint.hpp; jumper wires are never in the way).
+  // Three-legged parts need a and b exactly two holes apart with a free hole between.
   bool canPlace(PartKind kind, const HoleRef& a, const HoleRef& b) const;
   bool canPlace(const std::string& model, const HoleRef& a, const HoleRef& b) const;
   // Every hole a part would occupy with its ends at a and b. Empty if it cannot sit there at all.
   std::vector<HoleRef> pinsOf(const std::string& model, const HoleRef& a, const HoleRef& b) const;
   // Chips are placed with one click: the ends a chip gets when a hole in its first row is clicked.
+  // So are modules with four or more legs in a row: the first leg goes in the clicked hole and
+  // the rest follow along the board, toward higher row numbers.
   std::optional<std::pair<HoleRef, HoleRef>> chipEnds(const std::string& model, const HoleRef& clicked) const;
   // Same rules, but the part's own holes count as empty.
   bool canMove(int id, const HoleRef& a, const HoleRef& b) const;
+  // Where a part's body is, and every pair of parts (by id) whose bodies overlap. There are none unless
+  // the board was loaded from a file made before bodies counted, or a capacitor was given a bigger value.
+  std::vector<BodyShape> bodyOf(const Part& p) const { return bsim::bodyOf(entryOf(p), p.pins, p.value); }
+  std::vector<std::pair<int, int>> overlaps() const;
+  // While true, place() and move() accept overlapping bodies. loadBoard uses it so that old boards load whole.
+  void allowOverlaps(bool allow) { allowOverlaps_ = allow; }
 
   // ---- editing ----
   // Each place() returns the new part's id, or -1 if it cannot go there.
@@ -62,14 +72,20 @@ class BoardModel {
   bool move(int id, const HoleRef& a, const HoleRef& b);
   bool remove(int id);
   void clear();
+  // A switch, or what a module takes for one: motion in front of a PIR sensor, a joystick's button.
   void setClosed(int id, bool closed);
   void setValue(int id, double value);
-  void setPosition(int id, double position);  // potentiometer wiper, or a sensor's light or heat, 0..1
+  // Potentiometer wiper, or a sensor's surroundings (light, heat, distance, temperature), 0..1.
+  void setPosition(int id, double position);
   // Transistors: which terminal each leg is, "CBE" or "GDS". The catalog's order for imported parts is a
   // guess from the part's name, so it can be changed: cyclePinout() moves to the next of the six orders.
   std::string pinoutOf(const Part& p) const;
   void setPinout(int id, const std::string& pinout);
   void cyclePinout(int id);
+  void setColor(int id, int color);  // a wire's insulation, 0 to kWireColors - 1
+  // Goes up every time the document changes in a way worth undoing: parts placed, moved,
+  // removed or given a new value. Flipping a switch or turning a knob does not count.
+  unsigned revision() const { return revision_; }
   // Gives a microcontroller a new program. It starts running from the top.
   void setCode(int id, const std::string& code);
 
@@ -89,6 +105,10 @@ class BoardModel {
   std::vector<double> lights(int id) const;
   std::string chipState(int id) const;              // "count 7", "output high", or empty
   std::vector<std::string> chipConsole(int id) const;  // what a microcontroller has printed
+  // A character display: its lines of text as they show (16 characters each, spaces where blank or
+  // switched off), and whether its backlight is lit. No lines for a part that is not a display.
+  std::vector<std::string> displayText(int id) const;
+  bool displayLit(int id) const;
   double batteryCurrent() const;                    // delivered by the battery
   double time() const { return time_; }
 
@@ -118,7 +138,8 @@ class BoardModel {
   bool isFree(const HoleRef& h, int ignoreId) const;
   // `entry` is null for wires.
   std::vector<HoleRef> pinsFor(const CatalogEntry* entry, const HoleRef& a, const HoleRef& b) const;
-  bool fits(const CatalogEntry* entry, PartKind kind, const HoleRef& a, const HoleRef& b, int ignoreId) const;
+  // `value` sizes the body of a capacitor.
+  bool fits(const CatalogEntry* entry, PartKind kind, const HoleRef& a, const HoleRef& b, int ignoreId, double value) const;
   // Holes with no leg in them that the part's body sits on, so nothing else can go there.
   std::vector<HoleRef> coveredBy(const CatalogEntry* entry, const std::vector<HoleRef>& pins) const;
   int add(PartKind kind, const std::string& model, const HoleRef& a, const HoleRef& b, double value);
@@ -129,6 +150,9 @@ class BoardModel {
   Battery battery_;
   Catalog catalog_;
   int nextId_ = 1;
+  unsigned revision_ = 0;
+  bool allowOverlaps_ = false;
+  int wiresPlaced_ = 0;  // so each new wire gets the next colour
   std::vector<Part> parts_;
 
   std::unique_ptr<BoardCircuit> circuit_;  // null until the first advance()

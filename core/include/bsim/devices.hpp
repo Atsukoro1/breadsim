@@ -7,5 +7,6 @@
 #include "bsim/devices/fet.hpp"
 #include "bsim/devices/passives.hpp"
 #include "bsim/devices/sources.hpp"
+#include "bsim/devices/regulator.hpp"
 #include "bsim/devices/relay.hpp"
 #include "bsim/devices/switch.hpp"

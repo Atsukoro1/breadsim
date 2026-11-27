@@ -1,0 +1,3822 @@
+<Qucs Library 0.0.10 "Z-Diodes">
+
+<Component 1N5259B>
+  <Description>
+    Zener diode, 39 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode 1N5259B_ 1 0 0 8 -26 0 0 "3.8927e-13" 0 "1.2744" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1e-06" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "38.982" 0 "0.52416" 0>
+  </Model>
+</Component>
+
+<Component 1N5391>
+  <Description>
+    Zener diode, 50 V
+    from diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode 1N5391_ 1 0 0 8 -26 0 0 "6.3641e-08" 0 "2.223" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.027271" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "50" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component BZA820A>
+  <Description>
+    Zener diode, 19.9 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZA820A_ 1 0 0 8 -26 0 0 "3.2381e-16" 0 "0.97963" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.24264" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "19.919" 0 "6.0752" 0>
+  </Model>
+</Component>
+
+<Component BZA856A>
+  <Description>
+    Zener diode, 5.79 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZA856A_ 1 0 0 8 -26 0 0 "3.2383e-16" 0 "0.97963" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.24251" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.7918" 0 "0.18506" 0>
+  </Model>
+</Component>
+
+<Component BZA862A>
+  <Description>
+    Zener diode, 6.37 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZA862A_ 1 0 0 8 -26 0 0 "3.2381e-16" 0 "0.97963" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.24264" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.3692" 0 "0.86917" 0>
+  </Model>
+</Component>
+
+<Component BZA868A>
+  <Description>
+    Zener diode, 7.01 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZA868A_ 1 0 0 8 -26 0 0 "3.2381e-16" 0 "0.97963" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.24264" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.0126" 0 "2.4043" 0>
+  </Model>
+</Component>
+
+<Component BZA956A>
+  <Description>
+    Zener diode, 5.74 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZA956A_ 1 0 0 8 -26 0 0 "2.7479e-16" 0 "0.99151" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.33553" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.7434" 0 "0.25951" 0>
+  </Model>
+</Component>
+
+<Component BZA962A>
+  <Description>
+    Zener diode, 6.41 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZA962A_ 1 0 0 8 -26 0 0 "3.2257e-16" 0 "0.9961" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.31568" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.4066" 0 "2.9783" 0>
+  </Model>
+</Component>
+
+<Component BZA968A>
+  <Description>
+    Zener diode, 7.04 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZA968A_ 1 0 0 8 -26 0 0 "3.2956e-16" 0 "0.99805" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3112" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.0369" 0 "9.6192" 0>
+  </Model>
+</Component>
+
+<Component BZB84-B16>
+  <Description>
+    Zener diode, 16 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZB84_B16_ 1 0 0 8 -26 0 0 "5.229e-15" 0 "1.061" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4467" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "16" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZB84-B18>
+  <Description>
+    Zener diode, 18 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZB84_B18_ 1 0 0 8 -26 0 0 "5.229e-15" 0 "1.061" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4467" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "18" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZB84-B20>
+  <Description>
+    Zener diode, 20 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZB84_B20_ 1 0 0 8 -26 0 0 "5.229e-15" 0 "1.061" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4467" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "20" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZB84-B22>
+  <Description>
+    Zener diode, 22 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZB84_B22_ 1 0 0 8 -26 0 0 "5.229e-15" 0 "1.061" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4467" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "22" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZB84-B24>
+  <Description>
+    Zener diode, 24 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZB84_B24_ 1 0 0 8 -26 0 0 "5.229e-15" 0 "1.061" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4467" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "24" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component BZB84-B27>
+  <Description>
+    Zener diode, 27 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZB84_B27_ 1 0 0 8 -26 0 0 "5.229e-15" 0 "1.061" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4467" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "27" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component BZB84-B30>
+  <Description>
+    Zener diode, 30 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZB84_B30_ 1 0 0 8 -26 0 0 "5.229e-15" 0 "1.061" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4467" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component BZB84-B33>
+  <Description>
+    Zener diode, 33 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZB84_B33_ 1 0 0 8 -26 0 0 "5.229e-15" 0 "1.061" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4467" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "33" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component BZB84-B36>
+  <Description>
+    Zener diode, 36 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZB84_B36_ 1 0 0 8 -26 0 0 "5.229e-15" 0 "1.061" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4467" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "36" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component BZB84-B39>
+  <Description>
+    Zener diode, 39 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZB84_B39_ 1 0 0 8 -26 0 0 "5.229e-15" 0 "1.061" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4467" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "39" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component BZB84-B43>
+  <Description>
+    Zener diode, 43 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZB84_B43_ 1 0 0 8 -26 0 0 "5.229e-15" 0 "1.061" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4467" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "43" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component BZB84-B47>
+  <Description>
+    Zener diode, 47 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZB84_B47_ 1 0 0 8 -26 0 0 "5.229e-15" 0 "1.061" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4467" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "47" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component BZB84-B51>
+  <Description>
+    Zener diode, 51 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZB84_B51_ 1 0 0 8 -26 0 0 "5.229e-15" 0 "1.061" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4467" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "51" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component BZB84-B56>
+  <Description>
+    Zener diode, 56 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZB84_B56_ 1 0 0 8 -26 0 0 "5.229e-15" 0 "1.061" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4467" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "56" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component BZV85-C33>
+  <Description>
+    Zener diode, 33.1 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZV85_C33_ 1 0 0 8 -26 0 0 "1.1088e-16" 0 "0.92657" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.85899" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "33.134" 0 "0.37878" 0>
+  </Model>
+</Component>
+
+<Component BZV85C3V6>
+  <Description>
+    Zener diode, 3.41 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZV85C3V6_ 1 0 0 8 -26 0 0 "4.245e-15" 0 "1.033" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.411" 0 "0.05216" 0>
+  </Model>
+</Component>
+
+<Component BZV90C30>
+  <Description>
+    Zener diode, 30.1 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZV90C30_ 1 0 0 8 -26 0 0 "8.5799e-16" 0 "0.82675" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.31465" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30.139" 0 "0.43564" 0>
+  </Model>
+</Component>
+
+<Component BZX284B6V2>
+  <Description>
+    Zener diode, 6.33 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX284B6V2_ 1 0 0 8 -26 0 0 "2.6665e-18" 0 "0.82284" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.51617" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.3329" 0 "0.94329" 0>
+  </Model>
+</Component>
+
+<Component BZX284C7V5>
+  <Description>
+    Zener diode, 7.63 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX284C7V5_ 1 0 0 8 -26 0 0 "1.1088e-16" 0 "0.92657" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.85899" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.6329" 0 "1.0062" 0>
+  </Model>
+</Component>
+
+<Component BZX284C8V2>
+  <Description>
+    Zener diode, 8.33 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX284C8V2_ 1 0 0 8 -26 0 0 "2.6665e-18" 0 "0.82284" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.51617" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "8.3329" 0 "0.94329" 0>
+  </Model>
+</Component>
+
+<Component BZX585-B10>
+  <Description>
+    Zener diode, 10 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX585_B10_ 1 0 0 8 -26 0 0 "1.13e-14" 0 "1.103" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4798" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "10" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX585-B11>
+  <Description>
+    Zener diode, 11 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX585_B11_ 1 0 0 8 -26 0 0 "1.13e-14" 0 "1.103" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4798" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "11" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX585-B12>
+  <Description>
+    Zener diode, 12 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX585_B12_ 1 0 0 8 -26 0 0 "1.13e-14" 0 "1.103" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4798" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "12" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX585-B13>
+  <Description>
+    Zener diode, 13 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX585_B13_ 1 0 0 8 -26 0 0 "1.13e-14" 0 "1.103" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4798" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "13" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX585-B15>
+  <Description>
+    Zener diode, 15 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX585_B15_ 1 0 0 8 -26 0 0 "1.13e-14" 0 "1.103" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4798" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "15" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX585-B16>
+  <Description>
+    Zener diode, 16 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX585_B16_ 1 0 0 8 -26 0 0 "1.13e-14" 0 "1.103" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4798" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "16" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX585-B18>
+  <Description>
+    Zener diode, 18 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX585_B18_ 1 0 0 8 -26 0 0 "1.13e-14" 0 "1.103" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4798" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "18" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX585-B20>
+  <Description>
+    Zener diode, 20 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX585_B20_ 1 0 0 8 -26 0 0 "1.13e-14" 0 "1.103" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4798" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "20" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX585-B22>
+  <Description>
+    Zener diode, 22 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX585_B22_ 1 0 0 8 -26 0 0 "1.13e-14" 0 "1.103" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4798" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "22" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX585-B24>
+  <Description>
+    Zener diode, 24 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX585_B24_ 1 0 0 8 -26 0 0 "1.13e-14" 0 "1.103" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4798" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "24" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component BZX585-B27>
+  <Description>
+    Zener diode, 27 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX585_B27_ 1 0 0 8 -26 0 0 "1.13e-14" 0 "1.103" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4798" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "27" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component BZX585-B2V4>
+  <Description>
+    Zener diode, 2.4 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX585_B2V4_ 1 0 0 8 -26 0 0 "1.033e-15" 0 "1.001" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.387" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.4" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX585-B2V7>
+  <Description>
+    Zener diode, 2.7 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX585_B2V7_ 1 0 0 8 -26 0 0 "1.033e-15" 0 "1.001" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.387" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.7" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX585-B30>
+  <Description>
+    Zener diode, 30 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX585_B30_ 1 0 0 8 -26 0 0 "1.13e-14" 0 "1.103" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4798" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component BZX585-B33>
+  <Description>
+    Zener diode, 33 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX585_B33_ 1 0 0 8 -26 0 0 "1.13e-14" 0 "1.103" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4798" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "33" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component BZX585-B36>
+  <Description>
+    Zener diode, 36 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX585_B36_ 1 0 0 8 -26 0 0 "1.13e-14" 0 "1.103" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4798" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "36" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component BZX585-B39>
+  <Description>
+    Zener diode, 39 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX585_B39_ 1 0 0 8 -26 0 0 "1.13e-14" 0 "1.103" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4798" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "39" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component BZX585-B3V0>
+  <Description>
+    Zener diode, 3 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX585_B3V0_ 1 0 0 8 -26 0 0 "1.033e-15" 0 "1.001" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.387" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX585-B3V3>
+  <Description>
+    Zener diode, 3.3 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX585_B3V3_ 1 0 0 8 -26 0 0 "1.033e-15" 0 "1.001" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.387" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.3" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX585-B3V6>
+  <Description>
+    Zener diode, 3.6 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX585_B3V6_ 1 0 0 8 -26 0 0 "1.033e-15" 0 "1.001" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.387" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.6" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX585-B3V9>
+  <Description>
+    Zener diode, 3.9 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX585_B3V9_ 1 0 0 8 -26 0 0 "1.033e-15" 0 "1.001" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.387" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.9" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX585-B43>
+  <Description>
+    Zener diode, 43 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX585_B43_ 1 0 0 8 -26 0 0 "1.13e-14" 0 "1.103" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4798" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "43" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component BZX585-B47>
+  <Description>
+    Zener diode, 47 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX585_B47_ 1 0 0 8 -26 0 0 "1.13e-14" 0 "1.103" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4798" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "47" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component BZX585-B4V3>
+  <Description>
+    Zener diode, 4.3 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX585_B4V3_ 1 0 0 8 -26 0 0 "1.033e-15" 0 "1.001" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.387" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.3" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX585-B4V7>
+  <Description>
+    Zener diode, 4.7 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX585_B4V7_ 1 0 0 8 -26 0 0 "1.033e-15" 0 "1.001" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.387" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.7" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX585-B51>
+  <Description>
+    Zener diode, 51 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX585_B51_ 1 0 0 8 -26 0 0 "1.13e-14" 0 "1.103" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4798" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "51" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component BZX585-B56>
+  <Description>
+    Zener diode, 56 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX585_B56_ 1 0 0 8 -26 0 0 "1.13e-14" 0 "1.103" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4798" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "56" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component BZX585-B5V1>
+  <Description>
+    Zener diode, 5.1 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX585_B5V1_ 1 0 0 8 -26 0 0 "1.033e-15" 0 "1.001" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.387" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.1" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX585-B5V6>
+  <Description>
+    Zener diode, 5.6 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX585_B5V6_ 1 0 0 8 -26 0 0 "1.033e-15" 0 "1.001" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.387" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.6" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX585-B6V2>
+  <Description>
+    Zener diode, 6.2 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX585_B6V2_ 1 0 0 8 -26 0 0 "1.033e-15" 0 "1.001" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.387" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.2" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX585-B6V8>
+  <Description>
+    Zener diode, 6.8 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX585_B6V8_ 1 0 0 8 -26 0 0 "1.033e-15" 0 "1.001" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.387" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.8" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX585-B7V5>
+  <Description>
+    Zener diode, 7.5 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX585_B7V5_ 1 0 0 8 -26 0 0 "1.13e-14" 0 "1.103" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4798" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.5" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX585-B8V2>
+  <Description>
+    Zener diode, 8.2 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX585_B8V2_ 1 0 0 8 -26 0 0 "1.13e-14" 0 "1.103" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4798" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "8.2" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX585-B9V1>
+  <Description>
+    Zener diode, 9.1 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX585_B9V1_ 1 0 0 8 -26 0 0 "1.13e-14" 0 "1.103" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4798" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.1" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX79C6V8>
+  <Description>
+    Zener diode, 6.95 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX79C6V8_ 1 0 0 8 -26 0 0 "2.471e-09" 0 "2.088" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.948" 0 "0.8623" 0>
+  </Model>
+</Component>
+
+<Component BZX84-C51>
+  <Description>
+    Zener diode, 51.1 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84_C51_ 1 0 0 8 -26 0 0 "2.6665e-18" 0 "0.82284" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.51617" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "51.12" 0 "0.21741" 0>
+  </Model>
+</Component>
+
+<Component BZX84-C56>
+  <Description>
+    Zener diode, 56.1 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84_C56_ 1 0 0 8 -26 0 0 "2.6665e-18" 0 "0.82284" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.51617" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "56.116" 0 "0.18612" 0>
+  </Model>
+</Component>
+
+<Component BZX84C10>
+  <Description>
+    Zener diode, 10.1 V
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84C10_ 1 0 0 8 -26 0 0 "1.132e-15" 0 "1.03" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.11" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "10.11" 0 "0.3255" 0>
+  </Model>
+</Component>
+
+<Component BZX84C11>
+  <Description>
+    Zener diode, 11.1 V
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84C11_ 1 0 0 8 -26 0 0 "5.443e-16" 0 "1.011" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.14" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "11.11" 0 "0.3262" 0>
+  </Model>
+</Component>
+
+<Component BZX84C12>
+  <Description>
+    Zener diode, 12.1 V
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84C12_ 1 0 0 8 -26 0 0 "8.691e-16" 0 "1.02" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.12" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "12.1" 0 "0.2602" 0>
+  </Model>
+</Component>
+
+<Component BZX84C13>
+  <Description>
+    Zener diode, 13.1 V
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84C13_ 1 0 0 8 -26 0 0 "5.132e-16" 0 "1.001" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "13.1" 0 "0.2164" 0>
+  </Model>
+</Component>
+
+<Component BZX84C15>
+  <Description>
+    Zener diode, 15.1 V
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84C15_ 1 0 0 8 -26 0 0 "1.116e-15" 0 "1.027" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.11" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "15.1" 0 "0.2165" 0>
+  </Model>
+</Component>
+
+<Component BZX84C16>
+  <Description>
+    Zener diode, 16.1 V
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84C16_ 1 0 0 8 -26 0 0 "5.563e-16" 0 "1.013" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.12" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "16.09" 0 "0.1623" 0>
+  </Model>
+</Component>
+
+<Component BZX84C18>
+  <Description>
+    Zener diode, 18.1 V
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84C18_ 1 0 0 8 -26 0 0 "7.239e-16" 0 "1.02" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.13" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "18.09" 0 "0.1442" 0>
+  </Model>
+</Component>
+
+<Component BZX84C20>
+  <Description>
+    Zener diode, 20.1 V
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84C20_ 1 0 0 8 -26 0 0 "1.183e-14" 0 "1.08" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.09" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "20.08" 0 "0.1178" 0>
+  </Model>
+</Component>
+
+<Component BZX84C22>
+  <Description>
+    Zener diode, 22.1 V
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84C22_ 1 0 0 8 -26 0 0 "1.707e-15" 0 "1.042" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.14" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "22.08" 0 "0.1179" 0>
+  </Model>
+</Component>
+
+<Component BZX84C24>
+  <Description>
+    Zener diode, 24.1 V
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84C24_ 1 0 0 8 -26 0 0 "1.63e-15" 0 "1.039" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.13" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "24.07" 0 "0.09259" 0>
+  </Model>
+</Component>
+
+<Component BZX84C27>
+  <Description>
+    Zener diode, 27.1 V
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84C27_ 1 0 0 8 -26 0 0 "5.396e-14" 0 "1.136" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0987" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "27.12" 0 "0.2024" 0>
+  </Model>
+</Component>
+
+<Component BZX84C2V4>
+  <Description>
+    Zener diode, 2.47 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84C2V4_ 1 0 0 8 -26 0 0 "2.6665e-18" 0 "0.82284" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.51617" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.4673" 0 "0.074447" 0>
+  </Model>
+</Component>
+
+<Component BZX84C2V7>
+  <Description>
+    Zener diode, 2.77 V
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84C2V7_ 1 0 0 8 -26 0 0 "3.677e-15" 0 "1.059" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.12" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.766" 0 "0.06476" 0>
+  </Model>
+</Component>
+
+<Component BZX84C30>
+  <Description>
+    Zener diode, 30.1 V
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84C30_ 1 0 0 8 -26 0 0 "2.669e-15" 0 "1.055" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.11" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30.12" 0 "0.2024" 0>
+  </Model>
+</Component>
+
+<Component BZX84C33>
+  <Description>
+    Zener diode, 33.1 V
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84C33_ 1 0 0 8 -26 0 0 "9.428e-15" 0 "1.099" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.12" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "33.12" 0 "0.2024" 0>
+  </Model>
+</Component>
+
+<Component BZX84C36>
+  <Description>
+    Zener diode, 36.1 V
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84C36_ 1 0 0 8 -26 0 0 "6.202e-15" 0 "1.081" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "36.12" 0 "0.1799" 0>
+  </Model>
+</Component>
+
+<Component BZX84C39>
+  <Description>
+    Zener diode, 39.1 V
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84C39_ 1 0 0 8 -26 0 0 "7.921e-15" 0 "1.1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.12" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "39.11" 0 "0.1245" 0>
+  </Model>
+</Component>
+
+<Component BZX84C3V0>
+  <Description>
+    Zener diode, 3.07 V
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84C3V0_ 1 0 0 8 -26 0 0 "4.311e-15" 0 "1.057" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.12" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.066" 0 "0.06476" 0>
+  </Model>
+</Component>
+
+<Component BZX84C3V3>
+  <Description>
+    Zener diode, 3.37 V
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84C3V3_ 1 0 0 8 -26 0 0 "1.636e-15" 0 "1.028" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.13" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.366" 0 "0.06477" 0>
+  </Model>
+</Component>
+
+<Component BZX84C3V6>
+  <Description>
+    Zener diode, 3.67 V
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84C3V6_ 1 0 0 8 -26 0 0 "5.222e-16" 0 "1.004" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.13" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.666" 0 "0.06477" 0>
+  </Model>
+</Component>
+
+<Component BZX84C3V9>
+  <Description>
+    Zener diode, 3.97 V
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84C3V9_ 1 0 0 8 -26 0 0 "1.934e-13" 0 "1.219" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.966" 0 "0.06474" 0>
+  </Model>
+</Component>
+
+<Component BZX84C43>
+  <Description>
+    Zener diode, 43.1 V
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84C43_ 1 0 0 8 -26 0 0 "2.287e-13" 0 "1.22" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.11" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "43.1" 0 "0.1079" 0>
+  </Model>
+</Component>
+
+<Component BZX84C47>
+  <Description>
+    Zener diode, 47.1 V
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84C47_ 1 0 0 8 -26 0 0 "1.91e-14" 0 "1.131" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "47.1" 0 "0.09516" 0>
+  </Model>
+</Component>
+
+<Component BZX84C4V3>
+  <Description>
+    Zener diode, 4.37 V
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84C4V3_ 1 0 0 8 -26 0 0 "1.87e-13" 0 "1.218" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.09" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.367" 0 "0.06905" 0>
+  </Model>
+</Component>
+
+<Component BZX84C4V7>
+  <Description>
+    Zener diode, 4.77 V
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84C4V7_ 1 0 0 8 -26 0 0 "2.073e-13" 0 "1.224" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.14" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.771" 0 "0.081" 0>
+  </Model>
+</Component>
+
+<Component BZX84C51V>
+  <Description>
+    Zener diode, 51.1 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84C51V_ 1 0 0 8 -26 0 0 "2.6665e-18" 0 "0.82284" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.51617" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "51.12" 0 "0.21741" 0>
+  </Model>
+</Component>
+
+<Component BZX84C56V>
+  <Description>
+    Zener diode, 56.1 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84C56V_ 1 0 0 8 -26 0 0 "2.6665e-18" 0 "0.82284" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.51617" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "56.116" 0 "0.18612" 0>
+  </Model>
+</Component>
+
+<Component BZX84C5V1>
+  <Description>
+    Zener diode, 5.18 V
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84C5V1_ 1 0 0 8 -26 0 0 "1.633e-13" 0 "1.23" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.11" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.179" 0 "0.108" 0>
+  </Model>
+</Component>
+
+<Component BZX84C5V6>
+  <Description>
+    Zener diode, 5.69 V
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84C5V6_ 1 0 0 8 -26 0 0 "8.948e-14" 0 "1.203" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.09" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.69" 0 "0.1621" 0>
+  </Model>
+</Component>
+
+<Component BZX84C6V2>
+  <Description>
+    Zener diode, 6.33 V
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84C6V2_ 1 0 0 8 -26 0 0 "1.804e-13" 0 "1.228" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.09" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.326" 0 "0.654" 0>
+  </Model>
+</Component>
+
+<Component BZX84C6V8>
+  <Description>
+    Zener diode, 6.92 V
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84C6V8_ 1 0 0 8 -26 0 0 "1.378e-13" 0 "1.225" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.13" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.915" 0 "0.4358" 0>
+  </Model>
+</Component>
+
+<Component BZX84C7V5>
+  <Description>
+    Zener diode, 7.62 V
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84C7V5_ 1 0 0 8 -26 0 0 "3.983e-13" 0 "1.27" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.12" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.615" 0 "0.4354" 0>
+  </Model>
+</Component>
+
+<Component BZX84C8V2>
+  <Description>
+    Zener diode, 8.31 V
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84C8V2_ 1 0 0 8 -26 0 0 "3.906e-13" 0 "1.271" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.12" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "8.315" 0 "0.4354" 0>
+  </Model>
+</Component>
+
+<Component BZX84C9V1>
+  <Description>
+    Zener diode, 9.21 V
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84C9V1_ 1 0 0 8 -26 0 0 "5.222e-16" 0 "1.004" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.12" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.215" 0 "0.4354" 0>
+  </Model>
+</Component>
+
+<Component BZX84J-B10>
+  <Description>
+    Zener diode, 10 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84J_B10_ 1 0 0 8 -26 0 0 "2.857e-15" 0 "1.045" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.6072" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "10" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX84J-B11>
+  <Description>
+    Zener diode, 11 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84J_B11_ 1 0 0 8 -26 0 0 "2.857e-15" 0 "1.045" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.6072" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "11" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX84J-B12>
+  <Description>
+    Zener diode, 12 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84J_B12_ 1 0 0 8 -26 0 0 "2.857e-15" 0 "1.045" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.6072" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "12" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX84J-B13>
+  <Description>
+    Zener diode, 13 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84J_B13_ 1 0 0 8 -26 0 0 "2.857e-15" 0 "1.045" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.6072" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "13" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX84J-B15>
+  <Description>
+    Zener diode, 15 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84J_B15_ 1 0 0 8 -26 0 0 "2.857e-15" 0 "1.045" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.6072" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "15" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX84J-B16>
+  <Description>
+    Zener diode, 16 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84J_B16_ 1 0 0 8 -26 0 0 "2.857e-15" 0 "1.045" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.6072" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "16" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX84J-B18>
+  <Description>
+    Zener diode, 18 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84J_B18_ 1 0 0 8 -26 0 0 "2.857e-15" 0 "1.045" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.6072" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "18" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX84J-B20>
+  <Description>
+    Zener diode, 20 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84J_B20_ 1 0 0 8 -26 0 0 "2.857e-15" 0 "1.045" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.6072" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "20" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX84J-B22>
+  <Description>
+    Zener diode, 22 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84J_B22_ 1 0 0 8 -26 0 0 "2.857e-15" 0 "1.045" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.6072" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "22" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX84J-B24>
+  <Description>
+    Zener diode, 24 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84J_B24_ 1 0 0 8 -26 0 0 "2.857e-15" 0 "1.045" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.6072" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "24" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component BZX84J-B27>
+  <Description>
+    Zener diode, 27 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84J_B27_ 1 0 0 8 -26 0 0 "2.857e-15" 0 "1.045" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.6072" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "27" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component BZX84J-B2V4>
+  <Description>
+    Zener diode, 2.4 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84J_B2V4_ 1 0 0 8 -26 0 0 "8.498e-16" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.138" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.4" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX84J-B2V7>
+  <Description>
+    Zener diode, 2.7 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84J_B2V7_ 1 0 0 8 -26 0 0 "8.498e-16" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.138" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.7" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX84J-B30>
+  <Description>
+    Zener diode, 30 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84J_B30_ 1 0 0 8 -26 0 0 "2.857e-15" 0 "1.045" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.6072" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component BZX84J-B33>
+  <Description>
+    Zener diode, 33 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84J_B33_ 1 0 0 8 -26 0 0 "2.857e-15" 0 "1.045" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.6072" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "33" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component BZX84J-B36>
+  <Description>
+    Zener diode, 36 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84J_B36_ 1 0 0 8 -26 0 0 "2.857e-15" 0 "1.045" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.6072" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "36" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component BZX84J-B39>
+  <Description>
+    Zener diode, 39 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84J_B39_ 1 0 0 8 -26 0 0 "2.857e-15" 0 "1.045" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.6072" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "39" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component BZX84J-B3V0>
+  <Description>
+    Zener diode, 3 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84J_B3V0_ 1 0 0 8 -26 0 0 "8.498e-16" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.138" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX84J-B3V3>
+  <Description>
+    Zener diode, 3.3 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84J_B3V3_ 1 0 0 8 -26 0 0 "8.498e-16" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.138" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.3" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX84J-B3V6>
+  <Description>
+    Zener diode, 3.6 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84J_B3V6_ 1 0 0 8 -26 0 0 "8.498e-16" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.138" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.6" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX84J-B3V9>
+  <Description>
+    Zener diode, 3.9 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84J_B3V9_ 1 0 0 8 -26 0 0 "8.498e-16" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.138" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.9" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX84J-B43>
+  <Description>
+    Zener diode, 43 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84J_B43_ 1 0 0 8 -26 0 0 "2.857e-15" 0 "1.045" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.6072" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "43" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component BZX84J-B47>
+  <Description>
+    Zener diode, 47 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84J_B47_ 1 0 0 8 -26 0 0 "2.857e-15" 0 "1.045" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.6072" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "47" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component BZX84J-B4V3>
+  <Description>
+    Zener diode, 4.3 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84J_B4V3_ 1 0 0 8 -26 0 0 "8.498e-16" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.138" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.3" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX84J-B4V7>
+  <Description>
+    Zener diode, 4.7 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84J_B4V7_ 1 0 0 8 -26 0 0 "8.498e-16" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.138" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.7" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX84J-B51>
+  <Description>
+    Zener diode, 51 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84J_B51_ 1 0 0 8 -26 0 0 "2.857e-15" 0 "1.045" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.6072" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "51" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component BZX84J-B56>
+  <Description>
+    Zener diode, 56 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84J_B56_ 1 0 0 8 -26 0 0 "2.857e-15" 0 "1.045" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.6072" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "56" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component BZX84J-B5V1>
+  <Description>
+    Zener diode, 5.1 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84J_B5V1_ 1 0 0 8 -26 0 0 "8.498e-16" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.138" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.1" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX84J-B5V6>
+  <Description>
+    Zener diode, 5.6 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84J_B5V6_ 1 0 0 8 -26 0 0 "8.498e-16" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.138" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.6" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX84J-B6V2>
+  <Description>
+    Zener diode, 6.2 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84J_B6V2_ 1 0 0 8 -26 0 0 "8.498e-16" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.138" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.2" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX84J-B6V8>
+  <Description>
+    Zener diode, 6.8 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84J_B6V8_ 1 0 0 8 -26 0 0 "8.498e-16" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.138" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.8" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX84J-B7V5>
+  <Description>
+    Zener diode, 7.5 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84J_B7V5_ 1 0 0 8 -26 0 0 "2.857e-15" 0 "1.045" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.6072" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.5" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX84J-B8V2>
+  <Description>
+    Zener diode, 8.2 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84J_B8V2_ 1 0 0 8 -26 0 0 "2.857e-15" 0 "1.045" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.6072" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "8.2" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX84J-B9V1>
+  <Description>
+    Zener diode, 9.1 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX84J_B9V1_ 1 0 0 8 -26 0 0 "2.857e-15" 0 "1.045" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.6072" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.1" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX884-B10>
+  <Description>
+    Zener diode, 10 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX884_B10_ 1 0 0 8 -26 0 0 "5.229e-15" 0 "1.061" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4467" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "10" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX884-B11>
+  <Description>
+    Zener diode, 11 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX884_B11_ 1 0 0 8 -26 0 0 "5.229e-15" 0 "1.061" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4467" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "11" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX884-B12>
+  <Description>
+    Zener diode, 12 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX884_B12_ 1 0 0 8 -26 0 0 "5.229e-15" 0 "1.061" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4467" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "12" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX884-B13>
+  <Description>
+    Zener diode, 13 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX884_B13_ 1 0 0 8 -26 0 0 "5.229e-15" 0 "1.061" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4467" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "13" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX884-B15>
+  <Description>
+    Zener diode, 15 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX884_B15_ 1 0 0 8 -26 0 0 "5.229e-15" 0 "1.061" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4467" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "15" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX884-B16>
+  <Description>
+    Zener diode, 16 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX884_B16_ 1 0 0 8 -26 0 0 "5.229e-15" 0 "1.061" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4467" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "16" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX884-B18>
+  <Description>
+    Zener diode, 18 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX884_B18_ 1 0 0 8 -26 0 0 "5.229e-15" 0 "1.061" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4467" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "18" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX884-B20>
+  <Description>
+    Zener diode, 20 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX884_B20_ 1 0 0 8 -26 0 0 "5.229e-15" 0 "1.061" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4467" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "20" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX884-B22>
+  <Description>
+    Zener diode, 22 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX884_B22_ 1 0 0 8 -26 0 0 "5.229e-15" 0 "1.061" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4467" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "22" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX884-B24>
+  <Description>
+    Zener diode, 24 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX884_B24_ 1 0 0 8 -26 0 0 "5.229e-15" 0 "1.061" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4467" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "24" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component BZX884-B27>
+  <Description>
+    Zener diode, 27 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX884_B27_ 1 0 0 8 -26 0 0 "5.229e-15" 0 "1.061" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4467" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "27" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component BZX884-B2V4>
+  <Description>
+    Zener diode, 2.4 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX884_B2V4_ 1 0 0 8 -26 0 0 "7.066e-16" 0 "0.9643" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2544" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.4" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX884-B2V7>
+  <Description>
+    Zener diode, 2.7 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX884_B2V7_ 1 0 0 8 -26 0 0 "7.066e-16" 0 "0.9643" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2544" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.7" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX884-B30>
+  <Description>
+    Zener diode, 30 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX884_B30_ 1 0 0 8 -26 0 0 "5.229e-15" 0 "1.061" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4467" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component BZX884-B33>
+  <Description>
+    Zener diode, 33 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX884_B33_ 1 0 0 8 -26 0 0 "5.229e-15" 0 "1.061" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4467" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "33" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component BZX884-B36>
+  <Description>
+    Zener diode, 36 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX884_B36_ 1 0 0 8 -26 0 0 "5.229e-15" 0 "1.061" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4467" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "36" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component BZX884-B39>
+  <Description>
+    Zener diode, 39 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX884_B39_ 1 0 0 8 -26 0 0 "5.229e-15" 0 "1.061" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4467" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "39" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component BZX884-B3V0>
+  <Description>
+    Zener diode, 3 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX884_B3V0_ 1 0 0 8 -26 0 0 "7.066e-16" 0 "0.9643" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2544" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX884-B3V3>
+  <Description>
+    Zener diode, 3.3 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX884_B3V3_ 1 0 0 8 -26 0 0 "7.066e-16" 0 "0.9643" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2544" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.3" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX884-B3V6>
+  <Description>
+    Zener diode, 3.6 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX884_B3V6_ 1 0 0 8 -26 0 0 "7.066e-16" 0 "0.9643" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2544" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.6" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX884-B3V9>
+  <Description>
+    Zener diode, 3.9 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX884_B3V9_ 1 0 0 8 -26 0 0 "7.066e-16" 0 "0.9643" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2544" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.9" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX884-B43>
+  <Description>
+    Zener diode, 43 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX884_B43_ 1 0 0 8 -26 0 0 "5.229e-15" 0 "1.061" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4467" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "43" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component BZX884-B47>
+  <Description>
+    Zener diode, 47 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX884_B47_ 1 0 0 8 -26 0 0 "5.229e-15" 0 "1.061" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4467" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "47" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component BZX884-B4V3>
+  <Description>
+    Zener diode, 4.3 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX884_B4V3_ 1 0 0 8 -26 0 0 "7.066e-16" 0 "0.9643" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2544" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.3" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX884-B4V7>
+  <Description>
+    Zener diode, 4.7 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX884_B4V7_ 1 0 0 8 -26 0 0 "7.066e-16" 0 "0.9643" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2544" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.7" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX884-B51>
+  <Description>
+    Zener diode, 51 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX884_B51_ 1 0 0 8 -26 0 0 "5.229e-15" 0 "1.061" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4467" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "51" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component BZX884-B56>
+  <Description>
+    Zener diode, 56 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX884_B56_ 1 0 0 8 -26 0 0 "5.229e-15" 0 "1.061" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4467" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "56" 0 "0.002" 0>
+  </Model>
+</Component>
+
+<Component BZX884-B5V1>
+  <Description>
+    Zener diode, 5.1 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX884_B5V1_ 1 0 0 8 -26 0 0 "7.066e-16" 0 "0.9643" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2544" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.1" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX884-B5V6>
+  <Description>
+    Zener diode, 5.6 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX884_B5V6_ 1 0 0 8 -26 0 0 "7.066e-16" 0 "0.9643" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2544" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.6" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX884-B6V2>
+  <Description>
+    Zener diode, 6.2 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX884_B6V2_ 1 0 0 8 -26 0 0 "7.066e-16" 0 "0.9643" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2544" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.2" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX884-B6V8>
+  <Description>
+    Zener diode, 6.8 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX884_B6V8_ 1 0 0 8 -26 0 0 "7.066e-16" 0 "0.9643" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2544" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.8" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX884-B7V5>
+  <Description>
+    Zener diode, 7.5 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX884_B7V5_ 1 0 0 8 -26 0 0 "5.229e-15" 0 "1.061" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4467" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.5" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX884-B8V2>
+  <Description>
+    Zener diode, 8.2 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX884_B8V2_ 1 0 0 8 -26 0 0 "5.229e-15" 0 "1.061" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4467" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "8.2" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component BZX884-B9V1>
+  <Description>
+    Zener diode, 9.1 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode BZX884_B9V1_ 1 0 0 8 -26 0 0 "5.229e-15" 0 "1.061" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4467" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.1" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component MMBZ12VAL>
+  <Description>
+    Zener diode, 12 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MMBZ12VAL_ 1 0 0 8 -26 0 0 "3.566e-14" 0 "1.131" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.1756" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "11.98" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component MMBZ12VDL>
+  <Description>
+    Zener diode, 11.9 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MMBZ12VDL_ 1 0 0 8 -26 0 0 "3.189e-14" 0 "1.129" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.1488" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "11.9" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component MMBZ15VAL>
+  <Description>
+    Zener diode, 14.8 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MMBZ15VAL_ 1 0 0 8 -26 0 0 "3.707e-14" 0 "1.133" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.1756" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "14.83" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component MMBZ15VDL>
+  <Description>
+    Zener diode, 14.9 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MMBZ15VDL_ 1 0 0 8 -26 0 0 "3.999e-14" 0 "1.143" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.1706" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "14.88" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component MMBZ18VAL>
+  <Description>
+    Zener diode, 17.9 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MMBZ18VAL_ 1 0 0 8 -26 0 0 "3.566e-14" 0 "1.131" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.1756" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "17.94" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component MMBZ18VCL>
+  <Description>
+    Zener diode, 17.9 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MMBZ18VCL_ 1 0 0 8 -26 0 0 "2.6e-14" 0 "1.124" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.1567" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "17.93" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component MMBZ20VAL>
+  <Description>
+    Zener diode, 19.7 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MMBZ20VAL_ 1 0 0 8 -26 0 0 "5e-14" 0 "1.155" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.1616" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "19.7" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component MMBZ20VCL>
+  <Description>
+    Zener diode, 19.7 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MMBZ20VCL_ 1 0 0 8 -26 0 0 "5e-14" 0 "1.155" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.1616" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "19.74" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component MMBZ27VAL>
+  <Description>
+    Zener diode, 27 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MMBZ27VAL_ 1 0 0 8 -26 0 0 "1.945e-14" 0 "1.108" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.1535" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "27" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component MMBZ27VCL>
+  <Description>
+    Zener diode, 27.4 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MMBZ27VCL_ 1 0 0 8 -26 0 0 "1.945e-14" 0 "1.108" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.1535" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "27.44" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component MMBZ33VAL>
+  <Description>
+    Zener diode, 32.4 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MMBZ33VAL_ 1 0 0 8 -26 0 0 "2.455e-14" 0 "1.12" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.1993" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "32.4" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component MMBZ33VCL>
+  <Description>
+    Zener diode, 32.4 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode MMBZ33VCL_ 1 0 0 8 -26 0 0 "3.573e-14" 0 "1.135" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.1453" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "32.4" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component PDZ10B>
+  <Description>
+    Zener diode, 10 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PDZ10B_ 1 0 0 8 -26 0 0 "9.794e-15" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3363" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "10" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PDZ11B>
+  <Description>
+    Zener diode, 11 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PDZ11B_ 1 0 0 8 -26 0 0 "9.794e-15" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3363" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "11" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PDZ5_6B>
+  <Description>
+    Zener diode, 5.6 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PDZ5_6B_ 1 0 0 8 -26 0 0 "1.777e-15" 0 "1.015" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3502" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.6" 0 "0.00025" 0>
+  </Model>
+</Component>
+
+<Component PDZ6_2B>
+  <Description>
+    Zener diode, 6.2 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PDZ6_2B_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.195" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PDZ9_1B>
+  <Description>
+    Zener diode, 9.1 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PDZ9_1B_ 1 0 0 8 -26 0 0 "9.794e-15" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3363" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.1" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PLVA2656A>
+  <Description>
+    Zener diode, 5.77 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PLVA2656A_ 1 0 0 8 -26 0 0 "1.2302e-15" 0 "0.99169" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4793" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.7651" 0 "3.2718" 0>
+  </Model>
+</Component>
+
+<Component PLVA650A>
+  <Description>
+    Zener diode, 5.19 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PLVA650A_ 1 0 0 8 -26 0 0 "5.3574e-16" 0 "1.0029" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.29276" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.1893" 0 "0.21213" 0>
+  </Model>
+</Component>
+
+<Component PZU10B>
+  <Description>
+    Zener diode, 10 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU10B_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "10" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU10B1>
+  <Description>
+    Zener diode, 9.66 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU10B1_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.66" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU10B1A>
+  <Description>
+    Zener diode, 9.66 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU10B1A_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.66" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU10B2>
+  <Description>
+    Zener diode, 9.99 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU10B2_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.99" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU10B2A>
+  <Description>
+    Zener diode, 9.99 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU10B2A_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.99" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU10B2L>
+  <Description>
+    Zener diode, 9.99 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU10B2L_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.99" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU10B3>
+  <Description>
+    Zener diode, 10.3 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU10B3_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "10.33" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU10B3A>
+  <Description>
+    Zener diode, 10.3 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU10B3A_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "10.33" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU10BA>
+  <Description>
+    Zener diode, 10 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU10BA_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "10" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU10BL>
+  <Description>
+    Zener diode, 10 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU10BL_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "10" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU11B>
+  <Description>
+    Zener diode, 11 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU11B_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "11" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU11B1>
+  <Description>
+    Zener diode, 10.7 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU11B1_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "10.66" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU11B1A>
+  <Description>
+    Zener diode, 10.7 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU11B1A_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "10.66" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU11B2>
+  <Description>
+    Zener diode, 11 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU11B2_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "10.99" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU11B2A>
+  <Description>
+    Zener diode, 11 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU11B2A_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "10.99" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU11B2L>
+  <Description>
+    Zener diode, 11 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU11B2L_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "10.99" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU11B3>
+  <Description>
+    Zener diode, 11.3 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU11B3_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "11.33" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU11B3A>
+  <Description>
+    Zener diode, 11.3 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU11B3A_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "11.33" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU11BA>
+  <Description>
+    Zener diode, 11 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU11BA_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "11" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU11BL>
+  <Description>
+    Zener diode, 11 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU11BL_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "11" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU12B>
+  <Description>
+    Zener diode, 12 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU12B_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "12.01" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU12B1>
+  <Description>
+    Zener diode, 11.7 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU12B1_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "11.66" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU12B1A>
+  <Description>
+    Zener diode, 11.7 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU12B1A_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "11.66" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU12B2>
+  <Description>
+    Zener diode, 12 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU12B2_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "11.99" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU12B2A>
+  <Description>
+    Zener diode, 12 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU12B2A_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "11.99" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU12B2L>
+  <Description>
+    Zener diode, 12 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU12B2L_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "11.99" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU12B3>
+  <Description>
+    Zener diode, 12.3 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU12B3_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "12.34" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU12B3A>
+  <Description>
+    Zener diode, 12.3 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU12B3A_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "12.34" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU12BA>
+  <Description>
+    Zener diode, 12 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU12BA_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "12.01" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU12BL>
+  <Description>
+    Zener diode, 12 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU12BL_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "12.01" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU13B>
+  <Description>
+    Zener diode, 13.2 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU13B_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "13.215" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU13B1>
+  <Description>
+    Zener diode, 12.8 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU13B1_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "12.75" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU13B1A>
+  <Description>
+    Zener diode, 12.8 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU13B1A_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "12.75" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU13B2>
+  <Description>
+    Zener diode, 13.2 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU13B2_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "13.2" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU13B2A>
+  <Description>
+    Zener diode, 13.2 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU13B2A_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "13.2" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU13B2L>
+  <Description>
+    Zener diode, 13.2 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU13B2L_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "13.2" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU13B3>
+  <Description>
+    Zener diode, 13.7 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU13B3_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "13.665" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU13B3A>
+  <Description>
+    Zener diode, 13.7 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU13B3A_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "13.665" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU13BA>
+  <Description>
+    Zener diode, 13.2 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU13BA_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "13.215" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU13BL>
+  <Description>
+    Zener diode, 13.2 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU13BL_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "13.215" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU14B2>
+  <Description>
+    Zener diode, 14 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU14B2_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "14" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU14B2A>
+  <Description>
+    Zener diode, 14 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU14B2A_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "14" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU14B2L>
+  <Description>
+    Zener diode, 14 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU14B2L_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "14" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU15B>
+  <Description>
+    Zener diode, 14.7 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU15B_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "14.68" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU15B1>
+  <Description>
+    Zener diode, 14.2 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU15B1_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "14.15" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU15B1A>
+  <Description>
+    Zener diode, 14.2 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU15B1A_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "14.15" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU15B2>
+  <Description>
+    Zener diode, 14.7 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU15B2_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "14.66" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU15B2A>
+  <Description>
+    Zener diode, 14.7 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU15B2A_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "14.66" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU15B2L>
+  <Description>
+    Zener diode, 14.7 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU15B2L_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "14.66" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU15B3>
+  <Description>
+    Zener diode, 15.2 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU15B3_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "15.185" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU15B3A>
+  <Description>
+    Zener diode, 15.2 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU15B3A_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "15.185" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU15BA>
+  <Description>
+    Zener diode, 14.7 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU15BA_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "14.68" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU15BL>
+  <Description>
+    Zener diode, 14.7 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU15BL_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "14.68" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU16B>
+  <Description>
+    Zener diode, 16.2 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU16B_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "16.23" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU16B1>
+  <Description>
+    Zener diode, 15.7 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU16B1_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "15.69" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU16B1A>
+  <Description>
+    Zener diode, 15.7 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU16B1A_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "15.69" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU16B2>
+  <Description>
+    Zener diode, 16.2 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU16B2_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "16.18" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU16B2A>
+  <Description>
+    Zener diode, 16.2 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU16B2A_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "16.18" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU16B2L>
+  <Description>
+    Zener diode, 16.2 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU16B2L_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "16.18" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU16B3>
+  <Description>
+    Zener diode, 16.7 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU16B3_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "16.72" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU16B3A>
+  <Description>
+    Zener diode, 16.7 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU16B3A_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "16.72" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU16BA>
+  <Description>
+    Zener diode, 16.2 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU16BA_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "16.23" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU16BL>
+  <Description>
+    Zener diode, 16.2 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU16BL_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "16.23" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU18B>
+  <Description>
+    Zener diode, 18 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU18B_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "17.985" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU18B1>
+  <Description>
+    Zener diode, 17.3 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU18B1_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "17.32" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU18B1A>
+  <Description>
+    Zener diode, 17.3 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU18B1A_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "17.32" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU18B2>
+  <Description>
+    Zener diode, 18 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU18B2_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "17.955" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU18B2A>
+  <Description>
+    Zener diode, 18 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU18B2A_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "17.955" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU18B2L>
+  <Description>
+    Zener diode, 18 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU18B2L_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "17.955" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU18B3>
+  <Description>
+    Zener diode, 18.6 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU18B3_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "18.62" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU18B3A>
+  <Description>
+    Zener diode, 18.6 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU18B3A_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "18.62" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU18BA>
+  <Description>
+    Zener diode, 18 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU18BA_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "17.985" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU18BL>
+  <Description>
+    Zener diode, 18 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU18BL_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "17.985" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU20B>
+  <Description>
+    Zener diode, 20 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU20B_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "19.97" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU20B1>
+  <Description>
+    Zener diode, 19.3 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU20B1_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "19.28" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU20B1A>
+  <Description>
+    Zener diode, 19.3 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU20B1A_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "19.28" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU20B2>
+  <Description>
+    Zener diode, 20 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU20B2_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "19.955" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU20B2A>
+  <Description>
+    Zener diode, 20 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU20B2A_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "19.955" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU20B2L>
+  <Description>
+    Zener diode, 20 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU20B2L_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "19.955" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU20B3>
+  <Description>
+    Zener diode, 20.6 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU20B3_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "20.645" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU20B3A>
+  <Description>
+    Zener diode, 20.6 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU20B3A_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "20.645" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU20BA>
+  <Description>
+    Zener diode, 20 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU20BA_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "19.97" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU20BL>
+  <Description>
+    Zener diode, 20 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU20BL_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "19.97" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU22B>
+  <Description>
+    Zener diode, 22 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU22B_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "22.025" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU22B1>
+  <Description>
+    Zener diode, 21.3 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU22B1_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "21.325" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU22B1A>
+  <Description>
+    Zener diode, 21.3 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU22B1A_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "21.325" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU22B2>
+  <Description>
+    Zener diode, 22 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU22B2_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "22.005" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU22B2A>
+  <Description>
+    Zener diode, 22 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU22B2A_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "22.005" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU22B2L>
+  <Description>
+    Zener diode, 22 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU22B2L_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "22.005" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU22B3>
+  <Description>
+    Zener diode, 22.7 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU22B3_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "22.7" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU22B3A>
+  <Description>
+    Zener diode, 22.7 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU22B3A_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "22.7" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU22BA>
+  <Description>
+    Zener diode, 22 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU22BA_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "22.025" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU22BL>
+  <Description>
+    Zener diode, 22 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU22BL_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "22.025" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU24B>
+  <Description>
+    Zener diode, 24.2 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU24B_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "24.25" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU24B1>
+  <Description>
+    Zener diode, 23.4 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU24B1_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "23.445" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU24B1A>
+  <Description>
+    Zener diode, 23.4 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU24B1A_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "23.445" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU24B2>
+  <Description>
+    Zener diode, 24.2 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU24B2_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "24.25" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU24B2A>
+  <Description>
+    Zener diode, 24.2 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU24B2A_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "24.25" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU24B2L>
+  <Description>
+    Zener diode, 24.2 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU24B2L_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "24.25" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU24B3>
+  <Description>
+    Zener diode, 25.1 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU24B3_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "25.055" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU24B3A>
+  <Description>
+    Zener diode, 25.1 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU24B3A_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "25.055" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU24BA>
+  <Description>
+    Zener diode, 24.2 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU24BA_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "24.25" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU24BL>
+  <Description>
+    Zener diode, 24.2 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU24BL_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "24.25" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU27B>
+  <Description>
+    Zener diode, 27 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU27B_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "27" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU27BA>
+  <Description>
+    Zener diode, 27 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU27BA_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "27" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU27BL>
+  <Description>
+    Zener diode, 27 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU27BL_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "27" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU30B>
+  <Description>
+    Zener diode, 29.9 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU30B_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "29.94" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU30BA>
+  <Description>
+    Zener diode, 29.9 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU30BA_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "29.94" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU30BL>
+  <Description>
+    Zener diode, 29.9 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU30BL_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "29.94" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU33B>
+  <Description>
+    Zener diode, 33.1 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU33B_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "33.06" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU33BA>
+  <Description>
+    Zener diode, 33.1 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU33BA_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "33.06" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU33BL>
+  <Description>
+    Zener diode, 33.1 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU33BL_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "33.06" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU36B>
+  <Description>
+    Zener diode, 36 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU36B_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "35.97" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU36BA>
+  <Description>
+    Zener diode, 36 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU36BA_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "35.97" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU36BL>
+  <Description>
+    Zener diode, 36 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU36BL_ 1 0 0 8 -26 0 0 "1.429e-14" 0 "1.101" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3705" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "35.97" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU5.1B1A>
+  <Description>
+    Zener diode, 4.94 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU5_1B1A_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.94" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU5.1B2A>
+  <Description>
+    Zener diode, 5.09 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU5_1B2A_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.09" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU5.1B3A>
+  <Description>
+    Zener diode, 5.25 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU5_1B3A_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.255" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU5.1BA>
+  <Description>
+    Zener diode, 5.11 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU5_1BA_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.105" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU5.6B1A>
+  <Description>
+    Zener diode, 5.43 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU5_6B1A_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.43" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU5.6B2A>
+  <Description>
+    Zener diode, 5.61 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU5_6B2A_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.61" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU5.6B3A>
+  <Description>
+    Zener diode, 5.79 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU5_6B3A_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.795" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU5.6BA>
+  <Description>
+    Zener diode, 5.62 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU5_6BA_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.615" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU5_1B>
+  <Description>
+    Zener diode, 5.11 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU5_1B_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.105" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU5_1B1>
+  <Description>
+    Zener diode, 4.94 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU5_1B1_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.94" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU5_1B2>
+  <Description>
+    Zener diode, 5.09 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU5_1B2_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.09" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU5_1B2L>
+  <Description>
+    Zener diode, 5.09 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU5_1B2L_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.09" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU5_1B3>
+  <Description>
+    Zener diode, 5.25 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU5_1B3_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.255" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU5_1BL>
+  <Description>
+    Zener diode, 5.11 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU5_1BL_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.105" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU5_6B>
+  <Description>
+    Zener diode, 5.62 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU5_6B_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.615" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU5_6B1>
+  <Description>
+    Zener diode, 5.43 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU5_6B1_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.43" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU5_6B2>
+  <Description>
+    Zener diode, 5.61 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU5_6B2_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.61" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU5_6B2L>
+  <Description>
+    Zener diode, 5.61 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU5_6B2L_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.61" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU5_6B3>
+  <Description>
+    Zener diode, 5.79 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU5_6B3_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.795" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU5_6BL>
+  <Description>
+    Zener diode, 5.62 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU5_6BL_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.615" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU6.2B1A>
+  <Description>
+    Zener diode, 5.99 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU6_2B1A_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.99" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU6.2B2A>
+  <Description>
+    Zener diode, 6.2 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU6_2B2A_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.195" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU6.2B3A>
+  <Description>
+    Zener diode, 6.39 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU6_2B3A_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.395" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU6.2BA>
+  <Description>
+    Zener diode, 6.2 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU6_2BA_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.195" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU6.8B1A>
+  <Description>
+    Zener diode, 6.6 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU6_8B1A_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.6" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU6.8B2A>
+  <Description>
+    Zener diode, 6.79 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU6_8B2A_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.79" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU6.8B3A>
+  <Description>
+    Zener diode, 7 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU6_8B3A_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU6.8BA>
+  <Description>
+    Zener diode, 6.8 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU6_8BA_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.805" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU6_2B>
+  <Description>
+    Zener diode, 6.2 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU6_2B_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.195" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU6_2B1>
+  <Description>
+    Zener diode, 5.99 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU6_2B1_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.99" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU6_2B2>
+  <Description>
+    Zener diode, 6.2 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU6_2B2_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.195" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU6_2B2L>
+  <Description>
+    Zener diode, 6.2 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU6_2B2L_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.195" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU6_2B3>
+  <Description>
+    Zener diode, 6.39 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU6_2B3_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.395" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU6_2BL>
+  <Description>
+    Zener diode, 6.2 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU6_2BL_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.195" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU6_8B>
+  <Description>
+    Zener diode, 6.8 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU6_8B_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.805" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU6_8B1>
+  <Description>
+    Zener diode, 6.6 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU6_8B1_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.6" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU6_8B2>
+  <Description>
+    Zener diode, 6.79 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU6_8B2_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.79" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU6_8B2L>
+  <Description>
+    Zener diode, 6.79 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU6_8B2L_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.79" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU6_8B3>
+  <Description>
+    Zener diode, 7 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU6_8B3_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU6_8BL>
+  <Description>
+    Zener diode, 6.8 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU6_8BL_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.805" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU7.5B1A>
+  <Description>
+    Zener diode, 7.21 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU7_5B1A_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.21" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU7.5B2A>
+  <Description>
+    Zener diode, 7.44 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU7_5B2A_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.44" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU7.5B3A>
+  <Description>
+    Zener diode, 7.68 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU7_5B3A_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.68" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU7.5BA>
+  <Description>
+    Zener diode, 7.45 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU7_5BA_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.45" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU7_5B>
+  <Description>
+    Zener diode, 7.45 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU7_5B_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.45" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU7_5B1>
+  <Description>
+    Zener diode, 7.21 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU7_5B1_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.21" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU7_5B2>
+  <Description>
+    Zener diode, 7.44 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU7_5B2_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.44" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU7_5B2L>
+  <Description>
+    Zener diode, 7.44 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU7_5B2L_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.44" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU7_5B3>
+  <Description>
+    Zener diode, 7.68 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU7_5B3_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.68" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU7_5BL>
+  <Description>
+    Zener diode, 7.45 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU7_5BL_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.45" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU8.2B1A>
+  <Description>
+    Zener diode, 7.93 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU8_2B1A_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.93" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU8.2B2A>
+  <Description>
+    Zener diode, 8.19 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU8_2B2A_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "8.19" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU8.2B3A>
+  <Description>
+    Zener diode, 8.46 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU8_2B3A_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "8.46" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU8.2BA>
+  <Description>
+    Zener diode, 8.2 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU8_2BA_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "8.2" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU8_2B>
+  <Description>
+    Zener diode, 8.2 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU8_2B_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "8.2" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU8_2B1>
+  <Description>
+    Zener diode, 7.93 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU8_2B1_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.93" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU8_2B2>
+  <Description>
+    Zener diode, 8.19 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU8_2B2_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "8.19" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU8_2B2L>
+  <Description>
+    Zener diode, 8.19 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU8_2B2L_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "8.19" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU8_2B3>
+  <Description>
+    Zener diode, 8.46 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU8_2B3_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "8.46" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU8_2BL>
+  <Description>
+    Zener diode, 8.2 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU8_2BL_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "8.2" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU9.1B1A>
+  <Description>
+    Zener diode, 8.74 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU9_1B1A_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "8.745" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU9.1B2A>
+  <Description>
+    Zener diode, 9.04 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU9_1B2A_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.04" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU9.1B3A>
+  <Description>
+    Zener diode, 9.35 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU9_1B3A_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.35" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU9.1BA>
+  <Description>
+    Zener diode, 9.05 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU9_1BA_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.055" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU9_1B>
+  <Description>
+    Zener diode, 9.05 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU9_1B_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.055" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU9_1B1>
+  <Description>
+    Zener diode, 8.74 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU9_1B1_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "8.745" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU9_1B2>
+  <Description>
+    Zener diode, 9.04 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU9_1B2_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.04" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU9_1B2L>
+  <Description>
+    Zener diode, 9.04 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU9_1B2L_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.04" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU9_1B3>
+  <Description>
+    Zener diode, 9.35 V
+    from ph_diode.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU9_1B3_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.35" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component PZU9_1BL>
+  <Description>
+    Zener diode, 9.05 V
+    from nxp.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode PZU9_1BL_ 1 0 0 8 -26 0 0 "7.526e-16" 0 "0.992" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2338" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "9.055" 0 "0.005" 0>
+  </Model>
+</Component>
+
+<Component ZMDC953>
+  <Description>
+    Zener diode, 25 V
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode ZMDC953_ 1 0 0 8 -26 0 0 "1.5e-15" 0 "1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.16" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "25" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component ZMS2811_ZX>
+  <Description>
+    Zener diode, 27 V
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode ZMS2811_ZX_ 1 0 0 8 -26 0 0 "9.5e-10" 0 "1.03" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "6.6" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "27" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component ZMS54_ZX>
+  <Description>
+    Zener diode, 50 V
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode ZMS54_ZX_ 1 0 0 8 -26 0 0 "6.49e-07" 0 "1.04" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2.09" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "50" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component ZMV930>
+  <Description>
+    Zener diode, 45 V
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode ZMV930_ 1 0 0 8 -26 0 0 "2.8e-15" 0 "1.07" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "45" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component ZMV930A>
+  <Description>
+    Zener diode, 45 V
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode ZMV930A_ 1 0 0 8 -26 0 0 "2.8e-15" 0 "1.07" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "45" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component ZMV931>
+  <Description>
+    Zener diode, 45 V
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode ZMV931_ 1 0 0 8 -26 0 0 "2.8e-15" 0 "1.07" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "45" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component ZMV933>
+  <Description>
+    Zener diode, 45 V
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode ZMV933_ 1 0 0 8 -26 0 0 "1.3e-14" 0 "1.07" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "45" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component ZMV933A>
+  <Description>
+    Zener diode, 45 V
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode ZMV933A_ 1 0 0 8 -26 0 0 "1.3e-14" 0 "1.07" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "45" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component ZMV934>
+  <Description>
+    Zener diode, 45 V
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode ZMV934_ 1 0 0 8 -26 0 0 "2.6e-14" 0 "1.07" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.8" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "45" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component ZMV934A>
+  <Description>
+    Zener diode, 45 V
+    from zetex.lib (Micro-Cap)
+  </Description>
+  <Model>
+    <Diode ZMV934A_ 1 0 0 8 -26 0 0 "2.6e-14" 0 "1.07" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.8" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "45" 0 "0.001" 0>
+  </Model>
+</Component>
+

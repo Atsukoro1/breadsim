@@ -1,0 +1,1162 @@
+<Qucs Library 0.0.10 "Schottky diodes">
+
+<Component 10BQ015>
+  <Description>
+    Schottky diode
+    from IR.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode 10BQ015_ 1 0 0 8 -26 0 0 "1.66692e-05" 0 "1.0339" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0549971" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "15" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component 10BQ040>
+  <Description>
+    Schottky diode
+    from IR.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode 10BQ040_ 1 0 0 8 -26 0 0 "2.13126e-05" 0 "1.53952" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.123203" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component 1N6263>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode 1N6263_ 1 0 0 8 -26 0 0 "5.1008e-09" 0 "0.99445" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30.087" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component BAR43>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode BAR43_ 1 0 0 8 -26 0 0 "0.00048077" 0 "4.995" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.04015" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component BAR43A>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode BAR43A_ 1 0 0 8 -26 0 0 "0.00048077" 0 "4.995" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.04015" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component BAR43C>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode BAR43C_ 1 0 0 8 -26 0 0 "0.00048077" 0 "4.995" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.04015" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component BAR43S>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode BAR43S_ 1 0 0 8 -26 0 0 "0.00048077" 0 "4.995" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.04015" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component BAS40S>
+  <Description>
+    Schottky diode
+    from S_DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BAS40S_ 1 0 0 8 -26 0 0 "8e-09" 0 "1.04" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.8" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "1e-07" 0>
+  </Model>
+</Component>
+
+<Component BAS40_1>
+  <Description>
+    Schottky diode
+    from siemens.lib (UGR)
+  </Description>
+  <Model>
+    <Diode BAS40_1_ 1 0 0 8 -26 0 0 "8e-09" 0 "1.04" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "7.8" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "1e-07" 0>
+  </Model>
+</Component>
+
+<Component BAS70-04>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode BAS70_04_ 1 0 0 8 -26 0 0 "5.1008e-09" 0 "0.99445" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30.087" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component BAS70-05>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode BAS70_05_ 1 0 0 8 -26 0 0 "5.1008e-09" 0 "0.99445" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30.087" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component BAS70-06>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode BAS70_06_ 1 0 0 8 -26 0 0 "5.1008e-09" 0 "0.99445" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30.087" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component BAS70S>
+  <Description>
+    Schottky diode
+    from S_DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BAS70S_ 1 0 0 8 -26 0 0 "3e-09" 0 "1.06" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "29" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "70" 0 "1e-07" 0>
+  </Model>
+</Component>
+
+<Component BAS70_1>
+  <Description>
+    Schottky diode
+    from siemens.lib (UGR)
+  </Description>
+  <Model>
+    <Diode BAS70_1_ 1 0 0 8 -26 0 0 "3e-09" 0 "1.06" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "29" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "70" 0 "1e-07" 0>
+  </Model>
+</Component>
+
+<Component BAT14S>
+  <Description>
+    Schottky diode
+    from S_DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BAT14S_ 1 0 0 8 -26 0 0 "7.7e-11" 0 "1.027" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4" 0 "5e-06" 0>
+  </Model>
+</Component>
+
+<Component BAT15S>
+  <Description>
+    Schottky diode
+    from S_DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BAT15S_ 1 0 0 8 -26 0 0 "1.3e-07" 0 "1.08" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.5" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4" 0 "1e-05" 0>
+  </Model>
+</Component>
+
+<Component BAT17>
+  <Description>
+    Schottky diode
+    from DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BAT17_ 1 0 0 8 -26 0 0 "1.38e-09" 0 "1.03" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4.84" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "5.33" 0 "2.5e-07" 0>
+  </Model>
+</Component>
+
+<Component BAT17S>
+  <Description>
+    Schottky diode
+    from S_DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BAT17S_ 1 0 0 8 -26 0 0 "4e-09" 0 "1.03" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "3.3" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "12" 0 "5e-06" 0>
+  </Model>
+</Component>
+
+<Component BAT18S>
+  <Description>
+    Schottky diode
+    from S_DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BAT18S_ 1 0 0 8 -26 0 0 "1.85e-13" 0 "1.305" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.15" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "70" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component BAT18_1>
+  <Description>
+    Schottky diode
+    from siemens.lib (UGR)
+  </Description>
+  <Model>
+    <Diode BAT18_1_ 1 0 0 8 -26 0 0 "1.85e-13" 0 "1.305" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.3" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "70" 0 "1e-10" 0>
+  </Model>
+</Component>
+
+<Component BAT41>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode BAT41_ 1 0 0 8 -26 0 0 "1e-08" 0 "1.4402" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.12219" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component BAT43>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode BAT43_ 1 0 0 8 -26 0 0 "0.00048077" 0 "4.995" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.04015" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component BAT47>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode BAT47_ 1 0 0 8 -26 0 0 "2.6391e-07" 0 "1.0966" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4109" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component BAT48>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode BAT48_ 1 0 0 8 -26 0 0 "2.6391e-07" 0 "1.0966" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.4109" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component BAT49>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode BAT49_ 1 0 0 8 -26 0 0 "2.0092e-06" 0 "1.2284" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.5943" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component BAT54A>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode BAT54A_ 1 0 0 8 -26 0 0 "0.00048077" 0 "4.995" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.04015" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component BAT54C>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode BAT54C_ 1 0 0 8 -26 0 0 "0.00048077" 0 "4.995" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.04015" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component BAT54S>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode BAT54S_ 1 0 0 8 -26 0 0 "0.00048077" 0 "4.995" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.04015" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component BAT62/SIE>
+  <Description>
+    Schottky diode
+    from siemens.lib (UGR)
+  </Description>
+  <Model>
+    <Diode BAT62_SIE_ 1 0 0 8 -26 0 0 "1.2e-07" 0 "1.04" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "200" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "5e-06" 0>
+  </Model>
+</Component>
+
+<Component BAT62S>
+  <Description>
+    Schottky diode
+    from S_DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BAT62S_ 1 0 0 8 -26 0 0 "1.2e-07" 0 "1.04" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "200" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "5e-06" 0>
+  </Model>
+</Component>
+
+<Component BAT63S>
+  <Description>
+    Schottky diode
+    from S_DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BAT63S_ 1 0 0 8 -26 0 0 "6.56e-07" 0 "1.041" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.1" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "4" 0 "5e-06" 0>
+  </Model>
+</Component>
+
+<Component BAT64/SIE>
+  <Description>
+    Schottky diode
+    from siemens.lib (UGR)
+  </Description>
+  <Model>
+    <Diode BAT64_SIE_ 1 0 0 8 -26 0 0 "6.97e-09" 0 "1.01" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.84" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component BAT64S>
+  <Description>
+    Schottky diode
+    from S_DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BAT64S_ 1 0 0 8 -26 0 0 "6.97e-09" 0 "1.01" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "1.84" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component BAT65S>
+  <Description>
+    Schottky diode
+    from S_DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BAT65S_ 1 0 0 8 -26 0 0 "8e-08" 0 "1.02" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.2152" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component BAT66/SIE>
+  <Description>
+    Schottky diode
+    from siemens.lib (UGR)
+  </Description>
+  <Model>
+    <Diode BAT66_SIE_ 1 0 0 8 -26 0 0 "2.435e-07" 0 "1.001" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.1401" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component BAT66S>
+  <Description>
+    Schottky diode
+    from S_DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BAT66S_ 1 0 0 8 -26 0 0 "2.435e-07" 0 "1.001" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.1401" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component BAT68S>
+  <Description>
+    Schottky diode
+    from S_DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BAT68S_ 1 0 0 8 -26 0 0 "8e-09" 0 "1.05" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "2" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "8" 0 "1e-06" 0>
+  </Model>
+</Component>
+
+<Component BAT81>
+  <Description>
+    Schottky diode
+    from DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BAT81_ 1 0 0 8 -26 0 0 "9.98e-08" 0 "1.47" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "10.2" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "53.3" 0 "1e-07" 0>
+  </Model>
+</Component>
+
+<Component BAT82>
+  <Description>
+    Schottky diode
+    from DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BAT82_ 1 0 0 8 -26 0 0 "9.98e-08" 0 "1.47" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "10.2" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "75" 0 "1e-07" 0>
+  </Model>
+</Component>
+
+<Component BAT83>
+  <Description>
+    Schottky diode
+    from DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BAT83_ 1 0 0 8 -26 0 0 "9.98e-08" 0 "1.47" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "10.2" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "90" 0 "1e-07" 0>
+  </Model>
+</Component>
+
+<Component BAT85>
+  <Description>
+    Schottky diode
+    from DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode BAT85_ 1 0 0 8 -26 0 0 "9.29e-07" 0 "1.27" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.889" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "40" 0 "6e-07" 0>
+  </Model>
+</Component>
+
+<Component MBR0530>
+  <Description>
+    Schottky diode
+    from DIODE.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode MBR0530_ 1 0 0 8 -26 0 0 "7.1e-10" 0 "1.7" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.084" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "30" 0 "0.00013" 0>
+  </Model>
+</Component>
+
+<Component MBR1535C>
+  <Description>
+    Schottky diode
+    from DIODE3.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode MBR1535C_ 1 0 0 8 -26 0 0 "3.13e-08" 0 "0.769" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0155" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "35" 0 "1.5e-05" 0>
+  </Model>
+</Component>
+
+<Component MBR1545C>
+  <Description>
+    Schottky diode
+    from DIODE3.LIB (UGR)
+  </Description>
+  <Model>
+    <Diode MBR1545C_ 1 0 0 8 -26 0 0 "3.13e-08" 0 "0.769" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0155" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "45" 0 "1.5e-05" 0>
+  </Model>
+</Component>
+
+<Component STPS10100D>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS10100D_ 1 0 0 8 -26 0 0 "1e-06" 0 "1.0267" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.014508" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS1045B>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS1045B_ 1 0 0 8 -26 0 0 "2.9456e-12" 0 "0.51698" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.011175" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS1045D>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS1045D_ 1 0 0 8 -26 0 0 "2.9456e-12" 0 "0.51698" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.011175" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS1045F>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS1045F_ 1 0 0 8 -26 0 0 "2.9456e-12" 0 "0.51698" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.011175" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS10L25D>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS10L25D_ 1 0 0 8 -26 0 0 "2.7096e-08" 0 "0.57042" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0039478" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS1100U>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS1100U_ 1 0 0 8 -26 0 0 "6.8837e-07" 0 "1.1769" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.083232" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS12045TV>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS12045TV_ 1 0 0 8 -26 0 0 "4e-08" 0 "0.61277" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0022127" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS130A>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS130A_ 1 0 0 8 -26 0 0 "7.5828e-08" 0 "1.0113" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.043637" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS130U>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS130U_ 1 0 0 8 -26 0 0 "7.5828e-08" 0 "1.0113" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.043637" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS140A>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS140A_ 1 0 0 8 -26 0 0 "8.1239e-08" 0 "1.0043" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.08065" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS140U>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS140U_ 1 0 0 8 -26 0 0 "8.1239e-08" 0 "1.0043" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.08065" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS1545CF>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS1545CF_ 1 0 0 8 -26 0 0 "4e-09" 0 "0.75495" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.01642" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS1545CT>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS1545CT_ 1 0 0 8 -26 0 0 "4e-09" 0 "0.75495" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.01642" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS1545D>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS1545D_ 1 0 0 8 -26 0 0 "2.454e-12" 0 "0.50291" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0074556" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS1545F>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS1545F_ 1 0 0 8 -26 0 0 "2.454e-12" 0 "0.50291" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0074556" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS15L10D>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS15L10D_ 1 0 0 8 -26 0 0 "0.00032505" 0 "1.0497" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.00391" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS15L25D>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS15L25D_ 1 0 0 8 -26 0 0 "2.0541e-08" 0 "0.52997" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0027117" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS16045TV>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS16045TV_ 1 0 0 8 -26 0 0 "4e-08" 0 "0.61277" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0022127" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS160A>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS160A_ 1 0 0 8 -26 0 0 "6.8837e-07" 0 "1.1769" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.083232" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS160H100TV>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS160H100TV_ 1 0 0 8 -26 0 0 "2.7297e-07" 0 "1.0175" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0026229" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS160U>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS160U_ 1 0 0 8 -26 0 0 "6.8837e-07" 0 "1.1769" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.083232" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS16L40CT>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS16L40CT_ 1 0 0 8 -26 0 0 "5.2617e-06" 0 "0.99757" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.01053" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS1H100A>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS1H100A_ 1 0 0 8 -26 0 0 "2e-09" 0 "1.0975" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.068636" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS1H100U>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS1H100U_ 1 0 0 8 -26 0 0 "2e-09" 0 "1.0975" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.068636" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS1L30A>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS1L30A_ 1 0 0 8 -26 0 0 "8.7297e-07" 0 "0.98967" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.019995" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS1L30U>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS1L30U_ 1 0 0 8 -26 0 0 "8.7297e-07" 0 "0.98967" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.019995" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS1L40A>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS1L40A_ 1 0 0 8 -26 0 0 "5.7116e-07" 0 "0.99391" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.062271" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS1L40U>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS1L40U_ 1 0 0 8 -26 0 0 "5.7116e-07" 0 "0.99391" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.062271" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS20100CG>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS20100CG_ 1 0 0 8 -26 0 0 "1e-06" 0 "1.0267" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.014508" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS20100CT>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS20100CT_ 1 0 0 8 -26 0 0 "1e-06" 0 "1.0267" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.014508" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS2045CF>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS2045CF_ 1 0 0 8 -26 0 0 "2.9456e-12" 0 "0.51698" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.011175" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS2045CT>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS2045CT_ 1 0 0 8 -26 0 0 "2.9456e-12" 0 "0.51698" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.011175" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS2060CT>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS2060CT_ 1 0 0 8 -26 0 0 "1e-06" 0 "1.0267" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.014508" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS20H100CF>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS20H100CF_ 1 0 0 8 -26 0 0 "3.1255e-07" 0 "1.2955" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.002776" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS20H100CG>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS20H100CG_ 1 0 0 8 -26 0 0 "3.1255e-07" 0 "1.2955" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.002776" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS20H100CG-1>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS20H100CG_1_ 1 0 0 8 -26 0 0 "3.1255e-07" 0 "1.2955" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.002776" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS20H100CT>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS20H100CT_ 1 0 0 8 -26 0 0 "3.1255e-07" 0 "1.2955" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.002776" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS20L15D>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS20L15D_ 1 0 0 8 -26 0 0 "0.0002" 0 "0.7094" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0036893" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS20L15G>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS20L15G_ 1 0 0 8 -26 0 0 "0.0002" 0 "0.7094" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0036893" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS20L40CF>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS20L40CF_ 1 0 0 8 -26 0 0 "5.2617e-06" 0 "0.99757" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.01053" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS20L40CT>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS20L40CT_ 1 0 0 8 -26 0 0 "5.2617e-06" 0 "0.99757" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.01053" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS20L40CW>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS20L40CW_ 1 0 0 8 -26 0 0 "5.2617e-06" 0 "0.99757" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.01053" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS24045TV>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS24045TV_ 1 0 0 8 -26 0 0 "7.9027e-06" 0 "0.46045" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.00069911" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS2H100A>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS2H100A_ 1 0 0 8 -26 0 0 "3e-09" 0 "1.0052" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.030287" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS2H100U>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS2H100U_ 1 0 0 8 -26 0 0 "3e-09" 0 "1.0052" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.030287" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS2L25U>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS2L25U_ 1 0 0 8 -26 0 0 "8.7297e-07" 0 "0.98967" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.019995" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS3060CW>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS3060CW_ 1 0 0 8 -26 0 0 "1e-06" 0 "1.0267" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.014508" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS3100B>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS3100B_ 1 0 0 8 -26 0 0 "5e-07" 0 "0.99051" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.040755" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS340B>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS340B_ 1 0 0 8 -26 0 0 "1e-07" 0 "0.3428" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.055321" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS340S>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS340S_ 1 0 0 8 -26 0 0 "1e-07" 0 "0.3428" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.055321" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS340U>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS340U_ 1 0 0 8 -26 0 0 "1e-07" 0 "0.3428" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.055321" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS3L25S>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS3L25S_ 1 0 0 8 -26 0 0 "8.7297e-07" 0 "0.98967" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.019995" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS40L15CW>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS40L15CW_ 1 0 0 8 -26 0 0 "0.0002" 0 "0.7094" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0036893" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS40L40CT>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS40L40CT_ 1 0 0 8 -26 0 0 "1.4882e-05" 0 "1.0174" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0054977" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS40L40CW>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS40L40CW_ 1 0 0 8 -26 0 0 "1.4882e-05" 0 "1.0174" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0054977" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS5H100B>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS5H100B_ 1 0 0 8 -26 0 0 "1.6e-08" 0 "1.0291" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.013854" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS5L25B>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS5L25B_ 1 0 0 8 -26 0 0 "6.1374e-06" 0 "0.99615" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.011849" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS6045CP>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS6045CP_ 1 0 0 8 -26 0 0 "2e-08" 0 "0.76037" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0039119" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS6045CPI>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS6045CPI_ 1 0 0 8 -26 0 0 "2e-08" 0 "0.76037" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0039119" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS60L40CW>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS60L40CW_ 1 0 0 8 -26 0 0 "4.7306e-09" 0 "0.50998" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0040024" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS640CF>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS640CF_ 1 0 0 8 -26 0 0 "1e-07" 0 "0.3428" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.055321" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS640CT>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS640CT_ 1 0 0 8 -26 0 0 "1e-07" 0 "0.3428" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.055321" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS745D>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS745D_ 1 0 0 8 -26 0 0 "4e-09" 0 "0.75495" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.01642" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS745F>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS745F_ 1 0 0 8 -26 0 0 "4e-09" 0 "0.75495" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.01642" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS80100TV>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS80100TV_ 1 0 0 8 -26 0 0 "1e-05" 0 "1.102" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0038535" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS80L15TV>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS80L15TV_ 1 0 0 8 -26 0 0 "0.00024017" 0 "0.6935" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.0014248" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS8H100D>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS8H100D_ 1 0 0 8 -26 0 0 "3.1255e-07" 0 "1.2955" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.002776" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS8H100F>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS8H100F_ 1 0 0 8 -26 0 0 "3.1255e-07" 0 "1.2955" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.002776" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS8H100G>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS8H100G_ 1 0 0 8 -26 0 0 "3.1255e-07" 0 "1.2955" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.002776" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component STPS8H100G-1>
+  <Description>
+    Schottky diode
+    from diode_ST.lib (UGR)
+  </Description>
+  <Model>
+    <Diode STPS8H100G_1_ 1 0 0 8 -26 0 0 "3.1255e-07" 0 "1.2955" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.002776" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.001" 0>
+  </Model>
+</Component>
+
+<Component ZHCS1000_ZX>
+  <Description>
+    Schottky diode
+    from zetex.lib (UGR)
+  </Description>
+  <Model>
+    <Diode ZHCS1000_ZX_ 1 0 0 8 -26 0 0 "1.6e-07" 0 "0.59" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.105" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "60" 0 "0.0001" 0>
+  </Model>
+</Component>
+
+<Component ZHCS750_ZX>
+  <Description>
+    Schottky diode
+    from zetex.lib (UGR)
+  </Description>
+  <Model>
+    <Diode ZHCS750_ZX_ 1 0 0 8 -26 0 0 "7e-06" 0 "0.99" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0.13" 0 "0" 0 "0" 0 "0" 0 "0" 0 "0" 0 "60" 0 "0.0003" 0>
+  </Model>
+</Component>
+

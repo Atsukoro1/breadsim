@@ -1,5 +1,7 @@
 #include "bsim/devices/chip.hpp"
 
+#include <algorithm>
+
 namespace bsim {
 
 namespace {
@@ -37,10 +39,21 @@ Chip::Output* Chip::find(int pin) {
   return nullptr;
 }
 
-void Chip::addOutput(int pin, bool high) { outputs_.push_back({pin, high, true}); }
+void Chip::addOutput(int pin, bool high, int railPin, double drop) {
+  outputs_.push_back({pin, high ? 1.0 : 0.0, true, railPin, drop, -1.0});
+}
 
-void Chip::set(int pin, bool high) {
-  if (Output* o = find(pin)) o->high = high;
+void Chip::set(int pin, bool high) { setLevel(pin, high ? 1.0 : 0.0); }
+
+void Chip::setLevel(int pin, double fraction) {
+  if (Output* o = find(pin)) {
+    o->level = fraction < 0.0 ? 0.0 : fraction > 1.0 ? 1.0 : fraction;
+    o->volts = -1.0;
+  }
+}
+
+void Chip::setVolts(int pin, double volts) {
+  if (Output* o = find(pin)) o->volts = volts < 0.0 ? 0.0 : volts;
 }
 
 void Chip::write(std::initializer_list<int> pins, unsigned value) {
@@ -57,13 +70,32 @@ void Chip::drive(int pin, bool driven) {
 void Chip::stamp(StampContext& ctx) {
   ctx.sys.conductance(supplyNode(), groundNode(), 1.0 / quiescentOhms_);
   if (!powered_) return;  // unpowered outputs float
-  for (const Output& o : outputs_)
-    if (o.driven) ctx.sys.conductance(node(o.pin), o.high ? supplyNode() : groundNode(), 1.0 / outputOhms_);
+  const double g = 1.0 / outputOhms_;
+  for (const Output& o : outputs_) {
+    if (!o.driven) continue;
+    const NodeId pin = node(o.pin);
+    if (o.volts >= 0.0 || (o.level > 0.0 && o.level < 1.0)) {
+      // A voltage between the rails: a source of that many volts above ground behind the output
+      // resistance, written as the resistance to ground with a current fed into the pin.
+      const double volts = o.volts >= 0.0 ? std::min(o.volts, supplyVolts_) : o.level * supplyVolts_;
+      ctx.sys.conductance(pin, groundNode(), g);
+      ctx.sys.current(groundNode(), pin, volts * g);
+    } else if (o.level >= 1.0) {
+      const NodeId rail = o.railPin > 0 ? node(o.railPin) : supplyNode();
+      ctx.sys.conductance(pin, rail, g);
+      if (o.drop > 0.0) ctx.sys.current(pin, rail, o.drop * g);  // the same, `drop` below the rail
+    } else {
+      ctx.sys.conductance(pin, groundNode(), g);
+    }
+  }
 }
 
 void Chip::accept(const Solution& sol, double dt) {
-  powered_ = supply(sol) >= kMinimumSupply;
+  const bool was = powered_;
+  supplyVolts_ = supply(sol);
+  powered_ = supplyVolts_ >= kMinimumSupply;
   if (powered_) update(sol, dt);
+  else if (was) powerLost();
 }
 
 double Chip::current(const Solution& sol) const { return supply(sol) / quiescentOhms_; }

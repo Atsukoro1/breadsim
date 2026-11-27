@@ -30,6 +30,7 @@ add_library(bsim_core STATIC
   core/src/devices/passives.cpp
   core/src/devices/switch.cpp
   core/src/devices/relay.cpp
+  core/src/devices/regulator.cpp
   core/src/devices/sources.cpp
   core/src/devices/diode.cpp
   core/src/devices/bjt.cpp
@@ -42,6 +43,7 @@ add_library(bsim_core STATIC
   core/src/devices/chips/registers.cpp
   core/src/devices/chips/decoders.cpp
   core/src/devices/chips/analog.cpp
+  core/src/devices/chips/modules.cpp     # servo, ultrasonic sensor, character display and the other modules
   core/src/devices/chips/microcontroller.cpp
   # catalog: the parts that exist, and where their models come from
   core/src/catalog/catalog.cpp
@@ -52,6 +54,7 @@ add_library(bsim_core STATIC
   core/src/board/connectivity.cpp
   core/src/board/geometry.cpp
   core/src/board/part.cpp
+  core/src/board/footprint.cpp
   core/src/board/board_circuit.cpp
   core/src/board/board_model.cpp
   core/src/board/storage.cpp
@@ -80,9 +83,10 @@ if(BSIM_BUILD_APP)
     app/scene.cpp           # the 3D picture of the bench
     app/flow.cpp            # the beads that show current
     app/part_pictures.cpp   # 3D pictures of parts for the hotbar and inventory
-    app/hud.cpp             # hotbar, gauges, notices, floating tags
+    app/hud.cpp             # status bar, notices, floating tags
     app/inventory.cpp
-    app/pause_menu.cpp
+    app/inspector.cpp       # the selected part: properties, readings, actions
+    app/toolbar.cpp         # the menu bar: menus, tools, the clock, the battery meter
     app/scope.cpp           # the oscilloscope and voltmeter
     app/code_editor.cpp     # the program editor for microcontrollers
     app/audio.cpp           # the bench's sound, out through the speakers

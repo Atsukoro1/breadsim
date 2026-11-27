@@ -3,6 +3,7 @@
 // The integrated circuits. Each is a few lines of logic on top of Chip; pin
 // numbers in the comments are the datasheet's.
 
+#include <array>
 #include <deque>
 #include <memory>
 #include <string>
@@ -250,8 +251,9 @@ class SegmentDecoder4511 : public ChipOf<SegmentDecoder4511> {
 // Arduino sketch uses: setup() and loop(), pinMode, digitalWrite, digitalRead,
 // analogRead (0..1023), analogWrite (0..255, pulse-width modulated), tone,
 // noTone, delay, millis, micros and print; attachInterrupt and detachInterrupt;
-// shiftOut, shiftIn and pulseIn; and serialWrite, serialAvailable and serialRead,
-// which talk to another chip over one wire at 2500 bits a second. Pins are numbered D0, D1, ... as
+// shiftOut, shiftIn and pulseIn; servoWrite, servoWriteMicroseconds and servoDetach;
+// LiquidCrystal(rs, en, d4, d5, d6, d7) for a character display; and serialWrite, serialAvailable
+// and serialRead, which talk to another chip over one wire at 2500 bits a second. Pins are numbered D0, D1, ... as
 // Arduino numbers them; A0.. name the analogue-capable ones.
 //
 // The program runs in step with the circuit: about ten thousand Lua
@@ -267,6 +269,7 @@ class Microcontroller : public Chip {
   };
   static Layout small();  // 8 pins, laid out like an ATtiny85: D0-D4
   static Layout big();    // 28 pins, laid out like an ATmega328: D0-D13 and A0-A5
+  static Layout nano();   // 30 pins, an Arduino Nano: D0-D13 and A0-A7; supplied at its 5V pin
 
   Microcontroller(Layout layout, std::vector<NodeId> pins, std::string program);
   ~Microcontroller() override;
@@ -282,13 +285,25 @@ class Microcontroller : public Chip {
 
  private:
   struct Runtime;  // the Lua side, kept out of this header
-  enum class Mode { Input, InputPullUp, Output, Pwm, Tone, SerialOut };
+  enum class Mode { Input, InputPullUp, Output, Pwm, Tone, SerialOut, Servo };
+  // Measures the pulses arriving on a pin, for pulseIn. A pulse is the time the pin spends on one side of
+  // half the supply, plus the fraction of the last step it was still partly there (see applyOutputs).
+  struct PulseMeter {
+    bool armed = false, in = false;
+    double sum = 0.0, began = 0.0;       // steps so far, and when this pulse started
+    int count = 0;                       // pulses completed
+    double micros = 0.0, startedAt = 0.0;  // the last completed pulse
+  };
   struct Pin {
     int physical = 0;
     Mode mode = Mode::Input;
     bool high = false;       // Output
     double duty = 0.0;       // Pwm: fraction of the time it is high
     double hertz = 0.0;      // Tone
+    // Servo: the width of the control pulse, and how far into its 20 ms frame the pin is.
+    double servoMicros = 1500.0, servoPhase = 0.0;
+    bool metering = false;   // pulseIn has been used on this pin
+    PulseMeter meter[2];     // low pulses, high pulses
     bool was = false;        // its level a step ago, for interrupts and serial
     // attachInterrupt: the Lua function to call (a registry reference, or -1) and on which edges.
     int handler = -1, trigger = 0;
@@ -301,10 +316,10 @@ class Microcontroller : public Chip {
     unsigned receiveByte = 0;
     std::deque<unsigned char> received;
   };
-  void watchPins(const Solution& sol);
+  void watchPins(const Solution& sol, double dt);
 
   void restart();
-  void applyOutputs();
+  void applyOutputs(double dt);
   friend struct Runtime;
 
   Layout layout_;
@@ -318,6 +333,145 @@ class Microcontroller : public Chip {
   double clock_ = 0.0;       // seconds since power-up
   double wakeAt_ = 0.0;      // the program is in delay() until then
   const Solution* reading_ = nullptr;  // the solved circuit, while the program runs
+};
+
+// ---- modules ----------------------------------------------------------------
+// Things an Arduino is usually wired to. Each stands on a row of legs; pin 1 is the first leg.
+
+// Hobby servo (SG90): 1 GND, 2 V+, 3 signal. The control pulse sets where the horn goes:
+// 1.0 ms is 0 degrees, 1.5 ms 90, 2.0 ms 180, repeated about every 20 ms. The pulse is measured as
+// the integral of the signal voltage divided by its peak, so a last step that is only partly
+// high (see Microcontroller) counts for that part. The horn turns at 60 degrees in 0.1 s.
+class Servo : public ChipOf<Servo> {
+ public:
+  explicit Servo(std::vector<NodeId> pins);
+  void stamp(StampContext& ctx) override;
+  std::string state() const override;
+  double angle() const { return angle_; }  // degrees, 0 to 180
+
+ protected:
+  void update(const Solution& sol, double dt) override;
+
+ private:
+  double angle_ = 90.0, target_ = 90.0;
+  double sincePulse_ = 1.0;  // seconds since the last valid pulse; without pulses the motor is off
+  bool inPulse_ = false, moving_ = false;
+  double integral_ = 0.0, peak_ = 0.0;
+};
+
+// Ultrasonic distance sensor (HC-SR04): 1 VCC, 2 TRIG, 3 ECHO, 4 GND. After a pulse on TRIG, ECHO
+// goes high for 58 microseconds per centimetre; its last step is partly high so that the width is
+// exact rather than a whole number of steps (pulseIn measures it the same way).
+class UltrasonicSensor : public ChipOf<UltrasonicSensor> {
+ public:
+  explicit UltrasonicSensor(std::vector<NodeId> pins);
+  std::string state() const override;
+  void setKnob(double position) override;
+
+ protected:
+  void update(const Solution& sol, double dt) override;
+
+ private:
+  double centimetres_ = 28.0;
+  bool trigWas_ = false;
+  int waitSteps_ = 0;       // steps until the echo starts; 0: no measurement under way
+  double remaining_ = 0.0;  // seconds of echo still to send
+};
+
+// Character display, 16 x 2, with the HD44780 controller: 1 VSS, 2 VDD, 3 V0, 4 RS, 5 RW, 6 E,
+// 7-14 D0-D7, 15 A, 16 K (the backlight). A byte is taken on E's falling edge, whole in 8-bit
+// mode or as two halves on D4-D7 in 4-bit mode. RW is taken to be low and V0 (contrast) is not modelled.
+class CharacterLcd : public ChipOf<CharacterLcd> {
+ public:
+  static constexpr int kColumns = 16, kRows = 2;
+  explicit CharacterLcd(std::vector<NodeId> pins);
+  void stamp(StampContext& ctx) override;
+  void accept(const Solution& sol, double dt) override;
+  std::string state() const override;
+  bool display(DisplayText& out) const override;
+
+ protected:
+  void update(const Solution& sol, double dt) override;
+  void powerLost() override { reset(); }
+
+ private:
+  void reset();
+  void take(bool data, unsigned value);  // one whole byte: a command, or a character
+  void command(unsigned value);
+  void step(int by);                     // moves the address counter
+  std::string line(int row) const;
+
+  bool eWas_ = false;
+  bool eightBit_ = true, haveHigh_ = false, twoLines_ = false;
+  unsigned high_ = 0;
+  std::array<unsigned char, 80> ram_{};  // 40 characters a line, of which 16 show
+  int address_ = 0;                      // 0-39 the first line, 64-103 the second
+  bool characterRam_ = false;            // the address points into the custom characters, which are not kept
+  bool increment_ = true, shiftOnWrite_ = false;
+  bool on_ = false, cursor_ = false, blink_ = false;
+  int shift_ = 0;
+  bool lit_ = false;
+};
+
+// TMP36 temperature sensor: 1 V+, 2 Vout, 3 GND. Vout is 0.5 V plus 10 mV per degree Celsius.
+class Tmp36 : public ChipOf<Tmp36> {
+ public:
+  explicit Tmp36(std::vector<NodeId> pins);
+  std::string state() const override;
+  void setKnob(double position) override;
+
+ protected:
+  void update(const Solution& sol, double dt) override;
+
+ private:
+  double celsius_ = 25.0;
+};
+
+// PIR motion sensor (HC-SR501): 1 VCC, 2 OUT, 3 GND. OUT is 3.3 V while something moves in front of it.
+class MotionSensor : public ChipOf<MotionSensor> {
+ public:
+  explicit MotionSensor(std::vector<NodeId> pins);
+  std::string state() const override { return motion_ ? "motion" : "no motion"; }
+  void setContact(bool closed) override { motion_ = closed; }
+
+ protected:
+  void update(const Solution& sol, double dt) override;
+
+ private:
+  bool motion_ = false;
+};
+
+// Joystick module: 1 GND, 2 +5V, 3 VRx, 4 VRy, 5 SW. Two potentiometers across the supply and a push
+// button that joins SW to ground. Only X follows the part's position; Y rests in the middle.
+class Joystick : public ChipOf<Joystick> {
+ public:
+  explicit Joystick(std::vector<NodeId> pins);
+  std::string state() const override;
+  void setKnob(double position) override { x_ = position; }
+  void setContact(bool closed) override { pressed_ = closed; }
+
+ protected:
+  void update(const Solution& sol, double dt) override;
+
+ private:
+  double x_ = 0.5;
+  bool pressed_ = false;
+};
+
+// L293D motor driver: four half-bridges in two pairs. 1 EN1,2; 2 IN1; 3 OUT1; 6 OUT2; 7 IN2; 8 VS (motor
+// supply); 9 EN3,4; 10 IN3; 11 OUT3; 14 OUT4; 15 IN4; 16 VSS (logic supply); 4, 5, 12, 13 ground.
+// An output follows its input while its pair is enabled, between ground and about 1.4 V below VS,
+// and floats while it is not.
+class MotorDriver293 : public ChipOf<MotorDriver293> {
+ public:
+  explicit MotorDriver293(std::vector<NodeId> pins);
+  std::string state() const override { return state_; }
+
+ protected:
+  void update(const Solution& sol, double dt) override;
+
+ private:
+  std::string state_ = "outputs - - - -";
 };
 
 // ---- analogue ---------------------------------------------------------------

@@ -65,6 +65,22 @@ struct RelayDemo {
 // A push button works a relay; the relay switches a motor on and a "ready" LED off.
 RelayDemo buildRelayDemo(BoardModel& m);
 
+struct ServoDemo {
+  int nano = -1, pot = -1, servo = -1;
+};
+// An Arduino Nano, powered from the battery through VIN, reads a potentiometer and turns a servo to match.
+// The potentiometer and the servo both run from the Nano's 5V pin.
+ServoDemo buildServoDemo(BoardModel& m);
+extern const char* const kServoProgram;
+
+struct ParkingSensor {
+  int nano = -1, sonar = -1, lcd = -1, buzzer = -1;
+};
+// A Nano measures distance with an ultrasonic sensor, shows it on a character display and sounds a buzzer
+// when something is closer than 20 cm.
+ParkingSensor buildParkingSensor(BoardModel& m);
+extern const char* const kParkingProgram;
+
 // Every example, for menus.
 struct Example {
   const char* id;       // short and stable: "counter"

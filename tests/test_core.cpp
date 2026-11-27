@@ -6,6 +6,7 @@
 #include "bsim/board/board_model.hpp"
 #include "bsim/board/examples.hpp"
 #include "bsim/board/storage.hpp"
+#include "bsim/board/value_text.hpp"
 #include <fstream>
 #include <sstream>
 #include <string>
@@ -456,7 +457,10 @@ static std::string readFile(const std::string& path) {
 static int loadLibrary(Catalog& cat) {
   int total = 0;
   for (const char* file : {"Diodes", "Diodes_Extended", "DiodesSchottky", "Z-Diodes", "GeDiodes", "LEDs", "Transistors", "BJT_Extended",
-                           "MOSFETs", "NMOSFETs", "PMOSFETs", "JFETs"})
+                           "MOSFETs", "NMOSFETs", "PMOSFETs", "JFETs", "Varactor", "MicroCap_diodes", "MicroCap_jfets", "MicroCap_nmos",
+                           "MicroCap_npn", "MicroCap_pmos", "MicroCap_pnp", "MicroCap_schottky", "MicroCap_zener", "QucsVDMOS_nmos",
+                           "QucsVDMOS_pmos", "UGR_diodes", "UGR_jfets", "UGR_leds", "UGR_nmos", "UGR_npn", "UGR_pmos", "UGR_pnp",
+                           "UGR_schottky", "UGR_zener"})
     total += cat.importQucs(readFile(std::string(BSIM_LIBRARY_DIR) + "/" + file + ".lib"));
   return total;
 }
@@ -480,7 +484,7 @@ static void componentLibrary() {
               taken, cat.entries().size(), diodes, zeners, leds, npn, pnp, mos, jfets);
   CHECK(mos > 300 && jfets > 100);
   CHECK(taken > 1500);
-  CHECK(cat.entries().size() > builtIn + 1400);
+  CHECK(cat.entries().size() > 10000);  // with the Micro-Cap and UGR collections
   CHECK(npn > 400 && pnp > 200 && zeners > 80);
 
   // Known parts took the library's figures and kept what the library does not know.
@@ -1156,10 +1160,13 @@ static void everyCatalogChipRuns() {
   for (const CatalogEntry& e : cat.entries()) {
     if (e.kind != PartKind::Chip) continue;
     ++chips;
-    CHECK(int(e.pinNames.size()) == e.pinCount && e.pinCount % 2 == 0);
+    CHECK(int(e.pinNames.size()) == e.pinCount && (e.pinCount % 2 == 0 || e.legs > 0));
     BoardModel m;
-    const auto ends = m.chipEnds(e.name, HoleRef::strip('a', 3));
+    // Modules stand on a row of legs; the three-legged ones are placed by their two ends, like a transistor.
+    auto ends = m.chipEnds(e.name, HoleRef::strip('a', 3));
+    if (e.legs == 3) ends = std::pair{HoleRef::strip('a', 3), HoleRef::strip('a', 5)};
     CHECK(ends.has_value());
+    if (!ends) continue;
     const int id = m.place(e.name, ends->first, ends->second);
     CHECK(id > 0);
     m.place(PartKind::Wire, HoleRef::power(Rail::TopPlus, 1), HoleRef::power(Rail::BottomPlus, 1 + 1));
@@ -1200,9 +1207,9 @@ static void opAmpOnTheBoard() {
 }
 
 static void newExamples() {
-  CHECK(examples().size() == 9 && exampleIndex("chaser") == 1 && exampleIndex("nope") == -1);
+  CHECK(examples().size() == 11 && exampleIndex("chaser") == 1 && exampleIndex("nope") == -1);
   // Every example builds completely: nothing refused for want of a hole.
-  const size_t expected[] = {26, 38, 26, 12, 11, 11, 12, 15, 6};
+  const size_t expected[] = {26, 38, 27, 12, 11, 11, 12, 15, 11, 22, 6};
   for (size_t i = 0; i < examples().size(); ++i) {
     BoardModel m;
     examples()[i].build(m);
@@ -1581,6 +1588,63 @@ static void boardFixes() {
   }
 }
 
+static void editingConveniences() {
+  // Values as typed on a bench.
+  auto near = [](std::optional<double> got, double want) { return got && std::fabs(*got - want) <= 1e-9 * want; };
+  CHECK(near(parseValue("470", PartKind::Resistor), 470));
+  CHECK(near(parseValue("4.7k", PartKind::Resistor), 4700));
+  CHECK(near(parseValue("4k7", PartKind::Resistor), 4700));
+  CHECK(near(parseValue("2R2", PartKind::Resistor), 2.2));
+  CHECK(near(parseValue("1M", PartKind::Resistor), 1e6));
+  CHECK(near(parseValue("1m", PartKind::Resistor), 1e6));
+  CHECK(near(parseValue("10 kohm", PartKind::Resistor), 10e3));
+  CHECK(near(parseValue("100n", PartKind::Capacitor), 100e-9));
+  CHECK(near(parseValue("22 uF", PartKind::Capacitor), 22e-6));
+  CHECK(near(parseValue("47", PartKind::Capacitor), 47e-6));
+  CHECK(near(parseValue("4n7", PartKind::Capacitor), 4.7e-9));
+  CHECK(!parseValue("", PartKind::Resistor));
+  CHECK(!parseValue("abc", PartKind::Resistor));
+  CHECK(!parseValue("0", PartKind::Resistor));
+  CHECK(!parseValue("1.2.3", PartKind::Resistor));
+
+  // Wires: red to plus, black to minus, anything else a colour of its own; the colour is saved.
+  BoardModel b(30);
+  using Rail = Breadboard::Rail;
+  const int plus = b.place(PartKind::Wire, HoleRef::power(Rail::TopPlus, 3), HoleRef::strip('a', 3));
+  const int minus = b.place(PartKind::Wire, HoleRef::strip('j', 9), HoleRef::power(Rail::BottomMinus, 9));
+  const int free1 = b.place(PartKind::Wire, HoleRef::strip('b', 3), HoleRef::strip('b', 12));
+  const int free2 = b.place(PartKind::Wire, HoleRef::strip('c', 4), HoleRef::strip('c', 13));
+  CHECK(b.find(plus)->color == 0);
+  CHECK(b.find(minus)->color == 1);
+  CHECK(b.find(free1)->color >= 2 && b.find(free2)->color >= 2 && b.find(free1)->color != b.find(free2)->color);
+  b.setColor(free1, 5);
+  b.setColor(free2, -1);  // wraps round to the last colour
+  CHECK(b.find(free2)->color == kWireColors - 1);
+  const std::string saved = saveBoard(b);
+  BoardModel again(30);
+  CHECK(loadBoard(again, saved).placed == 4);
+  CHECK(saveBoard(again) == saved);
+  CHECK(again.parts()[2].color == 5);
+
+  // The revision counts edits, not switch flips or knob turns.
+  const unsigned before = b.revision();
+  const int r = b.place(PartKind::Resistor, HoleRef::strip('d', 3), HoleRef::strip('d', 8));
+  CHECK(b.revision() > before);
+  const int sw = b.place("Switch", HoleRef::strip('e', 20), HoleRef::strip('f', 20));
+  CHECK(sw >= 0);
+  const unsigned settled = b.revision();
+  b.setClosed(sw, true);
+  CHECK(b.revision() == settled);
+  b.setValue(r, 1000);
+  CHECK(b.revision() > settled);
+
+  // Which holes the board joins.
+  CHECK(b.geometry().connected(HoleRef::strip('c', 7)).size() == 5);
+  CHECK(b.geometry().connected(HoleRef::strip('h', 7)).front() == HoleRef::strip('f', 7));
+  CHECK(b.geometry().connected(HoleRef::power(Rail::TopPlus, 4)).size() > 5);
+  CHECK(b.geometry().strips().size() == 4 + 2 * 30);
+}
+
 static void relayAndMotor() {
   // The relay alone: it pulls in at 5 V and lets go at 2 V, and the contact changes over.
   Circuit c;
@@ -1822,6 +1886,575 @@ static void saveAndLoad() {
   CHECK(partial.ok && partial.placed == 1 && partial.skipped == 3);
 }
 
+// ---- bodies, and the parts an Arduino is usually wired to -------------------
+
+static void bodiesDoNotOverlap() {
+  const auto H = HoleRef::strip;
+  // No example has one part inside another.
+  for (const Example& example : examples()) {
+    BoardModel m;
+    example.build(m);
+    for (const auto& [one, other] : m.overlaps())
+      std::printf("    %s: %s overlaps %s\n", example.id, m.find(one)->model.c_str(), m.find(other)->model.c_str());
+    CHECK(m.overlaps().empty());
+  }
+
+  BoardModel m;
+  const int led = m.place("LED_RED", H('d', 10), H('d', 11));
+  CHECK(led > 0);
+  // A resistor laid across the LED: its holes are free, but its body would pass through the LED.
+  CHECK(m.isFree(H('d', 8)) && m.isFree(H('d', 13)));
+  CHECK(!m.canPlace(PartKind::Resistor, H('d', 8), H('d', 13)));
+  CHECK(m.place(PartKind::Resistor, H('d', 8), H('d', 13)) == -1 && m.parts().size() == 1);
+  CHECK(m.canPlace(PartKind::Wire, H('d', 8), H('d', 13)));  // a jumper wire bends over anything
+  CHECK(m.place(PartKind::Wire, H('d', 8), H('d', 13)) > 0);
+  // Dense but real: resistors in neighbouring columns, an LED diagonally next to another.
+  const int r1 = m.place(PartKind::Resistor, H('b', 8), H('b', 13));
+  const int r2 = m.place(PartKind::Resistor, H('a', 8), H('a', 13));
+  CHECK(r1 > 0 && r2 > 0);
+  CHECK(m.place(PartKind::Resistor, H('e', 3), H('f', 3)) > 0 && m.place(PartKind::Resistor, H('e', 4), H('f', 4)) > 0);
+  CHECK(!m.canPlace("LED_GREEN", H('c', 10), H('c', 11)));  // side by side, a hole apart: the lenses would merge
+  CHECK(m.canPlace("LED_GREEN", H('c', 11), H('c', 12)));   // one row along as well: they fit
+  // Round a chip: parts sit right up against it, but not on it.
+  CHECK(m.place("NE555", H('f', 20), H('e', 20)) > 0);
+  CHECK(!m.canPlace("Buzzer", H('e', 19), H('f', 19)));  // the can would overhang the chip
+  CHECK(m.canPlace("Buzzer", H('e', 17), H('f', 17)));
+  CHECK(m.place(PartKind::Resistor, H('d', 19), H('d', 24)) > 0);  // alongside it
+  CHECK(m.place(PartKind::Resistor, H('d', 25), H('g', 25)) > 0);  // across the gap, just past its end
+  CHECK(m.place("74HC00", H('f', 26), H('e', 26)) == -1);          // through that resistor
+  CHECK(m.overlaps().empty());
+
+  // Moving follows the same rule; a part is never in its own way.
+  CHECK(!m.canMove(r1, H('d', 8), H('d', 13)) && !m.move(r1, H('d', 8), H('d', 13)));
+  CHECK(m.canMove(r1, H('b', 9), H('b', 14)) && m.move(r1, H('b', 9), H('b', 14)));
+  CHECK(m.canMove(led, H('d', 10), H('d', 12)));
+  CHECK(!m.bodyOf(*m.find(led)).empty() && m.bodyOf(*m.find(m.parts()[1].id)).empty());  // LED has a body, the wire none
+
+  // A board saved before bodies counted still loads whole, and says what overlaps.
+  BoardModel old;
+  const LoadResult loaded = loadBoard(old, "breadsim-board 1\npart model=LED_RED a=d10 b=d11\npart model=Resistor a=d8 b=d13 value=470\n");
+  CHECK(loaded.ok && loaded.placed == 2 && loaded.skipped == 0);
+  CHECK(old.overlaps().size() == 1);
+  CHECK(!old.canPlace(PartKind::Resistor, H('d', 9), H('d', 12)));  // the rule is back in force afterwards
+}
+
+static void regulatorHoldsFiveVolts() {
+  // On its own: 9 V in, a 10 ohm load.
+  Circuit c;
+  const NodeId in = c.addNode(), out = c.addNode();
+  VoltageSource& supply = c.add<VoltageSource>(in, kGround, 9.0);
+  Regulator& reg = c.add<Regulator>(in, out, kGround, Regulator::Model{});
+  Resistor& load = c.add<Resistor>(out, kGround, 10.0);
+  Simulator sim(c);
+  auto run = [&] { for (int i = 0; i < 5; ++i) CHECK(sim.step(1e-4)); };
+  run();
+  CHECK_NEAR(sim.voltage(out), 4.9, 0.02);  // half an amp through 0.2 ohm
+  CHECK_NEAR(load.current(sim.solution()), 0.49, 0.005);
+  CHECK_NEAR(-supply.current(sim.solution()), 0.49 + 9.0 / 2000.0, 0.005);  // what it delivers, and a few mA for itself
+  CHECK(reg.mode() == Regulator::Mode::Regulating);
+  load.ohms = 1e3;
+  run();
+  CHECK_NEAR(sim.voltage(out), 5.0, 0.005);
+  // Too little in: the output is two volts below the input.
+  supply.volts = 6.0;
+  run();
+  CHECK_NEAR(sim.voltage(out), 4.0, 0.01);
+  CHECK(reg.mode() == Regulator::Mode::Dropout);
+  supply.volts = 1.0;
+  run();
+  CHECK_NEAR(sim.voltage(out), 0.0, 0.01);
+  // Held up from outside, it takes nothing in.
+  supply.volts = 9.0;
+  const NodeId other = c.addNode();
+  c.add<VoltageSource>(other, kGround, 6.0);
+  c.add<Resistor>(other, out, 1.0);
+  run();
+  CHECK(sim.voltage(out) > 5.9 && std::fabs(reg.current(sim.solution())) < 1e-6);
+
+  // The 7805 on the board: IN, GND, OUT, lighting an LED from 5 V.
+  using Rail = Breadboard::Rail;
+  const auto H = HoleRef::strip;
+  const auto P = HoleRef::power;
+  BoardModel m;
+  const int part = m.place("7805", H('c', 10), H('c', 12));
+  CHECK(part > 0 && m.find(part)->pins.size() == 3);
+  m.place(PartKind::Wire, P(Rail::TopPlus, 10), H('a', 10));
+  m.place(PartKind::Wire, H('e', 11), P(Rail::BottomMinus, 11));
+  m.place(PartKind::Resistor, H('e', 12), H('f', 12), 330.0);
+  const int led = m.place("LED_RED", H('g', 12), H('g', 14));
+  m.place(PartKind::Wire, H('j', 14), P(Rail::BottomMinus, 14));
+  m.advance(100e-6, 50);
+  CHECK_NEAR(m.pinVoltages(part)[2], 5.0, 0.02);
+  CHECK(m.chipState(part).rfind("regulating: 5.0", 0) == 0);
+  CHECK_NEAR(m.current(led), (5.0 - 1.9) / 330.0, 1.5e-3);
+  CHECK(m.failedSteps() == 0);
+}
+
+namespace {
+// A Nano on rows 2-16 fed 9 V at VIN. Column c, rows 2-16: VIN GND RST 5V A7 A6 A5 A4 A3 A2 A1 A0 AREF 3V3 D13.
+// Column g, rows 2-16: TX1 RX0 RST GND D2 D3 D4 D5 D6 D7 D8 D9 D10 D11 D12.
+struct NanoBoard {
+  BoardModel m;
+  int nano = -1;
+  explicit NanoBoard(const char* program, bool fromBattery = true) {
+    using Rail = Breadboard::Rail;
+    nano = m.place("Nano", HoleRef::strip('g', 2), HoleRef::strip('c', 2));
+    m.setCode(nano, program);
+    if (fromBattery) m.place(PartKind::Wire, HoleRef::power(Rail::TopPlus, 2), HoleRef::strip('a', 2));
+    m.place(PartKind::Wire, HoleRef::strip('j', 5), HoleRef::power(Rail::BottomMinus, 5));
+  }
+  void run(double seconds) { m.advance(100e-6, int(std::lround(seconds / 100e-6))); }
+  double pin(int number) const { return m.pinVoltages(nano)[size_t(number) - 1]; }
+  std::string printed() const {
+    const std::vector<std::string> lines = m.chipConsole(nano);
+    return lines.empty() ? "" : lines.back();
+  }
+};
+constexpr int kNano5V = 27, kNano3V3 = 17, kNanoD13 = 16, kNanoD2 = 5, kNanoVin = 30;
+}  // namespace
+
+static void arduinoNano() {
+  using Rail = Breadboard::Rail;
+  const auto H = HoleRef::strip;
+  const auto P = HoleRef::power;
+  Catalog cat;
+  const CatalogEntry* e = cat.find("Nano");
+  CHECK(e && e->pinCount == 30 && e->pinNames[0] == "TX1" && e->pinNames[14] == "D12" && e->pinNames[15] == "D13");
+  CHECK(e && e->pinNames[18] == "A0" && e->pinNames[26] == "5V" && e->pinNames[29] == "VIN" && e->dipBottom == 'g' && e->dipTop == 'c');
+
+  // From the battery: 5 V logic, a 3.3 V pin, and the 5V pin feeding an LED and a potentiometer.
+  NanoBoard b("pinMode(13, OUTPUT) pinMode(2, OUTPUT) digitalWrite(13, HIGH)\n"
+              "function loop() print(analogRead(A0)) delay(5) end");
+  CHECK(b.nano > 0 && b.m.find(b.nano)->pins.size() == 30);
+  CHECK(!b.m.isFree(H('e', 9)) && b.m.isFree(H('b', 9)) && b.m.isFree(H('h', 9)));  // it covers the holes under it
+  b.m.place(PartKind::Wire, H('b', 5), H('b', 20));  // from the 5V pin
+  b.m.place(PartKind::Resistor, H('c', 20), H('c', 25), 330.0);
+  const int led = b.m.place("LED_GREEN", H('a', 25), P(Rail::TopMinus, 25));
+  b.m.place(PartKind::Wire, P(Rail::TopMinus, 28), P(Rail::BottomMinus, 28));
+  const int pot = b.m.place("Potentiometer", H('h', 19), H('h', 21));
+  b.m.place(PartKind::Wire, H('j', 19), P(Rail::BottomMinus, 19));
+  b.m.place(PartKind::Wire, H('a', 5), H('i', 21));
+  b.m.place(PartKind::Wire, H('i', 20), H('b', 13));  // wiper to A0
+  b.m.setPosition(pot, 0.3);
+  b.run(0.05);
+  CHECK(b.m.chipState(b.nano) == "running" && b.m.failedSteps() == 0);
+  CHECK_NEAR(b.pin(kNanoVin), 9.0, 0.1);
+  CHECK_NEAR(b.pin(kNano5V), 5.0, 0.02);
+  CHECK_NEAR(b.pin(kNano3V3), 3.3, 0.02);
+  CHECK_NEAR(b.pin(kNanoD13), b.pin(kNano5V), 0.01);  // a high output is 5 V, not the battery's 9
+  CHECK(b.pin(kNanoD2) < 0.01);
+  CHECK(b.m.current(led) > 5e-3);
+  CHECK_NEAR(std::atof(b.printed().c_str()), 0.3 * 1023.0, 2.0);  // analogRead is relative to 5 V
+  CHECK(b.m.batteryCurrent() > 0.01 && b.m.batteryCurrent() < 0.05);
+
+  // Without VIN, fed at the 5V pin from a 7805: it runs from that.
+  NanoBoard fed("pinMode(13, OUTPUT) digitalWrite(13, HIGH) print('hello')", false);
+  fed.run(0.01);
+  CHECK(fed.m.chipState(fed.nano) == "no power");
+  const int reg = fed.m.place("7805", H('b', 20), H('b', 22));  // IN GND OUT
+  fed.m.place(PartKind::Wire, P(Rail::TopPlus, 20), H('a', 20));
+  fed.m.place(PartKind::Wire, H('a', 21), H('a', 3));  // GND
+  fed.m.place(PartKind::Wire, H('a', 22), H('a', 5));  // OUT to the 5V pin
+  fed.run(0.02);
+  CHECK(reg > 0 && fed.m.chipState(fed.nano) == "running" && fed.printed() == "hello");
+  CHECK_NEAR(fed.pin(kNano5V), 5.0, 0.02);
+  CHECK_NEAR(fed.pin(kNanoD13), 5.0, 0.02);
+  CHECK_NEAR(fed.pin(kNano3V3), 3.3, 0.02);
+  CHECK(fed.pin(kNanoVin) < 0.5 && fed.m.failedSteps() == 0);
+}
+
+static int servoAngle(const BoardModel& m, int servo) {
+  int angle = -1;
+  std::sscanf(m.chipState(servo).c_str(), "horn at %d deg", &angle);
+  return angle;
+}
+
+static void servoFollowsItsPulse() {
+  using Rail = Breadboard::Rail;
+  const auto H = HoleRef::strip;
+  const auto P = HoleRef::power;
+  // The program steps through angles a degree apart: a 0.1 ms step is 18 degrees of pulse, so this
+  // only works because the last step of the pulse is partly high and the servo measures its area.
+  NanoBoard b("servoWrite(9, 90) delay(200)\nangle = 37\nfunction loop() servoWrite(9, angle) delay(300) angle = angle + 1 end");
+  const int servo = b.m.place("Servo SG90", H('h', 24), H('h', 26));  // GND, V+, signal
+  CHECK(servo > 0);
+  b.m.place(PartKind::Wire, H('j', 24), P(Rail::BottomMinus, 25));
+  b.m.place(PartKind::Wire, H('a', 5), H('i', 25));
+  b.m.place(PartKind::Wire, H('h', 13), H('i', 26));
+  b.run(0.15);
+  CHECK(servoAngle(b.m, servo) == 90);
+  const double idle = b.m.batteryCurrent();
+  CHECK(idle > 0.008 && idle < 0.03);  // the Nano and a resting servo: a few milliamps each
+  b.run(0.1);  // 50 ms after the new angle was asked for, less the wait for the next pulse: 18 to 30 degrees gone
+  const double moving = b.m.batteryCurrent();
+  CHECK(servoAngle(b.m, servo) <= 73 && servoAngle(b.m, servo) >= 59);
+  CHECK(moving > idle + 0.08 && moving < idle + 0.25);
+  b.run(0.2);
+  CHECK(servoAngle(b.m, servo) == 37);
+  CHECK_NEAR(b.m.batteryCurrent(), idle, 0.002);
+  for (int expected = 38; expected <= 41; ++expected) {
+    b.run(0.3);
+    CHECK(servoAngle(b.m, servo) == expected);
+  }
+  CHECK(b.m.failedSteps() == 0);
+
+  // Pulse widths directly: 1 ms is 0 degrees, 2 ms is 180, 1333 us is 60. Speed: 60 degrees in 0.1 s.
+  NanoBoard w("servoWriteMicroseconds(9, 2000) delay(600) servoWriteMicroseconds(9, 1000) delay(600)\n"
+              "servoWriteMicroseconds(9, 1333) delay(600) servoDetach(9)");
+  const int s2 = w.m.place("Servo SG90", H('h', 24), H('h', 26));
+  w.m.place(PartKind::Wire, H('j', 24), P(Rail::BottomMinus, 25));
+  w.m.place(PartKind::Wire, H('a', 5), H('i', 25));
+  w.m.place(PartKind::Wire, H('h', 13), H('i', 26));
+  w.run(0.55);
+  CHECK(servoAngle(w.m, s2) == 180);
+  w.run(0.05 + 0.1);  // 0.1 s into the swing back (give or take the wait for the next pulse)
+  CHECK_NEAR(servoAngle(w.m, s2), 120, 12);
+  w.run(0.45);
+  CHECK(servoAngle(w.m, s2) == 0);
+  w.run(0.6);
+  CHECK(servoAngle(w.m, s2) == 60);
+  w.run(0.3);  // detached: it stays where it is
+  CHECK(servoAngle(w.m, s2) == 60 && w.pin(12) < 0.01 && w.m.failedSteps() == 0);
+}
+
+static void ultrasonicSensor() {
+  using Rail = Breadboard::Rail;
+  const auto H = HoleRef::strip;
+  const auto P = HoleRef::power;
+  Catalog cat;
+  const CatalogEntry* e = cat.find("HC-SR04");
+  CHECK(e && e->kind == PartKind::Sensor && e->pins() == 4);
+  CHECK(e && e->sensorReading(0.0) == "2 cm" && e->sensorReading(1.0) == "400 cm" && e->sensorReading(0.5) == "28 cm");
+  CHECK_NEAR(CatalogEntry::distanceCm(0.75), 2.0 * std::pow(200.0, 0.75), 1e-9);
+
+  // TRIG on D2, ECHO on D3; the program works out centimetres itself, with nothing but pulseIn.
+  NanoBoard b("pinMode(2, OUTPUT)\n"
+              "function loop()\n"
+              "  digitalWrite(2, HIGH)\n"
+              "  delayMicroseconds(10)\n"
+              "  digitalWrite(2, LOW)\n"
+              "  local echo = pulseIn(3, HIGH)\n"
+              "  print(echo, (echo + 29) // 58)\n"
+              "  delay(60)\n"
+              "end");
+  BoardModel& m = b.m;
+  CHECK(m.chipEnds("HC-SR04", H('h', 20)).has_value() && m.chipEnds("HC-SR04", H('h', 20))->second == H('h', 23));
+  const int sonar = m.place("HC-SR04", H('h', 20), H('h', 23));  // VCC TRIG ECHO GND
+  CHECK(sonar > 0 && m.find(sonar)->pins.size() == 4);
+  m.place(PartKind::Wire, H('a', 5), H('i', 20));                 // 5V
+  m.place(PartKind::Wire, H('j', 23), P(Rail::BottomMinus, 23));
+  m.place(PartKind::Wire, H('h', 6), H('i', 21));                 // D2
+  m.place(PartKind::Wire, H('h', 7), H('i', 22));                 // D3
+  for (double position : {0.0, 0.25, 0.5, 0.537, 0.81, 1.0}) {
+    m.setPosition(sonar, position);
+    b.run(0.2);
+    const double cm = CatalogEntry::distanceCm(position);
+    int echo = 0, shown = 0;
+    std::sscanf(b.printed().c_str(), "%d %d", &echo, &shown);
+    CHECK(echo == int(std::lround(cm * 58.0)));  // to the microsecond, not to the 100 us step
+    CHECK(shown == int(std::lround(cm)));
+    CHECK(e && e->sensorReading(position) == std::to_string(shown) + " cm");
+    CHECK(m.chipState(sonar) == std::to_string(shown) + " cm");
+  }
+  CHECK(m.failedSteps() == 0);
+}
+
+static void characterDisplay() {
+  using Rail = Breadboard::Rail;
+  const auto H = HoleRef::strip;
+  const auto P = HoleRef::power;
+  using Lines = std::vector<std::string>;
+  // Four data wires. The display's legs are in column h, rows 1-16: VSS VDD V0 RS RW E D0-D7 A K.
+  const char* const program = ("lcd = LiquidCrystal(12, 11, 5, 4, 3, 2)\n"
+              "lcd:begin(16, 2)\n"
+              "lcd:print('Hello, world!')\n"
+              "lcd:setCursor(3, 1)\n"
+              "lcd:print(42)\n"
+              "delay(100)\n"
+              "lcd:home() lcd:print('J')\n"
+              "delay(100)\n"
+              "lcd:clear() lcd:setCursor(14, 0) lcd:print('abc') lcd:setCursor(0, 1) lcd:print(3.5)\n"
+              "delay(100)\n"
+              "lcd:noDisplay()\n"
+              "delay(100)\n"
+              "lcd:display()");
+  BoardModel board;
+  const int nano = board.place("Nano", H('g', 16), H('c', 16));  // column g: TX1 at row 16, D2 at 20 ... D12 at 30
+  const int lcd = board.place("LCD 16x2", H('h', 1), H('h', 16));
+  CHECK(nano > 0 && lcd > 0 && board.find(lcd)->pins.size() == 16);
+  CHECK(board.chipEnds("LCD 16x2", H('h', 1))->second == H('h', 16) && board.pinsOf("LCD 16x2", H('h', 20), H('h', 35)).empty());
+  board.setCode(nano, program);
+  board.place(PartKind::Wire, P(Rail::TopPlus, 16), H('a', 16));
+  board.place(PartKind::Wire, H('j', 19), P(Rail::BottomMinus, 19));
+  board.place(PartKind::Wire, H('a', 19), P(Rail::BottomPlus, 19));
+  board.place(PartKind::Wire, H('j', 1), P(Rail::BottomMinus, 2));
+  board.place(PartKind::Wire, P(Rail::BottomPlus, 2), H('j', 2));
+  board.place(PartKind::Wire, H('j', 5), P(Rail::BottomMinus, 5));
+  const int rows[6][2] = {{4, 30}, {6, 29}, {11, 23}, {12, 22}, {13, 21}, {14, 20}};  // RS, E, D4-D7 to D12, D11, D5-D2
+  for (const auto& pair : rows) board.place(PartKind::Wire, H('i', pair[0]), H('i', pair[1]));
+  CHECK(board.displayText(nano).empty());  // not a display
+  board.advance(100e-6, 500);
+  CHECK(board.displayText(lcd) == (Lines{"Hello, world!   ", "   42           "}));
+  CHECK(board.chipState(lcd) == "Hello, world!");
+  CHECK(!board.displayLit(lcd));
+  board.advance(100e-6, 1000);
+  CHECK(board.displayText(lcd) == (Lines{"Jello, world!   ", "   42           "}));
+  board.advance(100e-6, 1000);
+  // Past the sixteenth column the text is still stored, but out of sight.
+  CHECK(board.displayText(lcd) == (Lines{"              ab", "3.5             "}));
+  board.advance(100e-6, 1000);
+  CHECK(board.displayText(lcd) == (Lines{std::string(16, ' '), std::string(16, ' ')}) && board.chipState(lcd) == "display off");
+  board.advance(100e-6, 1000);
+  CHECK(board.displayText(lcd)[1] == "3.5             ");
+  CHECK(board.chipState(nano) == "running" && board.failedSteps() == 0);
+  // The backlight: A to the 5 V rail, K to ground.
+  board.place(PartKind::Wire, P(Rail::BottomPlus, 15), H('j', 15));
+  const int k = board.place(PartKind::Wire, H('j', 16), P(Rail::BottomMinus, 16));
+  board.advance(100e-6, 20);
+  CHECK(board.displayLit(lcd));
+  board.remove(k);
+  board.advance(100e-6, 20);
+  CHECK(!board.displayLit(lcd) && board.displayText(lcd)[1] == "3.5             ");  // an edit elsewhere does not blank it
+  // Losing power does.
+  board.remove(board.parts()[2].id);  // the wire to VIN
+  board.advance(100e-6, 50);
+  CHECK(board.chipState(lcd) == "no power" && board.displayText(lcd)[0] == std::string(16, ' '));
+
+  // Eight data wires, straight to the controller: commands as the datasheet gives them.
+  ChipBench bench(16, 2, 1);
+  CharacterLcd& chip = bench.c.add<CharacterLcd>(bench.pins);
+  VoltageSource& rs = bench.drive(4, false);
+  bench.drive(5, false);
+  VoltageSource& enable = bench.drive(6, false);
+  std::vector<VoltageSource*> data;
+  for (int pin = 7; pin <= 14; ++pin) data.push_back(&bench.drive(pin, false));
+  Simulator sim(bench.c);
+  auto send = [&](bool isData, unsigned value) {
+    rs.volts = isData ? 9.0 : 0.0;
+    for (int bit = 0; bit < 8; ++bit) data[size_t(bit)]->volts = (value >> bit) & 1 ? 9.0 : 0.0;
+    enable.volts = 9.0;
+    settle(sim, 1);
+    enable.volts = 0.0;  // taken on the falling edge
+    settle(sim, 1);
+  };
+  auto shown = [&] {
+    Chip::DisplayText text;
+    chip.display(text);
+    return text.lines;
+  };
+  settle(sim);
+  send(false, 0x38);  // 8 bits, two lines
+  send(true, 'x');
+  CHECK(shown()[0] == std::string(16, ' ') && chip.state() == "display off");  // written, but the display is still off
+  send(false, 0x0C);  // display on
+  CHECK(shown()[0] == "x               ");
+  send(false, 0xC0);  // second line
+  for (char ch : std::string("line two")) send(true, static_cast<unsigned char>(ch));
+  CHECK(shown() == (Lines{"x               ", "line two        "}));
+  send(false, 0x04);  // entry mode: move left after each character
+  send(false, 0x80 | 5);
+  for (char ch : std::string("olleh")) send(true, static_cast<unsigned char>(ch));
+  CHECK(shown()[0] == "xhello          ");
+  send(false, 0x06);
+  send(false, 0x18);  // shift the display left: everything moves one place
+  CHECK(shown() == (Lines{"hello           ", "ine two         "}));
+  send(false, 0x02);  // home undoes the shift
+  CHECK(shown()[0] == "xhello          ");
+  send(false, 0x01);  // clear
+  CHECK(shown() == (Lines{std::string(16, ' '), std::string(16, ' ')}) && chip.state() == "blank");
+  // Four-bit mode by hand: after 0x20 only D4-D7 count, a byte is two strobes.
+  send(false, 0x20);
+  send(true, 0x40);  // high half of 'A' (0x41)...
+  send(true, 0x10);  // ...and the low half
+  CHECK(shown()[0] == "A               ");
+}
+
+static void smallSensorsAndSwitches() {
+  using Rail = Breadboard::Rail;
+  const auto H = HoleRef::strip;
+  const auto P = HoleRef::power;
+  Catalog cat;
+  CHECK(cat.find("TMP36") && cat.find("TMP36")->sensorReading(33.0 / 70.0) == "23 C" && cat.find("TMP36")->pins() == 3);
+  CHECK(cat.find("Joystick") && cat.find("Joystick")->sensorReading(0.25) == "X 25 %");
+
+  // TMP36 on A0, joystick X on A1, its button on D4 with the pull-up, PIR on D5, a slide switch choosing
+  // between 5 V and ground on D6, a tilt switch to ground on D7.
+  NanoBoard b("pinMode(4, INPUT_PULLUP) pinMode(7, INPUT_PULLUP)\n"
+              "function loop()\n"
+              "  local celsius = (analogRead(A0) * 5000 / 1023 - 500) / 10\n"
+              "  print(string.format('%.0f %d %d %d %d %d', celsius, analogRead(A1), digitalRead(4), digitalRead(5), digitalRead(6), digitalRead(7)))\n"
+              "  delay(5)\n"
+              "end");
+  BoardModel& m = b.m;
+  m.place(PartKind::Wire, P(Rail::TopMinus, 28), P(Rail::BottomMinus, 28));  // ground along the top
+  m.place(PartKind::Wire, H('a', 5), P(Rail::BottomPlus, 28));               // 5 V along the bottom plus rail
+  auto fiveVolts = [&](const HoleRef& h) { m.place(PartKind::Wire, P(Rail::BottomPlus, h.row == 18 || h.row == 24 || h.row == 30 ? h.row + 1 : h.row), h); };
+  auto ground = [&](const HoleRef& h) { m.place(PartKind::Wire, h, P(Rail::BottomMinus, h.row % 6 == 0 ? h.row + 1 : h.row)); };
+
+  const int tmp = m.place("TMP36", H('h', 17), H('h', 19));  // V+ Vout GND
+  fiveVolts(H('j', 17));
+  m.place(PartKind::Wire, H('i', 18), H('b', 13));  // A0
+  ground(H('j', 19));
+  const int stick = m.place("Joystick", H('g', 21), H('g', 25));  // GND +5V VRx VRy SW
+  CHECK(m.chipEnds("Joystick", H('g', 21))->second == H('g', 25));
+  ground(H('j', 21));
+  fiveVolts(H('j', 22));
+  m.place(PartKind::Wire, H('i', 23), H('b', 12));  // A1
+  m.place(PartKind::Wire, H('i', 25), H('h', 8));   // D4
+  const int pir = m.place("PIR sensor", H('b', 18), H('b', 20));  // VCC OUT GND
+  m.place(PartKind::Wire, H('a', 18), H('b', 5));
+  m.place(PartKind::Wire, H('a', 19), H('h', 9));   // D5
+  m.place(PartKind::Wire, H('a', 20), P(Rail::TopMinus, 20));
+  const int slide = m.place("Slide switch", H('b', 23), H('b', 25));  // A COM B
+  m.place(PartKind::Wire, H('a', 23), P(Rail::TopMinus, 23));
+  m.place(PartKind::Wire, H('a', 24), H('h', 10));  // D6
+  m.place(PartKind::Wire, H('a', 25), P(Rail::BottomPlus, 25));
+  const int tilt = m.place("Tilt switch", H('h', 27), H('h', 29));
+  m.place(PartKind::Wire, H('i', 27), H('h', 11));  // D7
+  ground(H('j', 29));
+  CHECK(tmp > 0 && stick > 0 && pir > 0 && slide > 0 && tilt > 0);
+  CHECK(m.find(stick)->pins.size() == 5 && m.find(slide)->pins.size() == 3 && m.find(tilt)->pins.size() == 2);
+
+  m.setPosition(tmp, 33.0 / 70.0);  // 23 C
+  m.setPosition(stick, 0.75);
+  b.run(0.03);
+  CHECK(b.printed() == "23 767 1 0 0 1");
+  CHECK_NEAR(m.legVoltages(tmp)[1], 0.73, 0.005);
+  CHECK(m.chipState(pir) == "no motion" && m.chipState(slide) == "COM to A" && m.chipState(stick) == "X 75 %");
+  CHECK_NEAR(m.pinVoltages(stick)[3], 2.5, 0.02);  // Y rests in the middle
+  m.setPosition(tmp, 1.0);     // 60 C
+  m.setPosition(stick, 0.25);
+  m.setClosed(stick, true);    // its button
+  m.setClosed(pir, true);      // motion
+  m.setClosed(slide, true);
+  m.setClosed(tilt, true);
+  b.run(0.03);
+  CHECK(b.printed() == "60 256 0 1 1 0");
+  CHECK_NEAR(m.legVoltages(pir)[1], 3.3, 0.02);
+  CHECK(m.chipState(pir) == "motion" && m.chipState(slide) == "COM to B" && m.chipState(stick) == "X 25 %, pressed");
+  CHECK(m.failedSteps() == 0);
+
+  // All of it comes back from a file as it was, and behaves the same.
+  const std::string saved = saveBoard(m);
+  BoardModel again;
+  const LoadResult loaded = loadBoard(again, saved);
+  CHECK(loaded.ok && loaded.skipped == 0 && again.parts().size() == m.parts().size() && saveBoard(again) == saved);
+  CHECK(again.overlaps().empty());
+  int nano = -1, pirAgain = -1;
+  for (const Part& p : again.parts()) {
+    if (p.model == "Nano") nano = p.id;
+    if (p.model == "PIR sensor") pirAgain = p.id;
+  }
+  again.advance(100e-6, 300);
+  // (The joystick's button is momentary and is not kept.)
+  CHECK(again.chipConsole(nano).back() == "60 256 1 1 1 0" && again.chipState(pirAgain) == "motion");
+}
+
+static void motorDriver() {
+  ChipBench b(16, 16, 4);
+  b.c.add<MotorDriver293>(b.pins);
+  const NodeId motorSupply = b.pins[8 - 1];
+  VoltageSource& vs = b.c.add<VoltageSource>(motorSupply, kGround, 12.0);
+  VoltageSource& enable = b.drive(1, true);
+  VoltageSource& in1 = b.drive(2, true);
+  VoltageSource& in2 = b.drive(7, false);
+  b.drive(9, false);  // the other pair is disabled
+  b.drive(10, true);
+  Resistor& motor = b.c.add<Resistor>(b.pins[3 - 1], b.pins[6 - 1], 60.0);
+  b.c.add<Resistor>(b.pins[11 - 1], kGround, 1e3);
+  Simulator sim(b.c);
+  settle(sim, 4);
+  CHECK_NEAR(b.volts(sim, 3), 12.0 - 1.4, 0.4);
+  CHECK(b.volts(sim, 6) < 0.4);
+  CHECK_NEAR(motor.current(sim.solution()), (12.0 - 1.4) / 64.0, 0.01);
+  CHECK(b.volts(sim, 11) < 0.01);  // disabled: nothing drives it
+  in1.volts = 0.0;
+  in2.volts = 9.0;
+  settle(sim, 4);
+  CHECK(motor.current(sim.solution()) < -0.15);  // the other way round
+  enable.volts = 0.0;
+  settle(sim, 4);
+  CHECK(std::fabs(motor.current(sim.solution())) < 1e-6);
+  vs.volts = 6.0;
+  enable.volts = 9.0;
+  settle(sim, 4);
+  CHECK_NEAR(b.volts(sim, 6), 6.0 - 1.4, 0.3);
+
+  // On the board, a Nano runs a motor both ways from the battery.
+  using Rail = Breadboard::Rail;
+  const auto H = HoleRef::strip;
+  const auto P = HoleRef::power;
+  NanoBoard n("for _, pin in ipairs({2, 3, 4}) do pinMode(pin, OUTPUT) end\n"
+              "digitalWrite(2, HIGH)\n"
+              "function loop() digitalWrite(3, HIGH) digitalWrite(4, LOW) delay(50) digitalWrite(3, LOW) digitalWrite(4, HIGH) delay(50) end");
+  BoardModel& m = n.m;
+  const int driver = m.place("L293D", H('f', 19), H('e', 19));  // pins 1-8 on f19-f26, 16-9 on e19-e26
+  CHECK(driver > 0);
+  m.place(PartKind::Wire, H('g', 19), H('h', 6));   // EN1 from D2
+  m.place(PartKind::Wire, H('g', 20), H('h', 7));   // IN1 from D3
+  m.place(PartKind::Wire, H('g', 25), H('h', 8));   // IN2 from D4
+  m.place(PartKind::Wire, H('j', 22), P(Rail::BottomMinus, 22));  // GND
+  m.place(PartKind::Wire, P(Rail::TopPlus, 29), P(Rail::BottomPlus, 29));
+  m.place(PartKind::Wire, H('j', 26), P(Rail::BottomPlus, 26));   // VS: the battery
+  m.place(PartKind::Wire, H('a', 19), H('a', 5));   // VSS: the Nano's 5 V
+  const int motorPart = m.place("Motor", H('h', 21), H('h', 24));  // OUT1 to OUT2
+  CHECK(motorPart > 0);
+  n.run(0.03);
+  const double forward = m.voltage(motorPart);
+  CHECK(forward > 6.0 && forward < 8.0 && m.chipState(driver) == "outputs H L - -");
+  n.run(0.05);
+  CHECK_NEAR(m.voltage(motorPart), -forward, 0.2);
+  CHECK(m.failedSteps() == 0);
+}
+
+static void arduinoExamples() {
+  // The servo follows the knob.
+  {
+    BoardModel m;
+    const ServoDemo d = buildServoDemo(m);
+    CHECK(d.nano > 0 && d.pot > 0 && d.servo > 0);
+    m.advance(100e-6, 3000);
+    CHECK(m.chipState(d.nano) == "running");
+    CHECK(servoAngle(m, d.servo) == 90);  // the knob starts in the middle
+    for (double turned : {0.25, 0.9, 0.0, 0.61}) {
+      m.setPosition(d.pot, turned);
+      m.advance(100e-6, 5000);
+      CHECK(std::abs(servoAngle(m, d.servo) - int(std::lround(turned * 180.0))) <= 1);
+      std::printf("  servo: knob at %.0f %%, horn at %d degrees\n", turned * 100.0, servoAngle(m, d.servo));
+    }
+    CHECK_NEAR(m.pinVoltages(d.nano)[kNano5V - 1], 5.0, 0.05);
+    CHECK(m.failedSteps() == 0);
+    BoardModel again;
+    CHECK(loadBoard(again, saveBoard(m)).skipped == 0 && saveBoard(again) == saveBoard(m));
+  }
+  // The parking sensor: the distance on the display, and the buzzer below 20 cm.
+  {
+    BoardModel m;
+    const ParkingSensor p = buildParkingSensor(m);
+    CHECK(p.nano > 0 && p.sonar > 0 && p.lcd > 0 && p.buzzer > 0);
+    const CatalogEntry* sonar = m.entryOf(*m.find(p.sonar));
+    m.advance(100e-6, 5000);
+    CHECK(m.chipState(p.nano) == "running");
+    CHECK(m.displayText(p.lcd).size() == 2 && m.displayText(p.lcd)[0] == "Distance        ");
+    CHECK(m.displayText(p.lcd)[1] == "28 cm           " && sonar->sensorReading(0.5) == "28 cm");
+    CHECK(m.displayLit(p.lcd));
+    CHECK(std::fabs(m.voltage(p.buzzer)) < 0.1);
+    for (double position : {0.9, 0.2, 0.42, 0.44}) {
+      m.setPosition(p.sonar, position);
+      m.advance(100e-6, 5000);
+      const std::string reading = sonar->sensorReading(position);  // "235 cm"
+      const std::string line = m.displayText(p.lcd)[1];
+      CHECK(line.rfind(reading + " ", 0) == 0);
+      const bool close = CatalogEntry::distanceCm(position) < 19.5;
+      CHECK((m.voltage(p.buzzer) > 3.0) == close);
+      std::printf("  parking: \"%s\", buzzer %s\n", line.c_str(), m.voltage(p.buzzer) > 3.0 ? "on" : "off");
+    }
+    CHECK(m.hasSounders() && m.failedSteps() == 0);
+    BoardModel again;
+    CHECK(loadBoard(again, saveBoard(m)).skipped == 0 && saveBoard(again) == saveBoard(m));
+  }
+}
+
 int main() {
   struct Case {
     const char* name;
@@ -1870,7 +2503,17 @@ int main() {
       {"microcontroller on the board", microcontrollerOnTheBoard},
       {"board fixes and probes", boardFixes},
       {"relay and motor", relayAndMotor},
+      {"editing conveniences", editingConveniences},
       {"save and load", saveAndLoad},
+      {"bodies do not overlap", bodiesDoNotOverlap},
+      {"regulator", regulatorHoldsFiveVolts},
+      {"Arduino Nano", arduinoNano},
+      {"servo", servoFollowsItsPulse},
+      {"ultrasonic sensor", ultrasonicSensor},
+      {"character display", characterDisplay},
+      {"small sensors and switches", smallSensorsAndSwitches},
+      {"motor driver", motorDriver},
+      {"Arduino examples", arduinoExamples},
   };
   for (const Case& c : cases) {
     const int before = failures;

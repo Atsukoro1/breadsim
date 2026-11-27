@@ -33,6 +33,19 @@ class Chip : public Component {
   virtual const std::vector<std::string>* console() const { return nullptr; }
   bool powered() const { return powered_; }
 
+  // Modules with something to read: the lines of text on a character display, and whether its backlight is on.
+  struct DisplayText {
+    std::vector<std::string> lines;
+    bool lit = false;
+  };
+  virtual bool display(DisplayText& out) const {
+    (void)out;
+    return false;
+  }
+  // The part's surroundings, from the board: Part::position (how far away, how warm) and Part::closed (motion, a button).
+  virtual void setKnob(double position) { (void)position; }
+  virtual void setContact(bool closed) { (void)closed; }
+
   // Takes over the memory of `old`, the same chip in the circuit this one replaces:
   // its count, its latches, what its outputs were. Does nothing if `old` is another kind of chip.
   virtual void inherit(Chip& old) { (void)old; }
@@ -40,6 +53,8 @@ class Chip : public Component {
  protected:
   // Called after each accepted step while the chip has power: read inputs, set outputs.
   virtual void update(const Solution& sol, double dt) = 0;
+  // Called on the step the supply goes away, for chips that forget.
+  virtual void powerLost() {}
 
   // ---- reading pins ----
   NodeId node(int pin) const { return pins_[pin - 1]; }
@@ -56,10 +71,16 @@ class Chip : public Component {
 
   // ---- driving pins ----
   // Outputs are declared once, in the constructor, and switched from update().
-  void addOutput(int pin, bool high = false);
+  // `railPin`, if given, is the pin a high output is driven from instead of the supply (a motor driver's VS),
+  // and `drop` is how far below that rail a high output sits.
+  void addOutput(int pin, bool high = false, int railPin = 0, double drop = 0.0);
   void set(int pin, bool high);
   // Several outputs from a number: the first pin listed gets bit 0.
   void write(std::initializer_list<int> pins, unsigned value);
+  // An output part of the way up (0 is ground, 1 the supply), or at a voltage above ground whatever the
+  // supply is (but never above it). Either is a source of that voltage behind the output resistance.
+  void setLevel(int pin, double fraction);
+  void setVolts(int pin, double volts);
   // False lets the pin float: a tri-state output switched off, or an open collector not pulling.
   void drive(int pin, bool driven);
 
@@ -78,8 +99,11 @@ class Chip : public Component {
  private:
   struct Output {
     int pin;
-    bool high;
+    double level;  // 0 low, 1 high
     bool driven;
+    int railPin;   // 0: the supply pin
+    double drop;   // volts below the rail when high
+    double volts;  // if not negative: held at this voltage above ground instead
   };
   Output* find(int pin);
 
@@ -87,6 +111,7 @@ class Chip : public Component {
   int supplyPin_, groundPin_;
   std::vector<Output> outputs_;
   bool powered_ = false;
+  double supplyVolts_ = 0.0;  // at the last accepted step
 };
 
 // What chips derive from: gives each one inherit() without it having to list its own fields.

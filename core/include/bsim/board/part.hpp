@@ -21,8 +21,14 @@ struct Part {
   bool closed = false;   // switches
   bool burnt = false;    // diodes and LEDs that saw too much current; they conduct nothing
   std::string code;      // microcontrollers: the program it runs
+  int color = 0;         // wires: which of the kWireColors insulation colours
   std::string pinout;    // transistors: the leg order if it was changed by hand ("EBC"); empty means the catalog's
 };
+
+// Jumper wires come in this many colours: red, black, orange, yellow, green, blue, purple, white, teal, pink.
+inline constexpr int kWireColors = 10;
+inline constexpr const char* kWireColorNames[kWireColors] = {"red",  "black",  "orange", "yellow", "green",
+                                                             "blue", "purple", "white",  "teal",   "pink"};
 
 inline bool threeLegged(PartKind kind) {
   return kind == PartKind::Transistor || kind == PartKind::Potentiometer;
