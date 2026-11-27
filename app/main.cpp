@@ -84,6 +84,7 @@ void runScreenshot(App& a, const Arguments& args) {
   if (TextIsEqual(args.scenario, "code")) scripted::editCode(a);
   if (TextIsEqual(args.scenario, "scope")) scripted::useScope(a);
   if (TextIsEqual(args.scenario, "tools")) scripted::useTools(a);
+  if (TextIsEqual(TextSubtext(args.scenario, 0, 5), "parts")) scripted::showcase(a, args.scenario[5] - '0', TextFindIndex(args.scenario, "top") > 0 ? 1 : TextFindIndex(args.scenario, "low") > 0 ? 2 : 0);
   for (int i = 0; i < args.frames; ++i) a.frame();
   if (TextIsEqual(args.scenario, "inventory")) {
     a.inventory.focus(true);

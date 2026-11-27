@@ -20,6 +20,9 @@ constexpr int kSpeedCount = Toolbar::kSpeeds;
 }  // namespace
 
 void App::start(const std::string& assetsDirectory) {
+  // The default near plane (0.01) wastes the depth buffer's precision so close to the eye that parts a
+  // few hundredths apart flicker at the usual viewing distance. Nothing is ever nearer than a few units.
+  rlSetClipPlanes(0.5, 2000.0);
   g.load((assetsDirectory + "/DejaVuSans.ttf").c_str(), (assetsDirectory + "/DejaVuSans-Bold.ttf").c_str(),
          (assetsDirectory + "/DejaVuSansMono.ttf").c_str());
   const int library = files.loadLibraries(assetsDirectory + "/library");
@@ -306,8 +309,6 @@ void App::draw(const char* capture) {
   EndMode3D();
 
   // Over the bench: labels, tags, notices, the scope.
-  scene::drawBoardLabels(g, model, view, camera.distance);
-  scene::drawChipLabels(g, model, view, camera.distance);
   hud.showVoltage = showVoltage;
   if (!code.open) {
     hud.drawWarnings(view);

@@ -26,10 +26,4 @@ struct Options {
 void draw(gfx::Renderer& g, const bsim::BoardModel& model, const Editor& editor, const Camera3D& camera, FlowBeads& flow,
           const Options& options);
 
-// Column letters and row numbers, printed on the board like the real thing. Call in 2D.
-void drawBoardLabels(const gfx::Renderer& g, const bsim::BoardModel& model, const Camera3D& camera, float cameraDistance);
-
-// The part number printed on top of each chip. Call in 2D.
-void drawChipLabels(const gfx::Renderer& g, const bsim::BoardModel& model, const Camera3D& camera, float cameraDistance);
-
 }  // namespace scene

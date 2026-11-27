@@ -8,6 +8,7 @@
 
 #include "bsim/board/board_model.hpp"
 #include "gfx.hpp"
+#include <rlgl.h>
 
 namespace shapes {
 
@@ -98,21 +99,31 @@ struct Painter {
   void board(const BoardModel& model) {
     const int rows = model.rows();
     const float mid = (rows + 1) / 2.0f, length = rows + 2.0f;
+    // The bench, the mat and its print, and the board's shadow all lie flat under everything else. They
+    // are painted back to front without the depth test: layers a hundredth of a unit apart would
+    // otherwise fight over the same pixels and flicker as the view moves.
+    rlDrawRenderBatchActive();
+    rlDisableDepthTest();
     g.box({mid, -1.08f, 0}, {900.0f, 0.1f, 900.0f}, {46, 40, 36, 255}, 0.0f, 0.15f);       // workbench top
     // A cutting mat under the board, with its printed grid.
     const float matW = length + 34.0f, matD = 54.0f;
     g.box({mid, -1.02f, 0}, {matW, 0.06f, matD}, {30, 62, 60, 255}, 0.0f, 0.12f);
     for (int i = 0; i <= int(matW / 2.0f); ++i) {
       const float x = mid - matW / 2 + 2.0f * i;
-      g.box({x, -0.985f, 0}, {i % 5 == 0 ? 0.07f : 0.035f, 0.012f, matD - 1.0f}, {168, 206, 196, (unsigned char)(i % 5 == 0 ? 120 : 60)}, 0.6f, 0.0f);
+      g.box({x, -0.985f, 0}, {i % 5 == 0 ? 0.09f : 0.05f, 0.012f, matD - 1.0f}, {168, 206, 196, (unsigned char)(i % 5 == 0 ? 105 : 42)}, 0.6f, 0.0f);
     }
     for (int i = 0; i <= int(matD / 2.0f); ++i) {
       const float z = -matD / 2 + 2.0f * i;
-      g.box({mid, -0.985f, z}, {matW - 1.0f, 0.012f, i % 5 == 0 ? 0.07f : 0.035f}, {168, 206, 196, (unsigned char)(i % 5 == 0 ? 120 : 60)}, 0.6f, 0.0f);
+      g.box({mid, -0.985f, z}, {matW - 1.0f, 0.012f, i % 5 == 0 ? 0.09f : 0.05f}, {168, 206, 196, (unsigned char)(i % 5 == 0 ? 105 : 42)}, 0.6f, 0.0f);
     }
     g.box({mid + 0.5f, -0.97f, 0.6f}, {length + 1.6f, 0.02f, 22.8f}, {0, 0, 0, 120});      // soft shadow
+    rlDrawRenderBatchActive();
+    rlEnableDepthTest();
     g.box({mid, -0.55f, 0}, {length, 0.9f, 21.0f}, {214, 208, 190, 255}, 0.0f, 0.1f);      // sides
     g.box({mid, -0.06f, 0}, {length - 0.12f, 0.12f, 20.88f}, {240, 235, 219, 255}, 0.0f, 0.3f);  // top plate
+    // Everything printed or moulded into the top face is painted over it without the depth test: these
+    // layers are thousandths of a unit apart. The top plate's depth still hides what is under the board.
+    rlDisableDepthTest();
     g.box({mid, -0.02f, 0}, {length - 0.12f, 0.06f, 1.1f}, {196, 189, 170, 255}, 0.0f, 0.1f);    // centre groove
     for (float z : {-6.75f, 6.75f}) g.box({mid, -0.01f, z}, {length - 0.12f, 0.04f, 0.1f}, {205, 199, 181, 255});
     const Color hole = {30, 30, 34, 255}, lip = {214, 208, 190, 255};
@@ -130,6 +141,7 @@ struct Painter {
     }
     for (int row = 1; row <= rows; ++row)
       for (char col = 'a'; col <= 'j'; ++col) socket(pos(HoleRef::strip(col, row)));
+    rlEnableDepthTest();  // the caller may print more on the board first (see scene::draw)
   }
 
   void battery(Vector3 plus, Vector3 minus) {
@@ -451,11 +463,15 @@ struct Painter {
     const DipFrame f = dipFrame(pins);
     const float length = f.rowLength + 1.0f, width = f.rowGap - 0.7f;
     dipLegs(pins, f, width / 2);
+    const float top = 0.8f + 0.45f;
     dipBox(f, 0, 0, 0.8f, length, 0.9f, width, {26, 26, 29, 255}, 0.0f, 0.45f);
-    const Vector3 notch = dipPoint(f, -length / 2 + 0.05f, 0, 1.2f);
-    g.rod(notch, lifted(notch, 1.27f), 0.32f, {58, 58, 62, 255});
-    g.rod(dipPoint(f, -length / 2 + 0.55f, -width / 2 + 0.4f, 1.2f), dipPoint(f, -length / 2 + 0.55f, -width / 2 + 0.4f, 1.265f), 0.14f,
-          {150, 150, 156, 255});  // pin-1 dot
+    // The notch: a half-round dip in the middle of the pin-1 end, drawn as a darker half-disc on the top face.
+    const Vector3 notch = dipPoint(f, -length / 2, 0, top - 0.01f);
+    // The mesh's flat side is 0.55 of the radius from its centre: put the centre that far in. dPrism turns the flat side away from `facing`, so it lies along the end.
+    g.dPrism(Vector3Add(notch, Vector3Scale(f.along, 0.55f * 0.4f)), 0.4f, 0.05f, f.along, {8, 8, 10, 255}, 0.1f);
+    // The pin-1 dot: a small round dimple in the corner above pin 1.
+    const Vector3 dot = dipPoint(f, -length / 2 + 0.55f, -width / 2 + 0.35f, top - 0.01f);
+    g.rod(dot, lifted(dot, top + 0.04f), 0.15f, {72, 72, 78, 255}, 0.0f, 0.7f);
   }
 
   // Seven-segment display. `lit` is the brightness of segments a b c d e f g and the decimal point.
@@ -569,7 +585,7 @@ struct Painter {
   }
 
   // Character display 16 x 2: a board on edge, legs along its bottom, the screen on its face.
-  // The characters themselves are drawn afterwards, flat on the screen (see scene::drawChipLabels).
+  // The characters themselves are printed on the screen afterwards (see printChipMarkings in scene.cpp).
   static constexpr float kLcdCellWidth = 0.95f, kLcdLineHeight = 1.8f, kLcdCharHeight = 1.5f, kLcdScreenY = 4.6f, kLcdFace = 0.83f;
   static Vector3 lcdCell(const RowFrame& f, int column, int row, float dy = 0.0f) {
     return rowPoint(f, (float(column) - 7.5f) * kLcdCellWidth, kLcdFace, kLcdScreenY + (0.5f - float(row)) * kLcdLineHeight + dy);

@@ -383,6 +383,78 @@ void useTools(App& app) {
               app.model.holeVoltage(P(Rail::TopPlus, 3)).value_or(-1));
 }
 
+void showcase(App& app, int group, int view) {
+  BoardModel& m = app.model;
+  m.clear();
+  m.allowOverlaps(true);  // a display case, not a circuit
+  app.boardReplaced();
+  auto put = [&](const char* name, const HoleRef& a, const HoleRef& b) {
+    if (m.place(name, a, b) < 0) std::printf("showcase: %s did not go in at %s-%s\n", name, holeToText(a).c_str(), holeToText(b).c_str());
+  };
+  auto click = [&](const char* name, const HoleRef& at) {  // a chip or a row module, the way the editor puts one down
+    const auto ends = m.chipEnds(name, at);
+    if (ends) put(name, ends->first, ends->second);
+    else std::printf("showcase: %s has no one-click placement\n", name);
+  };
+  switch (group) {
+    case 1:
+      click("NE555", H('e', 2));
+      click("CD4026", H('e', 7));
+      click("L293D", H('e', 16));
+      click("Relay", H('e', 25));
+      break;
+    case 2:
+      click("Nano", H('e', 2));
+      click("LED_BAR", H('e', 19));
+      break;
+    case 3:
+      click("7SEG_RED", H('e', 2));
+      click("Micro 28", H('e', 9));
+      click("LM358", H('e', 25));
+      break;
+    case 4:
+      click("LCD 16x2", H('a', 2));
+      put("Servo SG90", H('i', 2), H('i', 4));
+      click("HC-SR04", H('i', 8));
+      put("TMP36", H('i', 13), H('i', 15));
+      put("PIR sensor", H('i', 18), H('i', 20));
+      click("Joystick", H('i', 23));
+      put("7805", H('g', 28), H('g', 30));
+      break;
+    default:
+      put("Resistor", H('a', 2), H('a', 6));
+      put("Capacitor", H('c', 2), H('c', 4));
+      put("Potentiometer", H('a', 9), H('a', 11));
+      put("LED_RED", H('c', 9), H('c', 10));
+      put("RGB_LED", H('c', 13), H('c', 16));
+      put("2N3904", H('a', 14), H('a', 16));
+      put("IRF510", H('a', 19), H('a', 21));
+      put("1N4148", H('c', 19), H('c', 23));
+      put("Switch", H('a', 24), H('a', 26));
+      put("Push button", H('e', 24), H('f', 26));
+      put("Slide switch", H('a', 28), H('a', 30));
+      put("Tilt switch", H('h', 2), H('h', 4));
+      put("Buzzer", H('h', 7), H('h', 9));
+      put("Speaker", H('h', 12), H('h', 15));
+      put("Motor", H('h', 18), H('h', 21));
+      put("LDR", H('j', 23), H('j', 25));
+      put("Thermistor", H('h', 24), H('h', 26));
+      put("Water sensor", H('h', 28), H('h', 30));
+      break;
+  }
+  m.allowOverlaps(false);
+  app.camera.target = {15.5f, 0.0f, 0.0f};
+  app.camera.distance = 32.0f;
+  if (view == 1) {  // straight down, row 1 at the left
+    app.camera.pitch = 1.5f;
+    app.camera.yaw = 0.0f;
+  } else if (view == 2) {  // from the far side, low
+    app.camera.yaw = PI - 0.5f;
+    app.camera.pitch = 0.35f;
+    app.camera.distance = 40.0f;
+  }
+}
+
 void report(const App& app, const Outcome& o) {
   if (o.led < 0 || o.transistor < 0 || o.zener < 0) return;
   std::printf("scripted circuit after reload: LED %s, transistor Ic %s, Zener holds %.2f V\n",

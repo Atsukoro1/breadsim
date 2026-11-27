@@ -205,13 +205,98 @@ void drawEditorMarkers(gfx::Renderer& g, shapes::Painter& s, const BoardModel& m
 
 }  // namespace
 
+// Text printed on a surface in the scene: centred on `at`, reading along `right`, with the tops of the
+// letters away from `down`, `height` units tall. It is drawn into the 3D batch, so whatever stands in
+// front of it hides it. The caller decides the depth state.
+static void printText(const gfx::Renderer& g, const char* s, Vector3 at, Vector3 right, Vector3 down, float height, Color c,
+                      bool heavy = false, bool mono = false) {
+  constexpr float kPx = 32.0f;  // the size the glyphs are laid out at before scaling
+  const Font& font = mono ? g.mono : heavy ? g.bold : g.font;
+  const float spacing = g.ownFont ? 0.0f : kPx / 10.0f;
+  const float width = MeasureTextEx(font, s, kPx, spacing).x, k = height / kPx;
+  const Vector3 normal = Vector3CrossProduct(right, down);
+  Matrix m = MatrixIdentity();
+  m.m0 = right.x * k, m.m1 = right.y * k, m.m2 = right.z * k;
+  m.m4 = down.x * k, m.m5 = down.y * k, m.m6 = down.z * k;
+  m.m8 = normal.x, m.m9 = normal.y, m.m10 = normal.z;
+  m.m12 = at.x, m.m13 = at.y, m.m14 = at.z;
+  rlPushMatrix();
+  rlMultMatrixf(MatrixToFloat(m));
+  DrawTextEx(font, s, {-width / 2, -kPx / 2}, kPx, spacing, c);
+  rlPopMatrix();
+}
+
+// Column letters and row numbers, printed on the board like the real thing. Drawn with the board's
+// other markings (no depth test), so the parts drawn afterwards cover them.
+static void printBoardLabels(const gfx::Renderer& g, const BoardModel& model) {
+  const Color ink = {130, 122, 104, 255};
+  const Vector3 right = {1, 0, 0}, down = {0, 0, 1};
+  for (char col = 'a'; col <= 'j'; ++col) {
+    const float z = float(BoardModel::z(HoleRef::strip(col, 1)));
+    const char label[2] = {col, 0};
+    printText(g, label, {0.15f, 0.0f, z}, right, down, 0.55f, ink);
+    printText(g, label, {model.rows() + 0.85f, 0.0f, z}, right, down, 0.55f, ink);
+  }
+  for (int row = 1; row <= model.rows(); ++row)
+    if (row == 1 || row % 5 == 0)
+      for (float z : {-6.3f, 6.3f}) printText(g, TextFormat("%d", row), {float(row), 0.0f, z}, right, down, 0.5f, ink);
+}
+
+// The part number on top of each chip, and the text on a character display's screen.
+static void printChipMarkings(const gfx::Renderer& g, const BoardModel& model, const Camera3D& camera) {
+  for (const Part& p : model.parts()) {
+    const CatalogEntry* e = model.entryOf(p);
+    if (p.kind != PartKind::Chip || e->chip == ChipType::SevenSegment || e->chip == ChipType::BarGraph) continue;
+    if (e->legs > 0) {  // a module: its only lettering is a display's text, on the screen facing out
+      const std::vector<std::string> lines = model.displayText(p.id);
+      if (lines.empty()) continue;
+      const shapes::Painter::RowFrame f = shapes::Painter::rowFrame(pos(p.pins.front()), pos(p.pins.back()));
+      const Vector3 face = shapes::Painter::rowPoint(f, 0, shapes::Painter::kLcdFace, shapes::Painter::kLcdScreenY);
+      if (Vector3DotProduct(Vector3Subtract(camera.position, face), f.front) <= 0.0f) continue;  // seen from behind
+      const Color ink = model.displayLit(p.id) ? Color{28, 40, 12, 255} : Color{34, 44, 26, 230};
+      for (int row = 0; row < int(lines.size()); ++row)
+        for (int column = 0; column < int(lines[size_t(row)].size()); ++column) {
+          const char text[2] = {lines[size_t(row)][size_t(column)], 0};
+          if (text[0] == ' ') continue;
+          const Vector3 cell = Vector3Add(shapes::Painter::lcdCell(f, column, row), Vector3Scale(f.front, 0.03f));
+          printText(g, text, cell, f.along, {0, -1, 0}, shapes::Painter::kLcdCharHeight * 1.05f, ink, false, true);
+        }
+      continue;
+    }
+    const size_t n = p.pins.size();
+    const Vector3 first = pos(p.pins[0]), endOfRow = pos(p.pins[n / 2 - 1]), last = pos(p.pins[n - 1]);
+    const Vector3 along = Vector3Normalize(Vector3Subtract(endOfRow, first)), across = Vector3Normalize(Vector3Subtract(first, last));
+    const Vector3 centre = Vector3Lerp(Vector3Lerp(first, endOfRow, 0.5f), Vector3Lerp(last, pos(p.pins[n / 2]), 0.5f), 0.5f);
+    const bool nano = e->shape == "nano", relay = e->chip == ChipType::Relay;
+    // The Nano's name goes on the clear end of its board, past the processor.
+    const Vector3 where = nano ? Vector3Lerp(centre, Vector3Lerp(first, last, 0.5f), 0.55f) : centre;
+    const float top = nano ? 0.89f : relay ? 1.65f : 1.25f;
+    const float bodyLength = Vector3Distance(first, endOfRow) + 1.0f;
+    const float letterWidth = g.width(e->name.c_str(), 32, true) / 32.0f;  // per unit of height
+    const float height = std::min(nano ? 0.8f : 0.62f, 0.8f * bodyLength / std::max(letterWidth, 0.1f));
+    printText(g, e->name.c_str(), lifted(where, top + 0.02f), along, across, height, {196, 198, 204, 255}, true);
+  }
+}
+
 void draw(gfx::Renderer& g, const BoardModel& model, const Editor& editor, const Camera3D& camera, FlowBeads& flow,
           const Options& options) {
   shapes::Painter s{g};
   s.board(model);
-  s.battery(pos(model.batteryPlus()), pos(model.batteryMinus()));
+  rlDisableDepthTest();  // the board's printing and the voltage colours lie on it like its other markings
   if (options.showVoltage) drawStripVoltages(g, model);
+  printBoardLabels(g, model);
+  rlDrawRenderBatchActive();
+  rlEnableDepthTest();
+  s.battery(pos(model.batteryPlus()), pos(model.batteryMinus()));
   drawParts(s, model, options.seconds, options.showVoltage);
+  // Printing on parts: hidden by what is in front of it, but writing no depth of its own, so the
+  // see-through corners of its letters never cut holes in what is drawn later.
+  rlDisableBackfaceCulling();
+  rlDisableDepthMask();
+  printChipMarkings(g, model, camera);
+  rlDrawRenderBatchActive();
+  rlEnableDepthMask();
+  rlEnableBackfaceCulling();
   drawEditorMarkers(g, s, model, editor, camera, options);
   if (options.showCurrent) flow.draw(g, model, options.seconds);
 
@@ -239,65 +324,6 @@ void draw(gfx::Renderer& g, const BoardModel& model, const Editor& editor, const
   }
   rlEnableDepthMask();
   EndBlendMode();
-}
-
-// The text on a character display: each character flat on the screen at its cell, as big as the cell looks from here.
-static void drawDisplayText(const gfx::Renderer& g, const BoardModel& model, const Part& p, const Camera3D& camera) {
-  const std::vector<std::string> lines = model.displayText(p.id);
-  if (lines.empty()) return;
-  const shapes::Painter::RowFrame f = shapes::Painter::rowFrame(pos(p.pins.front()), pos(p.pins.back()));
-  // Seen from behind, or edge on, there is nothing to read.
-  const Vector3 toCamera = Vector3Normalize(Vector3Subtract(camera.position, shapes::Painter::rowPoint(f, 0, shapes::Painter::kLcdFace, shapes::Painter::kLcdScreenY)));
-  if (Vector3DotProduct(toCamera, f.front) < 0.12f) return;
-  const Color ink = model.displayLit(p.id) ? Color{28, 40, 12, 255} : Color{34, 44, 26, 230};
-  const float half = shapes::Painter::kLcdCharHeight / 2;
-  for (int row = 0; row < int(lines.size()); ++row)
-    for (int column = 0; column < int(lines[size_t(row)].size()); ++column) {
-      const char text[2] = {lines[size_t(row)][size_t(column)], 0};
-      if (text[0] == ' ') continue;
-      const Vector2 top = GetWorldToScreen(shapes::Painter::lcdCell(f, column, row, half), camera);
-      const Vector2 bottom = GetWorldToScreen(shapes::Painter::lcdCell(f, column, row, -half), camera);
-      const float size = bottom.y - top.y;  // the font's height is the cell's height on screen
-      if (size < 3.0f || size > 400.0f) continue;
-      g.code(text, (top.x + bottom.x) / 2 - g.codeAdvance(size) / 2, top.y, size, ink);
-    }
-}
-
-void drawChipLabels(const gfx::Renderer& g, const BoardModel& model, const Camera3D& camera, float cameraDistance) {
-  const float size = std::clamp(700.0f / cameraDistance, 9.0f, 16.0f);
-  for (const Part& p : model.parts()) {
-    const CatalogEntry* e = model.entryOf(p);
-    if (p.kind != PartKind::Chip || e->chip == ChipType::SevenSegment || e->chip == ChipType::BarGraph) continue;
-    if (e->legs > 0) {  // a module: no part number on top, but a display has its text
-      drawDisplayText(g, model, p, camera);
-      continue;
-    }
-    const size_t n = p.pins.size();
-    const Vector3 centre = Vector3Lerp(Vector3Lerp(pos(p.pins[0]), pos(p.pins[n / 2 - 1]), 0.5f),
-                                       Vector3Lerp(pos(p.pins[n - 1]), pos(p.pins[n / 2]), 0.5f), 0.5f);
-    // The Nano's name goes on the clear end of its board, past the processor.
-    const Vector3 where = e->shape == "nano" ? Vector3Lerp(centre, Vector3Lerp(pos(p.pins[0]), pos(p.pins[n - 1]), 0.5f), 0.55f) : centre;
-    const Vector2 at = GetWorldToScreen(lifted(where, e->shape == "nano" ? 0.95f : 1.3f), camera);
-    g.text(e->name.c_str(), at.x - g.width(e->name.c_str(), size, true) / 2, at.y - size / 2, size, {214, 216, 222, 255}, true);
-  }
-}
-
-void drawBoardLabels(const gfx::Renderer& g, const BoardModel& model, const Camera3D& camera, float cameraDistance) {
-  const float size = std::clamp(560.0f / cameraDistance, 9.0f, 15.0f);
-  const Color ink = {122, 114, 98, 255};
-  auto at = [&](Vector3 world, const char* s) {
-    const Vector2 p = GetWorldToScreen(world, camera);
-    g.text(s, p.x - g.width(s, size) / 2, p.y - size / 2, size, ink);
-  };
-  for (char col = 'a'; col <= 'j'; ++col) {
-    const float z = float(BoardModel::z(HoleRef::strip(col, 1)));
-    const char label[2] = {col, 0};
-    at({0.1f, 0.0f, z}, label);
-    at({model.rows() + 0.9f, 0.0f, z}, label);
-  }
-  for (int row = 1; row <= model.rows(); ++row)
-    if (row == 1 || row % 5 == 0)
-      for (float z : {-6.25f, 6.25f}) at({float(row), 0.0f, z}, TextFormat("%d", row));
 }
 
 }  // namespace scene

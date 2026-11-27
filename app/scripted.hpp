@@ -34,6 +34,10 @@ void useScope(App& app);
 // toolbar where it has a button. Prints what each did. Leaves the voltage view on.
 void useTools(App& app);
 
+// Puts one of each kind of part on an empty board, a group at a time (1 to 5), and moves the
+// camera in close: for looking at how parts are drawn. Prints any that would not go in.
+void showcase(App& app, int group, int view = 0);  // view: 0 the usual, 1 from above, 2 low from the far side
+
 // The settled circuit's figures, printed after some frames have run.
 void report(const App& app, const Outcome& outcome);
 
