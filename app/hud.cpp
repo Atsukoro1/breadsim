@@ -24,33 +24,34 @@ void Hud::drawStatus(const Camera3D& camera, bool mouseOverHud) const {
   DrawRectangleRec({0, y, W, 1}, kPanelEdge);
 
   // Right: the hole under the cursor, the part count, the frame rate.
-  std::string right = TextFormat("%d parts     %d fps", int(model_.parts().size()), GetFPS());
+  // Right, in fields as an EDA status bar has them: the hole under the cursor and its voltage, then counts.
+  std::string right = TextFormat("%d parts   |   %d fps", int(model_.parts().size()), GetFPS());
   if (!mouseOverHud)
     if (const auto hole = pick::holeAt(model_, camera, GetMousePosition())) {
       const auto volts = model_.holeVoltage(*hole);
-      right = format::upper(holeToText(*hole)) + (volts ? TextFormat("   %.2f V", *volts) : "   not connected") + "          " + right;
+      right = format::upper(holeToText(*hole)) + (volts ? TextFormat("  %.2f V", *volts) : "  --") + "   |   " + right;
     }
-  const float rightWidth = g_.width(right.c_str(), 12);
-  g_.text(right.c_str(), W - 12 - rightWidth, y + 6, 12, kDim);
+  const float rightWidth = g_.width(right.c_str(), 11);
+  g_.text(right.c_str(), W - 10 - rightWidth, y + 4, 11, kFaint);
 
   // Left: the tool in hand and what to do with it.
   const std::string tool = editor_.slotName(editor_.slots[editor_.activeSlot]);
-  g_.text(tool.c_str(), 12, y + 6, 12, kText, true);
-  const float x = 12 + g_.width(tool.c_str(), 12, true) + 14;
-  g_.text(g_.fit(editor_.hint(), 12, W - x - rightWidth - 40).c_str(), x, y + 6, 12, kDim);
+  g_.text(tool.c_str(), 10, y + 4, 11, kDim, true);
+  const float x = 10 + g_.width(tool.c_str(), 11, true) + 12;
+  g_.text(g_.fit(editor_.hint(), 11, W - x - rightWidth - 40).c_str(), x, y + 4, 11, kFaint);
 }
 
 void Hud::drawNotices(const Toast& toast) const {
   const Rectangle view = viewport();
   float y = view.y + 10;
   auto banner = [&](const std::string& full, Color c) {
-    const std::string s = g_.fit(full, 13, view.width - 80, true);
-    const float w = g_.width(s.c_str(), 13, true) + 36, x = view.x + (view.width - w) / 2;
-    fillRound({x, y, w, 28}, 6, {22, 24, 30, 244});
-    strokeRound({x, y, w, 28}, 6, 1.0f, c);
-    DrawCircleV({x + 14, y + 14}, 4.0f, c);
-    g_.text(s.c_str(), x + 26, y + 7, 13, kText, true);
-    y += 34;
+    const std::string s = g_.fit(full, 12, view.width - 120, true);
+    const float w = g_.width(s.c_str(), 12, true) + 30, x = view.x + (view.width - w) / 2;
+    fillRound({x, y, w, 22}, 4, {22, 24, 30, 244});
+    strokeRound({x, y, w, 22}, 4, 1.0f, c);
+    DrawCircleV({x + 11, y + 11}, 3.5f, c);
+    g_.text(s.c_str(), x + 21, y + 5, 12, kText, true);
+    y += 27;
   };
   if (model_.batteryCurrent() > 1.0) banner(TextFormat("Short circuit: the battery is pushing %.1f A", model_.batteryCurrent()), kWarn);
   const auto burnt = std::count_if(model_.parts().begin(), model_.parts().end(), [](const Part& p) { return p.burnt; });
@@ -278,25 +279,58 @@ void Hud::drawWarnings(const Camera3D& camera) const {
   }
 }
 
+Rectangle Hud::viewButton(int i) {
+  const Rectangle view = viewport();
+  return {view.x + view.width - 30, view.y + 8 + 28.0f * float(i), 24, 24};
+}
+
+int Hud::viewButtonAt(Vector2 mouse) {
+  for (int i = 0; i < kViewButtons; ++i)
+    if (CheckCollisionPointRec(mouse, viewButton(i))) return i;
+  return -1;
+}
+
+void Hud::drawViewButtons() const {
+  const char* tips[kViewButtons] = {"Reset the view  (Home)", "Look from above"};
+  for (int i = 0; i < kViewButtons; ++i) {
+    const Rectangle r = viewButton(i);
+    const bool over = hot(r);
+    fillRound(r, 4, over ? Color{52, 56, 68, 235} : Color{28, 30, 36, 210});
+    const Vector2 c = centre(r);
+    const Color ink = over ? kText : kDim;
+    if (i == 0) {  // a house: back to the starting view
+      DrawTriangle({c.x, c.y - 7}, {c.x - 7, c.y - 1}, {c.x + 7, c.y - 1}, ink);
+      DrawRectangleRec({c.x - 5, c.y - 1, 10, 7}, ink);
+      DrawRectangleRec({c.x - 1.5f, c.y + 2, 3, 4}, over ? Color{52, 56, 68, 255} : Color{28, 30, 36, 255});
+    } else {  // a square seen from above, with a dot in the middle
+      DrawRectangleLinesEx({c.x - 6, c.y - 6, 12, 12}, 1.4f, ink);
+      DrawCircleV(c, 2.0f, ink);
+    }
+    if (over) {
+      const float w = g_.width(tips[i], 11) + 14;
+      fillRound({r.x - w - 6, r.y + 2, w, 20}, 4, kTag);
+      g_.text(tips[i], r.x - w + 1, r.y + 6, 11, kText);
+    }
+  }
+}
+
 void Hud::drawFlowLegend(bool electrons, bool aboveScale) const {
   const Rectangle view = viewport();
-  const char* text = electrons ? "electron flow   (speed: log of current)" : "conventional current   (speed: log of current)";
-  const float w = g_.width(text, 12) + 34, h = 24, x = view.x + 10, y = view.y + view.height - h - 10 - (aboveScale ? 30 : 0);
-  fillRound({x, y, w, h}, 5, {22, 24, 30, 236});
-  strokeRound({x, y, w, h}, 5, 1.0f, kPanelEdge);
-  DrawCircleV({x + 13, y + h / 2}, 5.5f, {20, 20, 20, 255});
-  DrawCircleV({x + 13, y + h / 2}, 4.0f, electrons ? Color{64, 224, 255, 255} : Color{255, 214, 0, 255});
-  g_.text(text, x + 25, y + 6, 12, kDim);
+  const char* text = electrons ? "electrons   (log speed)" : "current   (log speed)";
+  const float w = g_.width(text, 11) + 26, h = 20, x = view.x + 8, y = view.y + view.height - h - 8 - (aboveScale ? 24 : 0);
+  fillRound({x, y, w, h}, 4, {22, 24, 30, 220});
+  DrawCircleV({x + 10, y + h / 2}, 4.5f, {20, 20, 20, 255});
+  DrawCircleV({x + 10, y + h / 2}, 3.2f, electrons ? Color{64, 224, 255, 255} : Color{255, 214, 0, 255});
+  g_.text(text, x + 19, y + 4, 11, kDim);
 }
 
 void Hud::drawVoltageScale() const {
   const Rectangle view = viewport();
-  const float w = 190, h = 24, x = view.x + 10, y = view.y + view.height - h - 10;
-  fillRound({x, y, w, h}, 5, {22, 24, 30, 236});
-  strokeRound({x, y, w, h}, 5, 1.0f, kPanelEdge);
-  g_.text("0 V", x + 8, y + 6, 12, kDim, true);
-  const float left = x + 36, right = x + w - 36;
+  const float w = 160, h = 20, x = view.x + 8, y = view.y + view.height - h - 8;
+  fillRound({x, y, w, h}, 4, {22, 24, 30, 220});
+  g_.text("0 V", x + 7, y + 4, 11, kDim);
+  const float left = x + 32, right = x + w - 32;
   for (int i = 0; i < 40; ++i)
-    DrawRectangleRec({left + (right - left) * float(i) / 40.0f, y + 8, (right - left) / 40.0f + 1.0f, 8}, voltColor(9.0 * i / 39.0));
-  g_.text("9 V", x + w - 30, y + 6, 12, kDim, true);
+    DrawRectangleRec({left + (right - left) * float(i) / 40.0f, y + 7, (right - left) / 40.0f + 1.0f, 6}, voltColor(9.0 * i / 39.0));
+  g_.text("9 V", x + w - 26, y + 4, 11, kDim);
 }

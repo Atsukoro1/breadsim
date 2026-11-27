@@ -12,7 +12,7 @@ using namespace ui;
 
 namespace {
 
-constexpr float kRow = 26.0f, kPad = 10.0f;
+constexpr float kRow = 22.0f, kPad = 8.0f, kFont = 12.0f;
 constexpr int kOpenAtStartUpTo = 16;  // categories this small start out showing their parts
 
 bool matches(const CatalogEntry& e, const std::string& needle) {
@@ -81,12 +81,12 @@ size_t Inventory::countIn(const std::string& category) const {
 
 Rectangle Inventory::searchBox() const {
   const Rectangle p = leftPanel();
-  return {p.x + kPad, p.y + 34, p.width - 2 * kPad, 28};
+  return {p.x + kPad, p.y + 24, p.width - 2 * kPad, 24};
 }
 
 Rectangle Inventory::listArea() const {
   const Rectangle p = leftPanel();
-  return {p.x, p.y + 72, p.width - 1, p.height - 72};
+  return {p.x, p.y + 54, p.width - 1, p.height - 54};
 }
 
 Rectangle Inventory::rowRect(int i) const {
@@ -168,19 +168,19 @@ void Inventory::draw(const PartPictures& pictures, const std::string& inHand) {
   DrawRectangleRec(p, kPanel);
   DrawRectangleRec({p.x + p.width - 1, p.y, 1, p.height}, kPanelEdge);
 
-  g_.text("PARTS", p.x + kPad, p.y + 11, 11, kFaint, true);
+  g_.text("PARTS", p.x + kPad, p.y + 7, 10, kFaint, true);
   const char* count = query.empty() ? TextFormat("%d", int(catalog_.entries().size()))
                                     : TextFormat("%d of %d", int(matches_.size()), int(catalog_.entries().size()));
-  g_.text(count, p.x + p.width - kPad - g_.width(count, 11), p.y + 11, 11, kFaint);
+  g_.text(count, p.x + p.width - kPad - g_.width(count, 10), p.y + 7, 10, kFaint);
 
   const Rectangle box = searchBox();
-  fillRound(box, 5, {18, 19, 24, 255});
+  fillRound(box, 4, {18, 19, 24, 255});
   strokeRound(box, 5, 1.0f, focused ? kAccent : kPanelEdge);
-  const std::string typed = g_.fit(query, 13, box.width - 44);
-  if (query.empty() && !focused) g_.text("Search parts   (Ctrl+F)", box.x + 10, box.y + 7, 13, {104, 110, 124, 255});
-  else g_.text(typed.c_str(), box.x + 10, box.y + 7, 13, kText);
-  if (focused && std::fmod(GetTime(), 1.0) < 0.55) DrawRectangleRec({box.x + 11 + g_.width(typed.c_str(), 13), box.y + 6, 1.5f, 16}, kAccent);
-  if (!query.empty()) g_.text("x", box.x + box.width - 18, box.y + 6, 13, kFaint, true);
+  const std::string typed = g_.fit(query, kFont, box.width - 40);
+  if (query.empty() && !focused) g_.text("Search  (Ctrl+F)", box.x + 8, box.y + 5, kFont, {104, 110, 124, 255});
+  else g_.text(typed.c_str(), box.x + 8, box.y + 5, kFont, kText);
+  if (focused && std::fmod(GetTime(), 1.0) < 0.55) DrawRectangleRec({box.x + 9 + g_.width(typed.c_str(), kFont), box.y + 5, 1.5f, 14}, kAccent);
+  if (!query.empty()) g_.text("x", box.x + box.width - 16, box.y + 4, kFont, kFaint, true);
 
   const Rectangle area = listArea();
   const Vector2 mouse = GetMousePosition();
@@ -196,12 +196,12 @@ void Inventory::draw(const PartPictures& pictures, const std::string& inHand) {
     if (row.heading) {
       const bool isOpen = !query.empty() || open_.count(row.category) > 0;
       DrawRectangleRec(r, over ? kRaised : Color{32, 34, 41, 255});
-      const Vector2 c = {r.x + 15, r.y + r.height / 2};
+      const Vector2 c = {r.x + 12, r.y + r.height / 2};
       if (isOpen) DrawTriangle({c.x - 4, c.y - 2}, {c.x, c.y + 3}, {c.x + 4, c.y - 2}, kFaint);
       else DrawTriangle({c.x - 2, c.y - 4}, {c.x - 2, c.y + 4}, {c.x + 3, c.y}, kFaint);
-      g_.text(row.category.c_str(), r.x + 26, r.y + 6, 13, kText, true);
+      g_.text(row.category.c_str(), r.x + 22, r.y + 5, kFont, kText, true);
       const char* n = TextFormat("%d", row.count);
-      g_.text(n, r.x + r.width - kPad - g_.width(n, 11), r.y + 8, 11, kFaint);
+      g_.text(n, r.x + r.width - kPad - g_.width(n, 10), r.y + 6, 10, kFaint);
       continue;
     }
     const CatalogEntry& e = catalog_.entries()[row.entry];
@@ -210,11 +210,11 @@ void Inventory::draw(const PartPictures& pictures, const std::string& inHand) {
     else if (over) DrawRectangleRec(r, kRaised);
     if (held) DrawRectangleRec({r.x, r.y, 3, r.height}, kAccent);
     if (over) hovered = &e, hoveredY = r.y;
-    pictures.draw(e, {r.x + 24, r.y + 1, kRow - 2, kRow - 2});
-    const std::string name = g_.fit(e.label, 13, r.width - 66);
-    g_.text(name.c_str(), r.x + 56, r.y + 6, 13, held ? kText : kDim);
+    pictures.draw(e, {r.x + 18, r.y + 1, kRow - 2, kRow - 2});
+    const std::string name = g_.fit(e.label, kFont, r.width - 52);
+    g_.text(name.c_str(), r.x + 44, r.y + 5, kFont, held ? kText : kDim);
   }
-  if (rows_.empty()) g_.text("Nothing matches that.", area.x + kPad, area.y + 8, 13, kFaint);
+  if (rows_.empty()) g_.text("Nothing matches that.", area.x + kPad, area.y + 6, kFont, kFaint);
   EndScissorMode();
 
   // Scroll thumb.

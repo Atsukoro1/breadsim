@@ -25,5 +25,16 @@ struct OrbitCamera {
     pitch = std::clamp(pitch + mouseDelta.y * 0.006f, 0.12f, 1.5f);
   }
 
+  // Home: the view the app starts with.
+  void reset() {
+    *this = OrbitCamera{};
+    distance = 58.0f;
+  }
+  // Straight down on the board, row 1 at the left, as a plan view.
+  void lookFromAbove() {
+    yaw = 0.0f;
+    pitch = 1.5f;
+  }
+
   void zoom(float wheel) { distance = std::clamp(distance * std::pow(0.9f, wheel), 10.0f, 110.0f); }
 };

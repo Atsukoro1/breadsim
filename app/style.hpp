@@ -17,16 +17,21 @@ inline const Color kTag = {16, 18, 24, 236};  // the dark plate behind floating 
 
 // The window is a menu bar on top, the parts on the left, the inspector on the
 // right, a status bar at the bottom, and the bench in what is left.
-inline constexpr float kTopBar = 38.0f, kLeftPanel = 244.0f, kRightPanel = 272.0f, kStatusBar = 24.0f;
+// Sizes as in compact CAD and EDA tools: a 30 px bar, narrow docked panels, a 20 px status bar.
+// Either panel can be hidden (View menu, Ctrl+B and Ctrl+I), giving its room to the bench.
+inline constexpr float kTopBar = 30.0f, kLeftWidth = 212.0f, kRightWidth = 236.0f, kStatusBar = 20.0f;
+inline bool showParts = true, showInspector = true;
+inline float leftWidth() { return showParts ? kLeftWidth : 0.0f; }
+inline float rightWidth() { return showInspector ? kRightWidth : 0.0f; }
 inline const Color kPanel = {28, 30, 36, 255}, kPanelEdge = {54, 58, 68, 255}, kRaised = {40, 43, 52, 255};
 inline const Color kHover = {52, 56, 68, 255}, kAccent = {96, 162, 255, 255}, kFaint = {128, 134, 148, 255};
 
-inline Rectangle leftPanel() { return {0, kTopBar, kLeftPanel, float(GetScreenHeight()) - kTopBar - kStatusBar}; }
+inline Rectangle leftPanel() { return {0, kTopBar, leftWidth(), float(GetScreenHeight()) - kTopBar - kStatusBar}; }
 inline Rectangle rightPanel() {
-  return {float(GetScreenWidth()) - kRightPanel, kTopBar, kRightPanel, float(GetScreenHeight()) - kTopBar - kStatusBar};
+  return {float(GetScreenWidth()) - rightWidth(), kTopBar, rightWidth(), float(GetScreenHeight()) - kTopBar - kStatusBar};
 }
 inline Rectangle viewport() {
-  return {kLeftPanel, kTopBar, float(GetScreenWidth()) - kLeftPanel - kRightPanel, float(GetScreenHeight()) - kTopBar - kStatusBar};
+  return {leftWidth(), kTopBar, float(GetScreenWidth()) - leftWidth() - rightWidth(), float(GetScreenHeight()) - kTopBar - kStatusBar};
 }
 
 // The colour that stands for a voltage in the voltage view: grey-blue at 0 V, through violet, to hot orange at the battery's 9 V.

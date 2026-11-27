@@ -54,13 +54,21 @@ what the 9 V battery supplies.
 
 ![A 555 and a 4017 running a light along an LED bar graph](docs/screenshots/chaser.png)
 
-### One window, four docked areas
+### A compact, CAD-style window
 
-The window is laid out like a desktop tool, not a game: a **menu bar** with
-the tools and the simulation's clock, the **parts** in a searchable tree on
-the left, an **inspector** on the right for whatever is selected, and a
-**status bar** along the bottom. The scope docks under the bench when it is
-open. Everything in a menu has a key, shown beside it.
+The layout follows compact CAD and EDA tools (KiCad, Fusion, Altium) and VS
+Code: a 30 px **menu bar** with icon buttons and tooltips for the tools, undo
+and redo, run, step and speed; the **parts** in a searchable tree on the left;
+an **inspector** on the right that shows whatever is selected; a 20 px
+**status bar** with the tool's hint, the hole under the cursor and its
+voltage. Two small buttons float in the corner of the bench (reset the view,
+look from above), and the scope docks under the bench when it is open.
+
+Either panel hides to give the bench the whole window: **Ctrl+B** for the
+parts, **Ctrl+I** for the inspector (or the two buttons at the right of the
+menu bar). **Ctrl+J** opens the scope, **Home** resets the view.
+
+![The chaser with both panels hidden](docs/screenshots/minimal.png)
 
 The inspector has real controls: a value field with **−** and **+**, a slider
 for knobs and sensors, colour swatches for wires, the part's live readings and
@@ -258,6 +266,8 @@ The **Examples** menu loads any of these.
 | **-** and **=** | slower, faster: full speed, a tenth, a hundredth |
 | **V** | voltage view on or off |
 | **L** | pin labels on or off |
+| **Ctrl+B**, **Ctrl+I**, **Ctrl+J** | hide or show the parts panel, the inspector, the scope |
+| **Home** | reset the view |
 | **Del** | remove the selected part |
 | **Alt** | show every part's reading |
 | **C**, **M** | current dots on or off; sound on or off |

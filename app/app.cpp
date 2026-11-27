@@ -63,7 +63,7 @@ void App::redo() {
 // ---- input ------------------------------------------------------------------
 
 bool App::mouseOverHud(Vector2 mouse) const {
-  return code.open || toolbar.captures(mouse) || !CheckCollisionPointRec(mouse, ui::viewport()) ||
+  return code.open || toolbar.captures(mouse) || !CheckCollisionPointRec(mouse, ui::viewport()) || Hud::viewButtonAt(mouse) >= 0 ||
          (scope.open && CheckCollisionPointRec(mouse, scope.rect()));
 }
 
@@ -95,6 +95,10 @@ void App::act(Toolbar::Choice choice) {
     case A::Electrons: flow.electrons = !flow.electrons; break;
     case A::Voltage: showVoltage = !showVoltage; break;
     case A::PinLabels: pinLabels = !pinLabels; break;
+    case A::PartsPanel: ui::showParts = !ui::showParts; break;
+    case A::Inspector: ui::showInspector = !ui::showInspector; break;
+    case A::ResetView: camera.reset(); break;
+    case A::TopView: camera.lookFromAbove(); break;
     case A::Scope: scope.open = !scope.open; break;
     case A::Sound: audio.muted = !audio.muted; break;
     case A::Pause: paused = !paused; break;
@@ -134,7 +138,11 @@ void App::clickHud(Vector2 mouse) {
     act(toolbar.click(mouse));
     return;
   }
-  if (CheckCollisionPointRec(mouse, ui::leftPanel())) {
+  if (const int view = Hud::viewButtonAt(mouse); view >= 0) {
+    act({view == 0 ? Toolbar::Action::ResetView : Toolbar::Action::TopView, -1});
+    return;
+  }
+  if (ui::showParts && CheckCollisionPointRec(mouse, ui::leftPanel())) {
     std::string part;
     if (inventory.click(mouse, part) == Inventory::Click::ChosePart) takeInHand(part);
   }
@@ -184,11 +192,21 @@ void App::handleKeys() {
     if (IsKeyPressed(KEY_Z) && !shift) undo();
     if (IsKeyPressed(KEY_Y) || (IsKeyPressed(KEY_Z) && shift)) redo();
     if (IsKeyPressed(KEY_D)) editor.duplicateSelected();
-    if (IsKeyPressed(KEY_F)) inventory.focus(true);
+    if (IsKeyPressed(KEY_F)) {
+      ui::showParts = true;
+      inventory.focus(true);
+    }
+    if (IsKeyPressed(KEY_B)) ui::showParts = !ui::showParts;
+    if (IsKeyPressed(KEY_J)) scope.open = !scope.open;  // the bottom panel, as in VS Code
+    if (IsKeyPressed(KEY_I)) ui::showInspector = !ui::showInspector;
     if (IsKeyPressed(KEY_S)) files.save();
     return;  // no plain key means anything with Ctrl held
   }
-  if (IsKeyPressed(KEY_TAB) || IsKeyPressed(KEY_SLASH)) inventory.focus(true);
+  if (IsKeyPressed(KEY_TAB) || IsKeyPressed(KEY_SLASH)) {
+    ui::showParts = true;
+    inventory.focus(true);
+  }
+  if (IsKeyPressed(KEY_HOME)) camera.reset();
   for (int i = 0; i < Editor::kFirstPartSlot; ++i)
     if (IsKeyPressed(KEY_ONE + i)) editor.selectSlot(i);  // select, wire, erase
   if (IsKeyPressed(KEY_C)) showCurrent = !showCurrent;
@@ -223,7 +241,7 @@ void App::handleKeys() {
 void App::handleMouse() {
   const Vector2 mouse = GetMousePosition();
   const Camera3D view = camera.view();
-  const bool onInspector = !code.open && !toolbar.captures(mouse) && CheckCollisionPointRec(mouse, ui::rightPanel());
+  const bool onInspector = ui::showInspector && !code.open && !toolbar.captures(mouse) && CheckCollisionPointRec(mouse, ui::rightPanel());
 
   if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
     dragged_ = 0.0f;
@@ -240,7 +258,7 @@ void App::handleMouse() {
     // Dragging empty bench turns the view; dragging a part moves it (see the release below).
     if (!pressOnHud_ && dragged_ >= kDragThreshold && editor.dragId < 0 && !editor.holdingButton()) camera.orbit(delta);
   }
-  if (CheckCollisionPointRec(mouse, ui::leftPanel()) && !code.open) inventory.scroll(GetMouseWheelMove());
+  if (ui::showParts && CheckCollisionPointRec(mouse, ui::leftPanel()) && !code.open) inventory.scroll(GetMouseWheelMove());
   else if (!mouseOverHud(mouse)) camera.zoom(GetMouseWheelMove());
 
   if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) {
@@ -324,14 +342,15 @@ void App::draw(const char* capture) {
     hud.drawWarnings(view);
     hud.drawNameTags(view, overHud);
   }
+  if (!code.open) hud.drawViewButtons();
   if (showVoltage) hud.drawVoltageScale();
   if (showCurrent) hud.drawFlowLegend(flow.electrons, showVoltage);
   hud.drawNotices(toast);
   if (!code.open) scope.draw();
 
   // Around it: the panels and bars.
-  inventory.draw(pictures, editor.tool == Tool::Place ? editor.placing : std::string());
-  inspector.draw();
+  if (ui::showParts) inventory.draw(pictures, editor.tool == Tool::Place ? editor.placing : std::string());
+  if (ui::showInspector) inspector.draw();
   hud.drawStatus(view, overHud);
   Toolbar::State bar;
   bar.paused = paused;
@@ -344,6 +363,8 @@ void App::draw(const char* capture) {
   bar.electrons = flow.electrons;
   bar.voltage = showVoltage;
   bar.pinLabels = pinLabels;
+  bar.partsPanel = ui::showParts;
+  bar.inspector = ui::showInspector;
   bar.scope = scope.open;
   bar.sound = !audio.muted && audio.playing();
   bar.hasSound = model.hasSounders();

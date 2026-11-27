@@ -61,7 +61,7 @@ double Scope::secondsPerDivision() const {
 
 Rectangle Scope::rect() const {
   const Rectangle view = ui::viewport();
-  const float h = 208.0f;  // docked along the bottom of the bench view
+  const float h = 176.0f;  // docked along the bottom of the bench view
   return {view.x, view.y + view.height - h, view.width, h};
 }
 
@@ -119,12 +119,12 @@ void Scope::draw() const {
   DrawRectangleRec(panel, ui::kPanel);
   DrawRectangleRec({panel.x, panel.y, panel.width, 1}, ui::kPanelEdge);
   const float side = std::min(280.0f, panel.width * 0.42f);  // the readouts, right of the screen
-  g_.text("OSCILLOSCOPE", panel.x + 12, panel.y + 10, 11, ui::kFaint, true);
+  g_.text("OSCILLOSCOPE", panel.x + 10, panel.y + 7, 10, ui::kFaint, true);
   const char* base = TextFormat(secondsPerDivision() < 1e-3 ? "%.1f ms / div%s" : "%.0f ms / div%s", secondsPerDivision() * 1e3,
                                 timeBase_ < 0 ? "  (auto)" : "");
-  g_.text(base, panel.x + panel.width - side - 14 - g_.width(base, 12), panel.y + 9, 12, ui::kDim);
+  g_.text(base, panel.x + panel.width - side - 14 - g_.width(base, 11), panel.y + 6, 11, ui::kDim);
 
-  const Rectangle screen = {panel.x + 12, panel.y + 30, panel.width - side - 26, 152};
+  const Rectangle screen = {panel.x + 10, panel.y + 24, panel.width - side - 24, 132};
   DrawRectangleRec(screen, kScreen);
   for (int i = 0; i <= kColumns; ++i) {
     const float x = std::round(screen.x + screen.width * float(i) / kColumns);
@@ -194,30 +194,30 @@ void Scope::draw() const {
   g_.text(scale, screen.x, screen.y + screen.height + 5, 12, ui::kDim);
 
   // ---- the readouts: one column per channel, as a voltmeter and a frequency counter ----
-  float y = panel.y + 12;
+  float y = panel.y + 8;
   const float sideX = panel.x + panel.width - side;
   Reading readings[BoardModel::kProbes];
   for (int ch = 0; ch < BoardModel::kProbes; ++ch) {
     const float x = sideX;
-    if (ch > 0) y += 78;
+    if (ch > 0) y += 62;
     const std::optional<HoleRef> hole = model_.probe(ch);
     const Reading r = readings[ch] = reading(ch);
-    DrawRectangleRec({x, y + 3, 10, 10}, colourOf(ch));
+    DrawRectangleRec({x, y + 3, 8, 8}, colourOf(ch));
     if (!hole) {
-      g_.text(ch == 0 ? "click a hole" : "Shift + click a hole", x + 16, y, 13, ui::kDim);
+      g_.text(ch == 0 ? "click a hole" : "Shift + click a hole", x + 14, y, 12, ui::kDim);
       continue;
     }
-    g_.text(TextFormat("%s   %s", holeToText(*hole).c_str(), r.connected ? volts(r.now).c_str() : "not connected"), x + 16, y, 14,
+    g_.text(TextFormat("%s   %s", holeToText(*hole).c_str(), r.connected ? volts(r.now).c_str() : "not connected"), x + 14, y, 12,
             ui::kText, true);
     if (!r.connected) continue;
-    g_.text(TextFormat("%s to %s   average %s", volts(r.low).c_str(), volts(r.high).c_str(), volts(r.mean).c_str()), x, y + 21, 12, ui::kDim);
-    if (r.hertz > 0) g_.text(TextFormat("%s   on %.0f %%", hertz(r.hertz).c_str(), r.duty * 100), x, y + 39, 12, ui::kText);
-    else g_.text("steady", x, y + 39, 12, ui::kDim);
+    g_.text(TextFormat("%s to %s   avg %s", volts(r.low).c_str(), volts(r.high).c_str(), volts(r.mean).c_str()), x, y + 17, 11, ui::kDim);
+    if (r.hertz > 0) g_.text(TextFormat("%s   on %.0f %%", hertz(r.hertz).c_str(), r.duty * 100), x, y + 32, 11, ui::kText);
+    else g_.text("steady", x, y + 32, 11, ui::kDim);
   }
   if (readings[0].connected && readings[1].connected) {
     const char* between = TextFormat("between the probes   %s", volts(readings[0].now - readings[1].now).c_str());
-    g_.text(between, sideX, panel.y + 164, 12, ui::kText);
+    g_.text(between, sideX, panel.y + 132, 11, ui::kText);
   }
   const char* keys = ",  .  time base    /  auto";
-  g_.text(keys, sideX, panel.y + panel.height - 22, 12, ui::kFaint);
+  g_.text(keys, sideX, panel.y + panel.height - 18, 11, ui::kFaint);
 }

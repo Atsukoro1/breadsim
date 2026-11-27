@@ -1,5 +1,6 @@
-// The bar across the top: the menus (File, Edit, View, Simulate, Examples),
-// the three tools, the simulation's clock and controls, and the battery meter.
+// The bar across the top, 30 px as in compact CAD tools: the menus (File, Edit, View, Simulate,
+// Examples), then icon buttons with tooltips (the three tools, undo and redo, run, step, speed),
+// the clock, the battery meter, and the two buttons that show or hide the side panels.
 #pragma once
 
 #include <string>
@@ -14,6 +15,7 @@ class Toolbar {
   enum class Action {
     None, New, Open, Save, Quit, Undo, Redo, Duplicate, Flip, Remove, FindPart,
     Flow, Electrons, Voltage, PinLabels, Scope, Sound, Pause, Step, Speed, Example, Tool,
+    PartsPanel, Inspector, ResetView, TopView,
   };
   // What a click asks for. `arg` is the speed, the example or the tool (0 select, 1 wire, 2 erase).
   struct Choice {
@@ -30,6 +32,7 @@ class Toolbar {
     bool flow = true, electrons = false, voltage = false, pinLabels = true, scope = false, sound = false;
     bool hasSound = false;  // something on the bench can make a noise
     int tool = 0;           // 0 select, 1 wire, 2 erase, 3 a part in hand
+    bool partsPanel = true, inspector = true;
     double batteryAmps = 0.0;
   };
 
@@ -59,13 +62,17 @@ class Toolbar {
     std::vector<Item> items;
     Rectangle r{};  // its title on the bar
   };
+  enum class Icon { Select, Wire, Erase, Undo, Redo, Run, Pause, Step, Text, LeftPanel, RightPanel };
   struct Button {
     Action action;
     int arg;
-    const char* label;  // empty for the drawn symbols
+    Icon icon;
     const char* tip;
+    const char* label = "";  // for Icon::Text
+    bool gapBefore = false;  // a divider before it
     Rectangle r{};
   };
+  void drawIcon(Icon icon, Rectangle r, Color ink) const;
   std::vector<Menu> menus() const;
   std::vector<Button> buttons() const;
   Rectangle dropRect(const Menu& menu) const;
